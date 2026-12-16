@@ -43,6 +43,16 @@ Select Monarch, Breckenridge, Keystone, Crested Butte, or Telluride under **SET 
 
 Live forecasts require an [OpenSnow partner API key](https://opensnow.com/api/index.html) with access to the [five-day snow forecast route](https://opensnow.com/api/routes/forecast_snow-detail_:id_or_slug__GET.html). Run the service on a computer reachable from the station over your LAN. The service renders the forecast for the display and holds the API key in its environment.
 
+### Run on TrueNAS
+
+1. On TrueNAS SCALE 24.10 or newer, open **Apps → Discover Apps → ⋮ → Install via YAML**. Use `opensnow` as the app name. [TrueNAS custom app documentation](https://apps.truenas.com/managing-apps/installing-custom-apps/#installing-via-yaml)
+2. Paste [`deploy/truenas/opensnow.yaml`](deploy/truenas/opensnow.yaml) into **Custom Config**. Fill in `OPENSNOW_API_KEY` in the TrueNAS editor, then click **Save**. TrueNAS builds the container from the YAML.
+3. When the app is running, enter `http://<TrueNAS-LAN-IP>:8765` on the station under **POWDER → SERVER**. If your TrueNAS uses `192.168.18.8`, enter `http://192.168.18.8:8765`.
+
+To check the running app from a computer on the same LAN, open `http://<TrueNAS-LAN-IP>:8765/forecast/monarch` in a browser. It returns a forecast image when the partner key has access. Regenerate the install YAML with `python3 tools/gen_truenas_app.py` after changing the service.
+
+### Run directly on another computer
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate

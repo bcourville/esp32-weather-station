@@ -143,6 +143,10 @@ def fetch_card(slug, units, key):
 class ForecastHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlsplit(self.path)
+        if url.path == "/healthz":
+            self.send_response(204)
+            self.end_headers()
+            return
         match = re.fullmatch(r"/forecast/([a-z]+)", url.path)
         if match is None or match[1] not in RESORTS:
             self.send_error(404, "Unknown resort")
