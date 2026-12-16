@@ -129,6 +129,8 @@ unsigned long lastWeatherAttempt = 0;
 unsigned long lastClockPaint = 0;
 unsigned long lastWiFiTry = 0;
 bool refreshRequested = false;
+String powderUrl;
+bool powderRequested = false;
 // Auto-cycle through the saved places (Settings -> Cycle places).
 const uint8_t CYCLE_CHOICES[] = {0, 1, 3, 5, 10};
 const int CYCLE_CHOICE_COUNT = sizeof(CYCLE_CHOICES)/sizeof(CYCLE_CHOICES[0]);
@@ -552,6 +554,7 @@ void drawClockOnly() {
   gText(24,436,dateStr,MUTED,&FreeSans12pt7b);
 }
 
+const char *currentOpenSnowSlug();
 void home() {
   page=HOME;
   setBacklight(255);
@@ -564,6 +567,10 @@ void home() {
   wifiIndicator();
   panelFill(690,16,92,46,8);
   gCentered(690,92,48,"SET",WHITE,&FreeSansBold12pt7b);
+  if(currentOpenSnowSlug()) {
+    panelFill(20,72,144,40,8);
+    gCentered(20,144,99,"POWDER",WHITE,&FreeSansBold12pt7b);
+  }
 
   // Bottom: one translucent information panel across the screen.
   darkRect(0,PANEL_Y,SCR_W,SCR_H-PANEL_Y);
@@ -602,11 +609,31 @@ void home() {
 // Place lists, filled from the config (built-in copy first, then the one on GitHub).
 // Groups: fam, fav, ski, other.
 const int NGROUP = 4, MAXP = 24;
+const int SKI_GROUP = 2;
 Preset dynList[NGROUP][MAXP];
 int GROUP_COUNTS[NGROUP] = {0, 0, 0, 0};
 const Preset *const GROUPS[NGROUP] = {dynList[0], dynList[1], dynList[2], dynList[3]};
 const char *const GROUP_NAMES[NGROUP] = {"Fam places", "Fav places", "Ski resorts", "Other"};
 const char *const GROUP_KEYS[NGROUP] = {"fam", "fav", "ski", "other"};
+
+const char *openSnowSlugForId(const char *id) {
+  if(strcmp(id,"crested-butte")==0) return "crestedbutte";
+  static const char *const slugs[]={"monarch","breckenridge","keystone","telluride"};
+  for(const char *slug:slugs)
+    if(strcmp(id,slug)==0) return slug;
+  return nullptr;
+}
+
+// Match saved places and search results as well as selections from the resort menu.
+const char *currentOpenSnowSlug() {
+  for(int i=0;i<GROUP_COUNTS[SKI_GROUP];i++) {
+    const Preset &p=GROUPS[SKI_GROUP][i];
+    if(p.openSnowSlug && location.name==p.name && location.country==p.country &&
+       fabsf(location.lat-p.lat)<0.001f && fabsf(location.lon-p.lon)<0.001f)
+      return p.openSnowSlug;
+  }
+  return nullptr;
+}
 
 uint32_t cfgHash = 0;
 unsigned long lastConfigFetch = 0;
@@ -645,6 +672,7 @@ bool applyConfig(const char *json) {
       d.lat=p["lat"] | 0.0f;
       d.lon=p["lon"] | 0.0f;
       d.elev=p["elev"].isNull() ? NAN : p["elev"].as<float>();
+      d.openSnowSlug=gi==SKI_GROUP?openSnowSlugForId(p["id"] | ""):nullptr;
       // Camera: the mirrored picture (if a repo is set) with the camera's own still as backup.
       const char *direct=nullptr;
       JsonArray srcs=p["sources"].as<JsonArray>();
@@ -793,7 +821,10 @@ String keyRows[3][3] = {
   {"1234567890","@#$%&*()-","_+/:;!?.,"},
   {"=~[]{}<>|\\","^`'\"+*,;:","()%&@#$!?_"}
 };
-int maxEdit() { return editPurpose==CAM_URL?160:editPurpose==ZIP_CODE?5:60; }
+int maxEdit() {
+  if(editPurpose==CAM_URL || editPurpose==POWDER_URL) return 160;
+  return editPurpose==ZIP_CODE?5:60;
+}
 void keyboard() {
   page=KEYBOARD; heading(editTitle);
   lcd.fillRoundRect(8,40,304,32,4,PANEL);
@@ -860,6 +891,7 @@ void saveSettings() {
   prefs.putUChar("cyc",(uint8_t)cycleChoice);
   prefs.putUChar("cygrp",(uint8_t)cycleGroup);
   prefs.putString("camurl",camUrlOverride);
+  prefs.putString("powderurl",powderUrl);
   prefs.putBool("flip",flipScreen);
   prefs.putUChar("bri",(uint8_t)brightLevel);
   prefs.putBool("auto",autoNight);
@@ -884,6 +916,7 @@ void loadSettings() {
   cycleGroup=prefs.getUChar("cygrp",0);
   if(cycleGroup>=NGROUP) cycleGroup=0;
   camUrlOverride=prefs.getString("camurl","");
+  powderUrl=prefs.getString("powderurl","");
   if(cycleChoice<0 || cycleChoice>=CYCLE_CHOICE_COUNT) cycleChoice=0;
   flipScreen=prefs.getBool("flip",false);
   brightLevel=prefs.getUChar("bri",1);
@@ -1363,6 +1396,60 @@ bool fetchCamera() {
   return false;
 }
 
+// The LAN service draws the forecast with OpenSnow's logo and a QR link on the card.
+// Use the existing JPEG buffers so opening this page needs no extra PSRAM.
+const int POWDER_CARD_Y = 80;
+const int POWDER_CARD_H = SCR_H-POWDER_CARD_Y;
+void powderMessage(const String &message) {
+  gfx->fillRect(0,POWDER_CARD_Y,SCR_W,POWDER_CARD_H,BG);
+  gText(24,132,message,MUTED,&FreeSans12pt7b);
+}
+void powderPage() {
+  page=POWDER_PAGE;
+  gfx->fillScreen(BG);
+  gText(24,48,"Powder forecast",AQUA,&FreeSansBold18pt7b);
+  gfx->fillRoundRect(450,16,116,46,8,PANEL);
+  gCentered(450,116,48,"SERVER",WHITE,&FreeSansBold12pt7b);
+  gfx->fillRoundRect(574,16,120,46,8,PANEL);
+  gCentered(574,120,48,"REFRESH",WHITE,&FreeSansBold12pt7b);
+  gfx->fillRoundRect(702,16,82,46,8,PANEL);
+  gCentered(702,82,48,"BACK",WHITE,&FreeSansBold12pt7b);
+  powderRequested=powderUrl.length()>0;
+  powderMessage(powderRequested?"Loading OpenSnow forecast...":"Tap SERVER to set the OpenSnow service address.");
+}
+bool fetchPowderCard(const char *slug) {
+  if(!camBuf || !decStore) return false;
+  String url=powderUrl+"/forecast/"+slug+(displayFahrenheit?"?units=imperial":"?units=metric");
+  WiFiClient client;
+  HTTPClient http;
+  http.setConnectTimeout(2500);
+  http.setTimeout(9000);
+  http.useHTTP10(true);
+  if(!http.begin(client,url)) return false;
+  int code=http.GET();
+  int length=http.getSize();
+  size_t received=0;
+  if(code==HTTP_CODE_OK && length>0 && length<=120000) {
+    WiFiClient *stream=http.getStreamPtr();
+    if(stream) received=stream->readBytes(camBuf,length);
+  }
+  http.end();
+  if(received==0 || received!=(size_t)length) return false;
+
+  uint16_t width=0,height=0;
+  if(TJpgDec.getJpgSize(&width,&height,camBuf,received)!=JDR_OK ||
+     width!=SCR_W || height!=POWDER_CARD_H) return false;
+  decW=width;
+  decH=height;
+  decBuf=decStore;
+  TJpgDec.setJpgScale(1);
+  JRESULT result=TJpgDec.drawJpg(0,0,camBuf,received);
+  decBuf=nullptr;
+  if(result!=JDR_OK) return false;
+  gfx->draw16bitRGBBitmap(0,POWDER_CARD_Y,decStore,width,height);
+  return true;
+}
+
 // ---------------- GT911 touch ----------------
 uint8_t gtAddr=0x5D;
 bool gtFound=false;
@@ -1423,7 +1510,8 @@ bool readTouch(int &x,int &y) {
 }
 
 void beginKeyboard(EditPurpose purpose,const String &title,const String &initial="") {
-  editPurpose=purpose; editTitle=title; editBuffer=initial; keyboardMode=(purpose==ZIP_CODE)?1:0; shiftKeys=(purpose!=CAM_URL); showWifiPassword=false; keyboard();
+  editPurpose=purpose; editTitle=title; editBuffer=initial; keyboardMode=(purpose==ZIP_CODE)?1:0;
+  shiftKeys=purpose!=CAM_URL && purpose!=POWDER_URL; showWifiPassword=false; keyboard();
 }
 void applyCamUrl() {
   String u=editBuffer; u.trim();
@@ -1434,6 +1522,19 @@ void applyCamUrl() {
   camUrlOverride=u; invalidateCustom();
   statusText=u.length()?"Custom camera set":"Custom camera cleared";
   saveSettings(); lastCamAttempt=0; home();
+}
+void applyPowderUrl() {
+  String url=editBuffer;
+  url.trim();
+  while(url.endsWith("/")) url.remove(url.length()-1);
+  if(url.length()==0 || (url.startsWith("http://") && url.length()>7 &&
+     url.indexOf(' ')<0 && url.indexOf('?')<0 && url.indexOf('#')<0 && url.indexOf('@')<0)) {
+    powderUrl=url;
+    saveSettings();
+    powderPage();
+  } else {
+    footer("Enter a LAN server URL starting with http://");
+  }
 }
 void handleKeyboard(int x,int y) {
   if(editPurpose==WIFI_PASS && y>=40 && y<75 && x>=248) {
@@ -1465,13 +1566,18 @@ void handleKeyboard(int x,int y) {
       applyCamUrl();
     } else if(editPurpose==ZIP_CODE) {
       applyZip();
+    } else if(editPurpose==POWDER_URL) {
+      applyPowderUrl();
     } else {
       if(editBuffer.length()>=2) searchCity(editBuffer);
       else citySearch();
     }
     return;
   }
-  if(editPurpose==WIFI_PASS) wifiList(); else if(editPurpose==ZIP_CODE) displayMenu(); else citySearch();
+  if(editPurpose==WIFI_PASS) wifiList();
+  else if(editPurpose==ZIP_CODE) displayMenu();
+  else if(editPurpose==POWDER_URL) powderPage();
+  else citySearch();
 }
 int indexIn(const Preset *arr,int n) {
   for(int i=0;i<n;i++)
@@ -1596,8 +1702,17 @@ void handleTap(int x,int y) {
   }
   if(page==HOME) {
     if(x>=676 && y<=76) settings();
+    else if(x>=20 && x<164 && y>=72 && y<112 && currentOpenSnowSlug()) powderPage();
     else if(x>=490 && x<636 && y>=438) clockMode();
     else if(x>=640 && y>=438) {lastWeatherAttempt=millis(); lastConfigFetch=0; updateWeather();}
+    return;
+  }
+  if(page==POWDER_PAGE) {
+    if(y>=16 && y<62) {
+      if(x>=702 && x<784) home();
+      else if(x>=574 && x<694) powderPage();
+      else if(x>=450 && x<566) beginKeyboard(POWDER_URL,"OpenSnow server URL",powderUrl);
+    }
     return;
   }
   if(x<UI_X0 || x>=UI_X0+640) return;
@@ -1637,6 +1752,13 @@ void loop() {
   unsigned long now=millis();
   bool idle=(now-lastTouchMs>3000);
   bool netGo=idle && !netBlocked(now);   // downloads may start
+  if(page==POWDER_PAGE && powderRequested && !pressed) {
+    powderRequested=false;
+    const char *slug=currentOpenSnowSlug();
+    if(!slug) powderMessage("OpenSnow forecast unavailable for this place.");
+    else if(WiFi.status()!=WL_CONNECTED) powderMessage("Wi-Fi unavailable. Reconnect, then tap REFRESH.");
+    else if(!fetchPowderCard(slug)) powderMessage("Forecast unavailable. Check the OpenSnow server, then tap REFRESH.");
+  }
   if(page==HOME && now-lastClockPaint>=1000) {
     lastClockPaint=now;
     bool wasDark=darkCity;
@@ -1675,7 +1797,8 @@ void loop() {
     int n=GROUP_COUNTS[cycleGroup];
     if(n>0) usePreset(list[(indexIn(list,n)+1)%n]);  // not in this group yet -> first entry
   }
-  if(WiFi.status()==WL_CONNECTED && netGo && (refreshRequested || now-lastWeatherAttempt>900000UL)) {
+  if(page!=POWDER_PAGE && WiFi.status()==WL_CONNECTED && netGo &&
+     (refreshRequested || now-lastWeatherAttempt>900000UL)) {
     refreshRequested=false;lastWeatherAttempt=millis();updateWeather();
     noteNet();
   }

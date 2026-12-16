@@ -37,6 +37,23 @@ Use your own port name (on Windows something like `COM5`). If the upload will no
 
 Tap **SET**, then **Wi-Fi networks**, pick your 2.4 GHz network and type the password. Then use **Fam places**, **Fav places**, **Ski resorts** or **Choose city**, **Units**, and **Cycle places** (steps through Off, 1, 3, 5, 10 minutes). Settings survive power loss.
 
+## OpenSnow powder forecasts
+
+Select Monarch, Breckenridge, Keystone, Crested Butte, or Telluride under **SET → Ski resorts**, then tap **POWDER** on the home screen. The forecast shows the five-day snowfall range and the amount of new snow forecast to be skiable each day, including the prior night. It uses the station's units setting and includes a QR code to open the detailed OpenSnow forecast on a phone.
+
+Live forecasts require an [OpenSnow partner API key](https://opensnow.com/api/index.html) with access to the [five-day snow forecast route](https://opensnow.com/api/routes/forecast_snow-detail_:id_or_slug__GET.html). Run the service on a computer reachable from the station over your LAN. The service renders the forecast for the display and holds the API key in its environment.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install 'Pillow>=10.1' qrcode
+read -rs -p 'OpenSnow partner API key: ' OPENSNOW_API_KEY
+export OPENSNOW_API_KEY
+python tools/opensnow_server.py --bind 192.168.18.10
+```
+
+Replace the example IP with the service computer's LAN address. On the station, tap **POWDER → SERVER**, enter `http://192.168.18.10:8765` using that address, and tap **OK**. Tap **REFRESH** to request a fresh forecast.
+
 ## How the screen works
 
 - The home screen is drawn at the full 800x480.
