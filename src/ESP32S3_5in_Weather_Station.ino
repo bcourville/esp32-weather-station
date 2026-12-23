@@ -12,12 +12,7 @@
 #include <TJpg_Decoder.h>
 #include <Preferences.h>
 #include <Arduino_GFX_Library.h>
-#include "FreeSans9pt7b.h"
-#include "FreeSans12pt7b.h"
-#include "FreeSans18pt7b.h"
-#include "FreeSansBold12pt7b.h"
-#include "FreeSansBold18pt7b.h"
-#include "FreeSansBold24pt7b.h"
+#include "smooth_font_data.h"
 #include <esp_heap_caps.h>
 #include "types.h"   // shared types (kept in a header so the auto-generated prototypes can see them)
 #include "powder_forecast.h"
@@ -75,10 +70,6 @@ struct ScaledGfx {
     gfx->drawRoundRect(sx(x), y * 2, w * 2, h * 2, r * 2, c);
     gfx->drawRoundRect(sx(x) + 1, y * 2 + 1, w * 2 - 2, h * 2 - 2, r * 2 - 1, c);
   }
-  void setTextColor(uint16_t c) { gfx->setTextColor(c); }
-  void setTextSize(int s) { gfx->setTextSize(s * 2); }
-  void setCursor(int x, int y) { gfx->setCursor(sx(x), y * 2); }
-  void print(const String &s) { gfx->print(s); }
 };
 ScaledGfx lcd;
 
@@ -197,7 +188,8 @@ void setBacklight(int duty) {
 
 // ---------------- Menu drawing helpers (320x240 coordinates, drawn 2x) ----------------
 void textAt(int x,int y,const String &s,uint16_t color=WHITE,int scale=2) {
-  lcd.setTextColor(color); lcd.setTextSize(scale); lcd.setCursor(x,y); lcd.print(s);
+  const SmoothFont &font=scale==1?TextMenuSmall:TextMenuLarge;
+  drawSmoothText(fb,SCR_W,SCR_H,flipScreen,lcd.sx(x),y*2+13*scale,s.c_str(),color,font);
 }
 void button(int x,int y,int w,int h,const String &label,bool active=true,int size=2) {
   lcd.fillRoundRect(x,y,w,h,6,active?PANEL:EDGE);
@@ -482,35 +474,30 @@ void panelFill(int x,int y,int w,int h,int r) {
   gfx->drawRoundRect(x,y,w,h,r,EDGE);
 }
 
-// Smooth-font text helpers (baseline coordinates, optional integer magnification).
-void gText(int x,int base,const String &s,uint16_t c,const GFXfont *f,int size=1) {
-  gfx->setFont(f); gfx->setTextSize(size); gfx->setTextColor(c);
-  gfx->setCursor(x,base); gfx->print(s);
-  gfx->setFont(NULL); gfx->setTextSize(1);
+// Anti-aliased text helpers using native baseline coordinates and 4-bit coverage.
+void gText(int x,int base,const String &s,uint16_t c,const SmoothFont *f) {
+  drawSmoothText(fb,SCR_W,SCR_H,flipScreen,x,base,s.c_str(),c,*f);
 }
-int gWidth(const String &s,const GFXfont *f,int size=1) {
-  int16_t bx,by; uint16_t bw,bh;
-  gfx->setFont(f); gfx->setTextSize(1);
-  gfx->getTextBounds(s,0,0,&bx,&by,&bw,&bh);
-  gfx->setFont(NULL);
-  return (int)bw*size;
+int gWidth(const String &s,const SmoothFont *f) {
+  return smoothTextBounds(*f,s.c_str()).width();
 }
-void gRight(int xr,int base,const String &s,uint16_t c,const GFXfont *f,int size=1) {
-  gText(xr-gWidth(s,f,size),base,s,c,f,size);
+void gRight(int xr,int base,const String &s,uint16_t c,const SmoothFont *f) {
+  gText(xr-smoothTextBounds(*f,s.c_str()).right,base,s,c,f);
 }
-void gCentered(int x,int w,int base,const String &s,uint16_t c,const GFXfont *f) {
-  gText(x+(w-gWidth(s,f))/2,base,s,c,f);
+void gCentered(int x,int w,int base,const String &s,uint16_t c,const SmoothFont *f) {
+  SmoothTextBounds bounds=smoothTextBounds(*f,s.c_str());
+  gText(x+(w-bounds.width())/2-bounds.left,base,s,c,f);
 }
 // Text with a 2px black shadow so it stays readable straight on the picture.
-void shadowText(int x,int base,const String &s,const GFXfont *f) {
+void shadowText(int x,int base,const String &s,const SmoothFont *f) {
   gText(x+2,base+2,s,0x0000,f);
   gText(x,base,s,WHITE,f);
 }
 int labelVal(int x,int base,const char *label,const String &val) {
-  gText(x,base,label,MUTED,&FreeSans12pt7b);
-  x+=gWidth(label,&FreeSans12pt7b)+10;
-  gText(x,base,val,WHITE,&FreeSans12pt7b);
-  return x+gWidth(val,&FreeSans12pt7b)+40;
+  gText(x,base,label,MUTED,&TextRegular12);
+  x+=gWidth(label,&TextRegular12)+10;
+  gText(x,base,val,WHITE,&TextRegular12);
+  return x+gWidth(val,&TextRegular12)+40;
 }
 
 void wifiIndicator() {
@@ -524,7 +511,7 @@ void wifiIndicator() {
 
 void homeFooter(const String &s) {
   darkRect(0,458,490,22);
-  gText(24,474,s.substring(0,50),MUTED,&FreeSans9pt7b);
+  gText(24,474,s.substring(0,50),MUTED,&TextRegular9);
 }
 
 bool clockDirty=true;
@@ -552,9 +539,9 @@ void drawClockOnly() {
   if(!clockDirty && key==lastClockKey) return;
   clockDirty=false; lastClockKey=key;
   darkRect(0,PANEL_Y+2,300,92);  // clock area
-  gText(24,402,t,WHITE,&FreeSansBold18pt7b);
-  if(ap.length()) gText(24+gWidth(t,&FreeSansBold18pt7b)+10,402,ap,AQUA,&FreeSansBold12pt7b);
-  gText(24,436,dateStr,MUTED,&FreeSans12pt7b);
+  gText(24,402,t,WHITE,&TextBold18);
+  if(ap.length()) gText(24+gWidth(t,&TextBold18)+10,402,ap,AQUA,&TextBold12);
+  gText(24,436,dateStr,MUTED,&TextRegular12);
 }
 
 bool isSkiResort();
@@ -568,13 +555,13 @@ void home() {
 
   // Top: place name straight on the picture, signal bars and SET.
   String placeLabel = location.name + ", " + location.country;
-  shadowText(24,54,trunc(placeLabel,24),&FreeSansBold24pt7b);
+  shadowText(24,54,trunc(placeLabel,24),&TextBold24);
   wifiIndicator();
   panelFill(690,16,92,46,8);
-  gCentered(690,92,48,"SET",WHITE,&FreeSansBold12pt7b);
+  gCentered(690,92,48,"SET",WHITE,&TextBold12);
   if(isSkiResort()) {
     panelFill(20,72,144,40,8);
-    gCentered(20,144,99,"POWDER",WHITE,&FreeSansBold12pt7b);
+    gCentered(20,144,99,"POWDER",WHITE,&TextBold12);
   }
 
   // Bottom: one translucent information panel across the screen.
@@ -585,15 +572,15 @@ void home() {
 
   // Temperature, right side.
   String temp=weatherValid?String(temperature,0):"--";
-  int tw=gWidth(temp,&FreeSansBold18pt7b);
+  int tw=gWidth(temp,&TextBold18);
   int tempX=752-tw;
-  gText(tempX,402,temp,YELLOW,&FreeSansBold18pt7b);
+  gText(tempX,402,temp,YELLOW,&TextBold18);
   gfx->drawCircle(tempX+tw+7,384,3,AQUA);                    // degree sign
   gfx->drawCircle(tempX+tw+7,384,4,AQUA);
-  gText(tempX+tw+16,402,displayFahrenheit?"F":"C",AQUA,&FreeSansBold12pt7b);
+  gText(tempX+tw+16,402,displayFahrenheit?"F":"C",AQUA,&TextBold12);
 
   // Conditions under the temperature.
-  gRight(784,436,trunc(description(weatherCode),22),WHITE,&FreeSans12pt7b);
+  gRight(784,436,trunc(description(weatherCode),22),WHITE,&TextRegular12);
 
   // Feels / humidity / wind on one line.
   String f=weatherValid?String(feels,0)+(displayFahrenheit?"F":"C"):"--";
@@ -604,9 +591,9 @@ void home() {
   labelVal(330,444,"WIND",w);
 
   panelFill(646,442,134,34,8);
-  gCentered(646,134,466,"REFRESH",WHITE,&FreeSansBold12pt7b);
+  gCentered(646,134,466,"REFRESH",WHITE,&TextBold12);
   panelFill(496,442,134,34,8);
-  gCentered(496,134,466,"CLOCK",WHITE,&FreeSansBold12pt7b);
+  gCentered(496,134,466,"CLOCK",WHITE,&TextBold12);
   footer(statusText);
 }
 
@@ -1299,30 +1286,30 @@ void drawClockPage(bool force) {
   else {cMain=dimC(0xF800,150); cAcc=dimC(0xF800,110); cWarm=dimC(0xF800,150); cMut=dimC(0xF800,80);}   // red only, easy on night vision
   gfx->fillScreen(0x0000);
   // Time, centred.
-  int tw=gWidth(t,&FreeSansBold24pt7b,4);
-  int aw=ap.length()?gWidth(ap,&FreeSansBold18pt7b)+16:0;
+  int tw=gWidth(t,&TextClock);
+  int aw=ap.length()?gWidth(ap,&TextBold18)+16:0;
   int x0=(SCR_W-tw-aw)/2;
-  gText(x0,250,t,cMain,&FreeSansBold24pt7b,4);
-  if(ap.length()) gText(x0+tw+16,250,ap,cAcc,&FreeSansBold18pt7b);
-  gCentered(0,SCR_W,312,ds,cAcc,&FreeSans18pt7b);
+  gText(x0,250,t,cMain,&TextClock);
+  if(ap.length()) gText(x0+tw+16,250,ap,cAcc,&TextBold18);
+  gCentered(0,SCR_W,312,ds,cAcc,&TextRegular18);
   // Temperature and conditions.
   String cond=cwx.valid?String(description(cwx.code)):String("Waiting for weather...");
   if(cwx.valid) {
     String unit=cwx.fahrenheit?"F":"C";
-    int tmw=gWidth(temp,&FreeSansBold18pt7b), uw=gWidth(unit,&FreeSansBold12pt7b), cw=gWidth(cond,&FreeSans18pt7b);
+    int tmw=gWidth(temp,&TextBold18), uw=gWidth(unit,&TextBold12), cw=gWidth(cond,&TextRegular18);
     int total=tmw+16+uw+40+cw;
     int x=(SCR_W-total)/2;
-    gText(x,390,temp,cWarm,&FreeSansBold18pt7b);
+    gText(x,390,temp,cWarm,&TextBold18);
     gfx->drawCircle(x+tmw+7,372,3,cAcc); gfx->drawCircle(x+tmw+7,372,4,cAcc);
-    gText(x+tmw+16,390,unit,cAcc,&FreeSansBold12pt7b);
-    gText(x+tmw+16+uw+40,390,cond,cMain,&FreeSans18pt7b);
-    gCentered(0,SCR_W,440,cwx.place,cMut,&FreeSans12pt7b);
+    gText(x+tmw+16,390,unit,cAcc,&TextBold12);
+    gText(x+tmw+16+uw+40,390,cond,cMain,&TextRegular18);
+    gCentered(0,SCR_W,440,cwx.place,cMut,&TextRegular12);
   } else {
-    gCentered(0,SCR_W,390,cond,cMut,&FreeSans18pt7b);
+    gCentered(0,SCR_W,390,cond,cMut,&TextRegular18);
   }
-  gText(20,40,"< EXIT",cMut,&FreeSans12pt7b);
+  gText(20,40,"< EXIT",cMut,&TextRegular12);
   String lvl=String(BRIGHT_NAMES[lv])+((autoNight&&lv==3&&brightLevel!=3)?" (auto)":"");
-  gRight(780,40,lvl,cMut,&FreeSans12pt7b);
+  gRight(780,40,lvl,cMut,&TextRegular12);
 }
 void clockMode() {
   page=CLOCK_PAGE;
@@ -1425,23 +1412,23 @@ String powderStatus() {
 }
 void paintPowderStatus(const String &message) {
   gfx->fillRect(0,446,SCR_W,34,BG);
-  gText(24,466,trunc(message,85),MUTED,&FreeSans9pt7b);
+  gText(24,466,trunc(message,85),MUTED,&TextRegular9);
   powderStatusShown=message;
 }
 void drawPowder() {
   gfx->fillScreen(BG);
-  gText(24,48,"Powder forecast",AQUA,&FreeSansBold18pt7b);
+  gText(24,48,"Powder forecast",AQUA,&TextBold18);
   gfx->fillRoundRect(574,16,120,46,8,PANEL);
-  gCentered(574,120,48,"REFRESH",WHITE,&FreeSansBold12pt7b);
+  gCentered(574,120,48,"REFRESH",WHITE,&TextBold12);
   gfx->fillRoundRect(702,16,82,46,8,PANEL);
-  gCentered(702,82,48,"BACK",WHITE,&FreeSansBold12pt7b);
+  gCentered(702,82,48,"BACK",WHITE,&TextBold12);
 
-  gText(24,112,trunc(location.name,25),WHITE,&FreeSansBold24pt7b);
-  gText(24,145,"Forecast by Open-Meteo",MUTED,&FreeSans12pt7b);
+  gText(24,112,trunc(location.name,25),WHITE,&TextBold24);
+  gText(24,145,"Forecast by Open-Meteo",MUTED,&TextRegular12);
   gfx->fillRoundRect(24,168,752,92,8,PANEL);
   gfx->drawRoundRect(24,168,752,92,8,EDGE);
-  gText(40,196,"5 ski days",AQUA,&FreeSans12pt7b);
-  gText(40,242,powderAmount(powderForecast.totalCm()),YELLOW,&FreeSansBold24pt7b);
+  gText(40,196,"5 ski days",AQUA,&TextRegular12);
+  gText(40,242,powderAmount(powderForecast.totalCm()),YELLOW,&TextBold24);
 
   for(int day=0;day<PowderForecast::N_DAYS;day++) {
     int x=24+day*152;
@@ -1450,15 +1437,15 @@ void drawPowder() {
     String date=powderForecast.date[day];
     String label=date.length()==10?date.substring(5,7)+"/"+date.substring(8,10):"";
     if(day==0) label="Today "+label;
-    gCentered(x,144,307,label,AQUA,&FreeSans9pt7b);
+    gCentered(x,144,307,label,AQUA,&TextRegular9);
     String amount=powderAmount(powderForecast.snowCm[day]);
-    const GFXfont *font=gWidth(amount,&FreeSansBold18pt7b)<=136?&FreeSansBold18pt7b:&FreeSansBold12pt7b;
+    const SmoothFont *font=gWidth(amount,&TextBold18)<=136?&TextBold18:&TextBold12;
     gCentered(x,144,351,amount,WHITE,font);
   }
 
-  gText(24,405,"Ski-day totals: 6 PM to 6 PM (local)",MUTED,&FreeSans12pt7b);
+  gText(24,405,"Ski-day totals: 6 PM to 6 PM (local)",MUTED,&TextRegular12);
   String modelTime=powderForecast.modelTime;
-  if(modelTime.length()) gText(24,437,"Model time: "+modelTime+" (local)",MUTED,&FreeSans9pt7b);
+  if(modelTime.length()) gText(24,437,"Model time: "+modelTime+" (local)",MUTED,&TextRegular9);
   paintPowderStatus(powderStatus());
 }
 void powderPage() {

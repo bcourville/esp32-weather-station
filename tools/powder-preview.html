@@ -92,6 +92,12 @@
           <option value="unavailable">Unavailable</option>
         </select>
       </label>
+      <label for="renderer">Text rendering
+        <select id="renderer">
+          <option value="smooth">Anti-aliased</option>
+          <option value="original">Original bitmap</option>
+        </select>
+      </label>
     </div>
     <div class="case">
       <div class="screen" role="group" aria-label="Simulated weather station display">
@@ -101,13 +107,13 @@
         <button type="button" class="screen-button" id="powder" hidden>Open powder forecast</button>
       </div>
     </div>
-    <p class="caption">Select a resort or change the units above. Click REFRESH, BACK, and POWDER on the display to try the touchscreen. The preview works offline.</p>
+    <p class="caption">Select a resort, change the units or compare text rendering. Click REFRESH, BACK, and POWDER on the display to try the touchscreen. The preview works offline.</p>
     <p id="announcement" class="visually-hidden" role="status" aria-live="polite"></p>
     <noscript>Enable JavaScript to draw the simulated display.</noscript>
   </main>
   <script>
-    // These monochrome GFX glyphs and bitmaps are embedded from src/FreeSans*.h.
-    // Using the firmware's actual raster fonts keeps the 800 x 480 drawing faithful.
+    // These monochrome GFX glyphs and bitmaps are embedded from src/FreeSans*.h
+    // for comparison with the original firmware.
     const fontData = {
       regular9: {
         bitmap: `
@@ -513,10 +519,1614 @@
       }
     };
 
-    const fonts = Object.fromEntries(Object.entries(fontData).map(([name, data]) => [name, {
+    // BEGIN GENERATED SMOOTH FONTS
+    // Digitized data copyright (c) 2010 Google Corporation
+    // 	with Reserved Font Arimo, Tinos and Cousine.
+    // Copyright (c) 2012 Red Hat, Inc.
+    // 	with Reserved Font Name Liberation.
+    //
+    // This Font Software is licensed under the SIL Open Font License,
+    // Version 1.1.
+    //
+    // This license is copied below, and is also available with a FAQ at:
+    // http://scripts.sil.org/OFL
+    //
+    // SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+    //
+    // PREAMBLE The goals of the Open Font License (OFL) are to stimulate
+    // worldwide development of collaborative font projects, to support the font
+    // creation efforts of academic and linguistic communities, and to provide
+    // a free and open framework in which fonts may be shared and improved in
+    // partnership with others.
+    //
+    // The OFL allows the licensed fonts to be used, studied, modified and
+    // redistributed freely as long as they are not sold by themselves.
+    // The fonts, including any derivative works, can be bundled, embedded,
+    // redistributed and/or sold with any software provided that any reserved
+    // names are not used by derivative works.  The fonts and derivatives,
+    // however, cannot be released under any other type of license.  The
+    // requirement for fonts to remain under this license does not apply to
+    // any document created using the fonts or their derivatives.
+    //
+    //
+    //
+    // DEFINITIONS
+    // "Font Software" refers to the set of files released by the Copyright
+    // Holder(s) under this license and clearly marked as such.
+    // This may include source files, build scripts and documentation.
+    //
+    // "Reserved Font Name" refers to any names specified as such after the
+    // copyright statement(s).
+    //
+    // "Original Version" refers to the collection of Font Software components
+    // as distributed by the Copyright Holder(s).
+    //
+    // "Modified Version" refers to any derivative made by adding to, deleting,
+    // or substituting ? in part or in whole ?
+    // any of the components of the Original Version, by changing formats or
+    // by porting the Font Software to a new environment.
+    //
+    // "Author" refers to any designer, engineer, programmer, technical writer
+    // or other person who contributed to the Font Software.
+    //
+    //
+    // PERMISSION & CONDITIONS
+    //
+    // Permission is hereby granted, free of charge, to any person obtaining a
+    // copy of the Font Software, to use, study, copy, merge, embed, modify,
+    // redistribute, and sell modified and unmodified copies of the Font
+    // Software, subject to the following conditions:
+    //
+    // 1) Neither the Font Software nor any of its individual components,in
+    //    Original or Modified Versions, may be sold by itself.
+    //
+    // 2) Original or Modified Versions of the Font Software may be bundled,
+    //    redistributed and/or sold with any software, provided that each copy
+    //    contains the above copyright notice and this license. These can be
+    //    included either as stand-alone text files, human-readable headers or
+    //    in the appropriate machine-readable metadata fields within text or
+    //    binary files as long as those fields can be easily viewed by the user.
+    //
+    // 3) No Modified Version of the Font Software may use the Reserved Font
+    //    Name(s) unless explicit written permission is granted by the
+    //    corresponding Copyright Holder. This restriction only applies to the
+    //    primary font name as presented to the users.
+    //
+    // 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+    //    Software shall not be used to promote, endorse or advertise any
+    //    Modified Version, except to acknowledge the contribution(s) of the
+    //    Copyright Holder(s) and the Author(s) or with their explicit written
+    //    permission.
+    //
+    // 5) The Font Software, modified or unmodified, in part or in whole, must
+    //    be distributed entirely under this license, and must not be distributed
+    //    under any other license. The requirement for fonts to remain under
+    //    this license does not apply to any document created using the Font
+    //    Software.
+    //
+    //
+    //
+    // TERMINATION
+    // This license becomes null and void if any of the above conditions are not met.
+    //
+    //
+    //
+    // DISCLAIMER
+    // THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+    // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+    // MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+    // OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.  IN NO EVENT SHALL THE
+    // COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+    // INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+    // DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+    // FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER
+    // DEALINGS IN THE FONT SOFTWARE.
+    const smoothFontData = {
+      regular9: {
+        bitmap: `
+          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
+          jWFqIgADvrM=
+        `,
+        glyphs: [
+          [0, 0, 0, 5, 0, 0],
+          [0, 3, 12, 5, 1, -11],
+          [18, 6, 4, 6, 0, -11],
+          [30, 10, 12, 10, 0, -11],
+          [90, 10, 14, 10, 0, -12],
+          [160, 16, 12, 16, 0, -11],
+          [256, 12, 12, 12, 0, -11],
+          [328, 3, 4, 3, 0, -11],
+          [334, 5, 17, 6, 1, -12],
+          [377, 5, 17, 6, 0, -12],
+          [420, 7, 6, 7, 0, -11],
+          [441, 10, 9, 11, 0, -10],
+          [486, 3, 4, 5, 1, -1],
+          [492, 6, 1, 6, 0, -4],
+          [495, 3, 2, 5, 1, -1],
+          [498, 5, 13, 5, 0, -12],
+          [531, 10, 12, 10, 0, -11],
+          [591, 9, 12, 10, 1, -11],
+          [645, 10, 12, 10, 0, -11],
+          [705, 10, 12, 10, 0, -11],
+          [765, 10, 12, 10, 0, -11],
+          [825, 10, 12, 10, 0, -11],
+          [885, 10, 12, 10, 0, -11],
+          [945, 10, 12, 10, 0, -11],
+          [1005, 10, 12, 10, 0, -11],
+          [1065, 10, 12, 10, 0, -11],
+          [1125, 3, 10, 5, 1, -9],
+          [1140, 3, 12, 5, 1, -9],
+          [1158, 10, 9, 11, 0, -10],
+          [1203, 10, 6, 11, 0, -8],
+          [1233, 10, 9, 11, 0, -10],
+          [1278, 10, 12, 10, 0, -11],
+          [1338, 16, 15, 18, 1, -12],
+          [1458, 12, 12, 12, 0, -11],
+          [1530, 10, 12, 12, 1, -11],
+          [1590, 13, 12, 13, 0, -11],
+          [1668, 12, 12, 13, 1, -11],
+          [1740, 11, 12, 12, 1, -11],
+          [1806, 10, 12, 11, 1, -11],
+          [1866, 13, 12, 14, 0, -11],
+          [1944, 11, 12, 13, 1, -11],
+          [2010, 3, 12, 5, 1, -11],
+          [2028, 8, 12, 9, 0, -11],
+          [2076, 11, 12, 12, 1, -11],
+          [2142, 9, 12, 10, 1, -11],
+          [2196, 13, 12, 15, 1, -11],
+          [2274, 11, 12, 13, 1, -11],
+          [2340, 14, 12, 14, 0, -11],
+          [2424, 11, 12, 12, 1, -11],
+          [2490, 14, 15, 14, 0, -11],
+          [2595, 11, 12, 13, 1, -11],
+          [2661, 11, 12, 12, 1, -11],
+          [2727, 11, 12, 11, 0, -11],
+          [2793, 11, 12, 13, 1, -11],
+          [2859, 12, 12, 12, 0, -11],
+          [2931, 17, 12, 17, 0, -11],
+          [3033, 12, 12, 12, 0, -11],
+          [3105, 12, 12, 12, 0, -11],
+          [3177, 11, 12, 11, 0, -11],
+          [3243, 4, 17, 5, 1, -12],
+          [3277, 5, 13, 5, 0, -12],
+          [3310, 4, 17, 5, 0, -12],
+          [3344, 9, 6, 8, 0, -11],
+          [3371, 12, 1, 10, -1, 3],
+          [3377, 4, 3, 6, 1, -13],
+          [3383, 10, 10, 10, 0, -9],
+          [3433, 9, 13, 10, 1, -12],
+          [3492, 9, 10, 9, 0, -9],
+          [3537, 9, 13, 10, 0, -12],
+          [3596, 10, 10, 10, 0, -9],
+          [3646, 5, 13, 5, 0, -12],
+          [3679, 9, 14, 10, 0, -9],
+          [3742, 8, 13, 10, 1, -12],
+          [3794, 2, 13, 4, 1, -12],
+          [3807, 4, 17, 4, -1, -12],
+          [3841, 8, 13, 9, 1, -12],
+          [3893, 2, 13, 4, 1, -12],
+          [3906, 13, 10, 15, 1, -9],
+          [3971, 8, 10, 10, 1, -9],
+          [4011, 10, 10, 10, 0, -9],
+          [4061, 9, 14, 10, 1, -9],
+          [4124, 9, 14, 10, 0, -9],
+          [4187, 5, 10, 6, 1, -9],
+          [4212, 9, 10, 9, 0, -9],
+          [4257, 5, 12, 5, 0, -11],
+          [4287, 8, 10, 10, 1, -9],
+          [4327, 9, 10, 9, 0, -9],
+          [4372, 13, 10, 13, 0, -9],
+          [4437, 9, 10, 9, 0, -9],
+          [4482, 9, 14, 9, 0, -9],
+          [4545, 9, 10, 9, 0, -9],
+          [4590, 6, 17, 6, 0, -12],
+          [4641, 3, 17, 5, 1, -12],
+          [4667, 6, 17, 6, 0, -12],
+          [4718, 10, 3, 11, 0, -7],
+        ]
+      },
+      regular12: {
+        bitmap: `
+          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
+        `,
+        glyphs: [
+          [0, 0, 0, 7, 0, 0],
+          [0, 3, 17, 7, 2, -16],
+          [26, 7, 5, 9, 1, -16],
+          [44, 14, 17, 13, 0, -16],
+          [163, 13, 20, 13, 0, -17],
+          [293, 21, 17, 21, 0, -16],
+          [472, 16, 17, 16, 0, -16],
+          [608, 3, 5, 5, 1, -16],
+          [616, 7, 22, 8, 1, -16],
+          [693, 7, 22, 8, 0, -16],
+          [770, 9, 9, 9, 0, -16],
+          [811, 12, 12, 14, 1, -13],
+          [883, 3, 6, 7, 2, -2],
+          [892, 6, 2, 8, 1, -6],
+          [898, 3, 3, 7, 2, -2],
+          [903, 7, 17, 7, 0, -16],
+          [963, 13, 17, 13, 0, -16],
+          [1074, 12, 17, 13, 1, -16],
+          [1176, 12, 17, 13, 1, -16],
+          [1278, 12, 17, 13, 1, -16],
+          [1380, 13, 17, 13, 0, -16],
+          [1491, 12, 17, 13, 1, -16],
+          [1593, 12, 17, 13, 1, -16],
+          [1695, 12, 17, 13, 1, -16],
+          [1797, 12, 17, 13, 1, -16],
+          [1899, 12, 17, 13, 1, -16],
+          [2001, 3, 13, 7, 2, -12],
+          [2021, 3, 16, 7, 2, -12],
+          [2045, 12, 13, 14, 1, -13],
+          [2123, 12, 8, 14, 1, -11],
+          [2171, 12, 13, 14, 1, -13],
+          [2249, 12, 17, 13, 1, -16],
+          [2351, 22, 20, 24, 1, -16],
+          [2571, 16, 17, 16, 0, -16],
+          [2707, 13, 17, 16, 2, -16],
+          [2818, 16, 17, 17, 1, -16],
+          [2954, 15, 17, 17, 2, -16],
+          [3082, 13, 17, 16, 2, -16],
+          [3193, 12, 17, 15, 2, -16],
+          [3295, 16, 17, 19, 1, -16],
+          [3431, 14, 17, 17, 2, -16],
+          [3550, 3, 17, 7, 2, -16],
+          [3576, 11, 17, 12, 0, -16],
+          [3670, 14, 17, 16, 2, -16],
+          [3789, 11, 17, 13, 2, -16],
+          [3883, 16, 17, 20, 2, -16],
+          [4019, 14, 17, 17, 2, -16],
+          [4138, 17, 17, 19, 1, -16],
+          [4283, 13, 17, 16, 2, -16],
+          [4394, 17, 22, 19, 1, -16],
+          [4581, 15, 17, 17, 2, -16],
+          [4709, 14, 17, 16, 1, -16],
+          [4828, 15, 17, 15, 0, -16],
+          [4956, 15, 17, 17, 1, -16],
+          [5084, 16, 17, 16, 0, -16],
+          [5220, 23, 17, 23, 0, -16],
+          [5416, 16, 17, 16, 0, -16],
+          [5552, 16, 17, 16, 0, -16],
+          [5688, 14, 17, 15, 0, -16],
+          [5807, 6, 22, 7, 1, -16],
+          [5873, 7, 17, 7, 0, -16],
+          [5933, 5, 22, 7, 0, -16],
+          [5988, 11, 9, 11, 0, -16],
+          [6038, 15, 2, 13, -1, 4],
+          [6053, 6, 4, 8, 1, -17],
+          [6065, 13, 13, 13, 1, -12],
+          [6150, 12, 17, 13, 1, -16],
+          [6252, 11, 13, 12, 1, -12],
+          [6324, 11, 17, 13, 1, -16],
+          [6418, 12, 13, 13, 1, -12],
+          [6496, 7, 17, 7, 0, -16],
+          [6556, 11, 18, 13, 1, -12],
+          [6655, 11, 17, 13, 1, -16],
+          [6749, 3, 17, 5, 1, -16],
+          [6775, 5, 22, 5, -1, -16],
+          [6830, 11, 17, 12, 1, -16],
+          [6924, 3, 17, 5, 1, -16],
+          [6950, 18, 13, 20, 1, -12],
+          [7067, 11, 13, 13, 1, -12],
+          [7139, 12, 13, 13, 1, -12],
+          [7217, 12, 18, 13, 1, -12],
+          [7325, 11, 18, 13, 1, -12],
+          [7424, 7, 13, 8, 1, -12],
+          [7470, 12, 13, 12, 0, -12],
+          [7548, 7, 16, 7, 0, -15],
+          [7604, 11, 13, 13, 1, -12],
+          [7676, 12, 13, 12, 0, -12],
+          [7754, 18, 13, 17, 0, -12],
+          [7871, 12, 13, 12, 0, -12],
+          [7949, 12, 18, 12, 0, -12],
+          [8057, 10, 13, 12, 1, -12],
+          [8122, 8, 22, 8, 0, -16],
+          [8210, 3, 22, 6, 2, -16],
+          [8243, 8, 22, 8, 0, -16],
+          [8331, 12, 4, 14, 1, -9],
+        ]
+      },
+      bold12: {
+        bitmap: `
+          v/qv+q/5n/mf+I/4j/d/93/2b/Zv9QAAAAC/+r/6v/q/+m/7Bv/F/7Bf+0/6BP+k/5BP+T/4A/+C/3Av9wAAX3AA7gAACPQAH7AA
+          AL8QBPgAAA7gAH9QAAL7AAryAP///////wu9/LvP67AAvxAF9wAAH8AAnzAABPgADOAAn///////V777u9/btADtAAj1AAAfsACv
+          IAAE+AAN4AAAf1AB/AAACfMAP5AAAAAAAIMAAAAAAA5gAAAAGM7/2SAAPv////5ADP/F6c/9Af/xDmHv9C//AOYJ2kDv+R5gAAAI
+          ///7UQAACf///+kQAAOd///9EAAADpr/+QAAAOYF/9WtcA5gH/9v/RDmBf/R7/2Oqv/4BO/////7EAGM7+2lAAAAAOYAAAAAAA5g
+          AAAAff6iAAAAf+EAAI/9/+EAAC/1AAAf+QL/gAAL+gAABP9AC/wABv4gAABv8gCv0AHvYAAABv8gCv0Ar8AAAABP9ADPwE/zAAAA
+          Ae+QL/cd+Bjf6RAH/+/9GP0L/9/8AAbf6iP/Q/9gT/UAAAAAz5B/8QDvkAAAAH/hCf8ADfoAAAAu9QCf8ADfoAAAC/oAB/8QDvgA
+          AAX+IAA/9gX/QAAB72AAAK/+/7AAAJ/AAAAAjf6RAAAAKd/aIAAAAALv///jAAAACv9RX/oAAAAM+wAN/AAAAAv8AD/6AAAACf8m
+          7+IAAAAE///9MAAAABn//nAAAAAD7//3AATHEC7/vf8gCf8gn/oE/7Ae+wDP8gCv+I/1AO/xAB3//8AAz/YAAu//UABv/4Ra///6
+          lgr////9v//5AFvv7HEFrdav96/2n/WP9H/zf/MACv+gBP/hAM/3AE/+EAv/gAH/8wBP/gAI/7AAr/kAC/+AAM/3AAv/cACv+AAJ
+          /5AAf/sABP/gAB//MACv+AAE/+EADP9wAE/+EACv+q/6AALv9AAH/9AAHv9QAJ/7AAT/8QAP/0AAz/cACf+QAI/6AAf/sAB/+wAI
+          /6AAn/kADP9wAP/0AD//EAj/sAHv9QB//AAe/0AK/6AAAAj+AAAAB/0AAEtG/CiQr/7+//Fq7//8gQBv/7AABP+O+QAd/Af/QAGk
+          ALQAAABMxAAAAAAF/1AAAAAAX/UAAAAABf9QAAAAAF/1AAAP///////x////////GZmb/7mZkAAAX/UAAAAABf9QAAAAAF/1AAAA
+          AAX/UAAAAAAmYgAAAF//Ff/xX/8V//EA3wAfwAf4Au4gH///8f///x3d3dBv/2//b/9v/wAH/1AAr/IADf4AAf+wAE/4AAf/UACv
+          8gAN/gAB/7AAT/gAB/9QAK/yAA3+AAH/wABP+QAH/2AAr/MAAAACne60AAAD7///9wAA3/2c//MAX/4QCv+gCv+QAE/+AN/2AAH/
+          8g7/UAAP/0D/9AAA7/Uf/0AADv9Q//QAAP/1Dv9QAA//QM/2AAL/8gn/kABf/QBP/hAL/5AAz/2s//IAAu////UAAAKd/qMAAAAE
+          z/0AAAKv//0AAE//7/0AAF/mb/0AAFgQb/0AAAAAb/0AAAAAb/0AAAAAb/0AAAAAb/0AAAAAb/0AAAAAb/0AAAAAb/0AAAAAb/0A
+          AAAAb/0AADd3r/53dX//////+n//////+gAEvv7HEAAI/////BAF//2s//kAv/wQCf/gDO5gAE//EAAAAAX/8QAAAADP/AAAAACv
+          /1AAAAGv/5AAAAHP/4AAAALf/3AAAALf/kAAAADP/jAAAACP/zAAAAAe/+u7u7tD///////2P///////YAAFvv7HEAAJ/////RAG
+          //2t//oA3/oACv/gHN5AAF//AAAAAAf/0AAAABXv9gAAA///1gAAAD//5yAAAAKr3/9gAAAAAI//IAAAAADv9kzeEAAP/3P/+QAG
+          //UL//28//0QHP////4wAAa+/sgQAAAAAB7/8AAAAACf//AAAAAE///wAAAADfz/8AAAAI/0//AAAAP/gv/wAAAM/RL/8AAAf/QC
+          //AAAu+QAv/wAAv+EAL/8ABf9QAC//AAr///////86////////NHd3d4//dxAAAAAv/wAAAAAAL/8AAAAAAC//AABP/////7AE//
+          ////sAX/13d3dQBv+wAAAAAH/6AAAAAAj/kAAAAACf+Y3+owAK//////UAv//az//hCLuQAG//YAAAAADf+QAAAAAL/6LN4wAA3/
+          kO/7AAb/9Qf//az//AAK/////SAABb7+xxAAAAB87scQAAHP///8EACv/6v/+AA//zAF7JAJ/5AAAAAAz/UAAAAAD/833+owAf/7
+          ///+QC///Hn//QH//AAF//Qf/2AADv9g7/YAAN/3Cv+QAA7/YF/+MAf/8gDP/qv/+wAC3////RAAAY3uxxAA///////0///////0
+          q7u7u+/0AAAABP+wAAAAHf8wAAAAn/kAAAAD/+EAAAAM/4AAAABf/hAAAADP+AAAAAP/8gAAAAn/wAAAAA7/cAAAAC//QAAAAF//
+          EAAAAH/+AAAAAI/+AAAAAAW+/sgQAAr////+MAb/+Vfv/AC/+wAG//EM/4AAP/8gr/oABf/xA//1Es/4AATf///oAAA5///8YABO
+          /5V9/6AN/4AAL/9C//MAAN/4P/8wAA3/kf/4AAL/9gr/+Wff/hAc/////1AABr7+ySAAAAW+/rQAAAr////3AAb//Z3/9ADf+wAL
+          /7Af/1AAT/8S//MAAf/zL/9QAC//UO/7AAj/9gj/+4r//3Ac///93/YAGN/ZHf9QAAAAAP/yAAAAAF/+AHznABz/gAb/+53/4QAL
+          ////5AAABs79kgAAr/qv+q/6r/oAAAAAAAAAAAAAr/qv+q/6r/qv+6/7r/uv+wAAAAAAAAAAAACv+6/7r/uv+gP5BvcM8m+wAAAA
+          AAFsEAAAAEr/8QAAJ9///QAFv///pACe///XEAAP/+pAAAAA/8IAAAAAD//pMAAAAI7//9cQAAAFv///pAAAACff//0AAAAASu/x
+          AAAAAAFsEP///////////////5mZmZmZmQAAAAAAAAAAAAAAAJmZmZmZmf///////////////8YQAAAAAA//pAAAAADf//2CAAAA
+          Sv//+2EAAAF8///pAAAAA57/8QAAAAAc/xAAAAOe//EAAWz//+kASu//+1AA3//9ggAAD/+kAAAAAMYQAAAAAAAAF87+txAAPv//
+          //0gHv/8rf/8CP/0AAf/8r7pAAAf/0AAAAAF//IAAAAE7/kAAAAH//kAAAAK/+UAAAAF/+IAAAAAr/cAAAAAAAAAAAAAAAAAAAAA
+          AA3/gAAAAADf+AAAAAAN/4AAAAAA3/gAAAAAAAADjO/9txAAAAAAPP/rq8/+YAAAAH/5MAAAFu+gAACP0wAAAAABz4AAb8EAAAAA
+          AAHvIB7iAAAAAAAABvgI9wAAbO6hf1AfwO8QAb/arsvxAN4/sACvkAAu/AAM9vcAT8AAAJ+AAN6PUAn2AAAL9AAfyfQAvyAAAf8A
+          BfifUAzzAACfwADPJ/cAr5AAfdsAn5BPsAP/yt5L+t+wAO8gBL7qID3sYAAH+wAAAAAAAAAAAAz5AAAAAABbAAAALfxQAAAWz/MA
+          AAAZ/+y73/+iAAAAAAOM7+2nIAAAAAAAAI//0AAAAAAADf//MAAAAAAE/+/5AAAAAACf+P/gAAAAAA7/LP9AAAAABf/Af/oAAAAA
+          r/cC/+EAAAAf/yAM/1AAAAb/wAB/+wAAAL/3AAL/8QAAL///////YAAH///////7AADP/JmZmv/yAC//MAAADf9wCP/QAAAAj/wA
+          3/gAAAAD//M//zAAAAAN/4Bv/////scQAG///////+MAb/+YiJz//QBv/xAAAJ//MG//EAAAT/9Ab/8QAABf/yBv/xAAFN/6AG//
+          /////5EAb//////8cQBv/5iImu/+QG//EAAAG//Qb/8QAAAF//Nv/xAAAAX/82//EAAAC//xb/+YiJrv/6Bv///////7EG//////
+          2lAAAABa3v7IIAAAPf/////3AAPv/+y9//9wDf/3AAA8//Jf/3AAAADLcq/+AAAAAAAA3/oAAAAAAADv+AAAAAAAAP/3AAAAAAAA
+          7/gAAAAAAADf+gAAAAAAAJ/+EAAAAAAAT/+AAAAAq2EL//gQACr/9gLv//y9//+gACz/////+QAAAEne/ccgAG////7aUAAAb///
+          ///9QABv/6qr7//1AG//EAAG//4gb/8QAABP/5Bv/xAAAAr/4G//EAAABv/yb/8QAAAD//Rv/xAAAAP/9W//EAAABP/zb/8QAAAG
+          //Jv/xAAAAv/0G//EAAAX/9wb/8QAAb//RBv/6qr7//0AG///////TAAb////+thAABv///////5Bv///////5Bv/6qqqqqmBv/x
+          AAAAAABv/xAAAAAABv/xAAAAAABv/xAAAAAABv///////QBv///////QBv/6qqqqqQBv/xAAAAAABv/xAAAAAABv/xAAAAAABv/x
+          AAAAAABv/6qqqqqqFv////////Fv////////EG///////8b///////xv/6qqqqqG//EAAAAAb/8QAAAABv/xAAAAAG//EAAAAAb/
+          //////hv//////+G//qqqqqlb/8QAAAABv/xAAAAAG//EAAAAAb/8QAAAABv/xAAAAAG//EAAAAAb/8QAAAAAAAAWd7+yUAAAALP
+          /////7EAAu///L3//9EAz/+BAAKv/4Bf/4AAAACrcwr/4QAAAAAAAN/6AAAAAAAADv+AAAAAAAAA//cAAA////8+/4AAAP////Pf
+          +wAACIiP/zn/4QAAAAD/80//kAAAAA//MM//kQAATP/zAu///Lzv//oAAs//////1gAAAEne/slQAABv/xAAAAv/tv/xAAAAv/tv
+          /xAAAAv/tv/xAAAAv/tv/xAAAAv/tv/xAAAAv/tv/xAAAAv/tv////////tv////////tv/93d3d7/tv/xAAAAv/tv/xAAAAv/tv
+          /xAAAAv/tv/xAAAAv/tv/xAAAAv/tv/xAAAAv/tv/xAAAAv/sG//Fv/xb/8W//Fv/xb/8W//Fv/xb/8W//Fv/xb/8W//Fv/xb/8W
+          //Fv/xAAAA////sAAA////sAAAu77/sAAAAAv/sAAAAAv/sAAAAAv/sAAAAAv/sAAAAAv/sAAAAAv/sAAAAAv/sAAAAAv/sAAAAA
+          v/pazQAA3/lv/3AE//Ye//zP/+EE/////kAAKd/9kgBv/xAAAC3/0m//EAAB3/4gb/8QAB3/4gBv/xABz/4wAG//EBz/4wAAb/8R
+          v/4wAABv/xv/4wAAAG//v/+wAAAAb/////gAAABv//qv/0AAAG//cB3/4gAAb/8QA+/8AABv/xAAb/+QAG//EAAJ//YAb/8QAAHP
+          /zBv/xAAAC7/0W//EAAABf/7b/8QAAAABv/xAAAAAG//EAAAAAb/8QAAAABv/xAAAAAG//EAAAAAb/8QAAAABv/xAAAAAG//EAAA
+          AAb/8QAAAABv/xAAAAAG//EAAAAAb/8QAAAABv/xAAAAAG//qqqqqpb///////5v///////gb//2AAAAb//2b//7AAAAr//2b///
+          EAAA7//2b/3/UAAE/9/2b/r/kAAJ/6/2b/rP4AAN/K/2b/qP9AA/96/2b/o/+AB/86/2b/oO/QDP0K/2b/oJ/zL/kK/2b/oE/3b/
+          QK/2b/oA77r+AK/2b/oAr+76AK/2b/oAX//1AK/2b/oAH//hAK/2b/oAC/+gAK/2b/oABv9gAK/2b//AAAAF/7b//2AAAF/7b//+
+          EAAF/7b///cAAF/7b/v/4QAF/7b/mv+QAF/7b/ov/yAF/7b/oI/7AF/7b/oB7/QF/7b/oAf/wF/7b/oADf9V/7b/oABf/V/7b/oA
+          AM/6/7b/oAAE///7b/oAAAv//7b/oAAAP//7b/oAAACf/7AAAEne/sggAAACz/////+AAALv//y9//+QAM//kQADz/9gT/+AAAAB
+          3/0J/+EAAAAG//Tf+gAAAAAf/37/gAAAAADv+f/3AAAAAA3/rv+AAAAAAO/5z/sAAAAAH/95//EAAAAG//M//5AAAAHf/QC//5EA
+          A8//QAHf//y9//+AAAG//////mAAAABJ3v63EAAAb/////2kAAb///////kAb/+6qs//9wb/8QAALv/Qb/8QAAB//yb/8QAABf/y
+          b/8QAAB//xb/8QAAPv/Ab/+qqs//9Ab///////cAb/////2TAAb/8QAAAAAAb/8QAAAAAAb/8QAAAAAAb/8QAAAAAAb/8QAAAAAA
+          b/8QAAAAAAAAAEne/rcgAAACv/////9wAALf//y9//+QAL//kQADz/9QT/+QAAAB7/0J/+EAAAAG//Pf+gAAAAAf/37/gAAAAADv
+          +f/3AAAAAA3/rv+AAAAAAO/53/oAAAAAH/95/+EAAAAG//RP/4AAAAHf/gDP/3AAAr//YALv/+qb//+wAAPf/////6EAAABr7//7
+          QAAAAAAAz/sAAAAAAAAH//UAAAAAAAAe//yaEAAAAABP///xAAAAAAA77+wAb/////7ZMABv///////3AG//uqq8//9Qb/8QAABP
+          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
+          Bf/m////QF//6Vfv/QX/+QAF//Rf/zAADv+F//AAAM/5X/4AAAv/pf/wAADP+V//MAAO/3X/+QAF//Rf//hG7/0F/+f///4wb/0G
+          zuowAAACje/ZIAAE7////kAB7/xVv/4Qj/4QAe7VDP+QAAAAAP/3AAAAAB//YAAAAAD/9wAAAAAN/5AAC+1wj/4QAv/0Au/8Vd/8
+          AATv///9IAACnf7HEAAAAAAAX/8AAAAABf/wAAAAAF//AAAAAAX/8ABs7rNf/wCP///4//A//8Vb//8J/+EADf/w3/kAAI//Dv9w
+          AAX/8P/2AABP/w//cAAG//Df+QAAj/8J/+EAHv/wT//FXO//AJ///+b/8AB9/qM//xAAAp3+xwAABe////sAAu/4I7/4AJ/7AAHv
+          4Q3/cAAL/0D///////cf//////+A//cREREQDf+AAAAAAJ/9AAHtwgLv+1S/+wAF/////BAAAp3+xxAAAAbO7RAG///xAK/9RAAL
+          /4AAn////xn////xJM/6RAAL/4AAAL/4AAAL/4AAAL/4AAAL/4AAAL/4AAAL/4AAAL/4AAAL/4AAAL/4AAAAbO6zL/8Qj///9v/w
+          P//FXO//Cf/hAB7/8N/6AACP/w7/cAAF//D/9gAAT/8P/3AABv/w3/kAAI//Cf/hAB7/8E//xVzv/wCf///n//AAff6jT/8AAAAA
+          Bv/gOKsAAK/6A//7RJ//QAf/////gAADne/aQABf/wAAAAAF//AAAAAAX/8AAAAABf/wAAAAAF/+BL7rQAX/5P///0Bf/tyL//wF
+          //sACv/xX/9AAE//Jf/xAAL/81//AAAv/zX/8AAC//Nf/wAAL/81//AAAv/zX/8AAC//Nf/wAAL/81//AAAv/zBf/1//JmYAAF//
+          X/9f/1//X/9f/1//X/9f/1//X/9f/1//AF//AF//ACZmAAAAAF//AF//AF//AF//AF//AF//AF//AF//AF//AF//AF//AF//AF//
+          AF//AG/+Jt/9b//3Xv1wX/8AAAAABf/wAAAAAF//AAAAAAX/8AAAAABf/wAB3/kF//AAv/oAX/8An/wQBf/wf/0QAF//X/4gAAX/
+          /v/AAABf////cAAF//t//iAAX/8Az/oABf/wBP/0AF//AAr/0AX/8AAu/3Bf/wAAj/4gX/9f/1//X/9f/1//X/9f/1//X/9f/1//
+          X/9f/1//X/9f/2/7Bc7YACruswX/xf//+S7//+Ff/tqO//rYv/+F//oAX//iAN/7X/8wAP/6AAj/1f/xAA3/cAB//V//AADf9gAG
+          /9X/8AAN/2AAb/1f/wAA3/YABv/V//AADf9gAG/9X/8AAN/2AAb/1f/wAA3/YABv/V//AADf9gAG/9Bv+wS+60AF/8T///9AX/7c
+          i//8Bf/7AAr/8V//QABP/yX/8QAC//Nf/wAAL/81//AAAv/zX/8AAC//Nf/wAAL/81//AAAv/zX/8AAC//Nf/wAAL/8wAAF87+tg
+          AAA9/////BAB3/1lj/+gB//iAAX/8wz/kAAA7/cP/3AAAM/6H/9gAAC/+g//cAAAz/oM/6AAAO/3B//yAAb/8gHf/WSP/5AAPf//
+          //oAAAF87+pQAG/9Bc7rQAX/1////0Bf//lX7/0F//kABf/0X/8wAA7/hf/wAADP+V/+AAAL/6X/8AAAz/lf/zAADv91//kABf/0
+          X//4R+/9Bf/o///+MF//Bs7qMAX/8AAAAABf/wAAAAAF//AAAAAAX/8AAAAABf/wAAAAAABc7rM//xCP///3//A//8Vb//8J/+EA
+          Hf/w3/oAAI//Dv9wAAX/8P/2AABP/w//cAAG//Df+QAAj/8J/+EAHv/wT//FXO//AJ///+f/8AB9/qNP/wAAAAAE//AAAAAAT/8A
+          AAAABP/wAAAAAE//AAAAAAT/8G/7Ce1f/H//X/3fzV//0gBf/1AAX/8QAF//AABf/wAAX/8AAF//AABf/wAAX/8AAF//AAAAa+/s
+          YQAL/////RBv/VNL/6Cf9wAB7bCP/WIAAAA////qUQAE3////kAABIvv/+EAAAAF7/Ss0AAAv/W/+1NH//Et/////1ABjO/tkwAA
+          H/IAAG/yAADP8gC////4v///+CX/9UIB//IAAf/yAAH/8gAB//IAAf/yAAH/8gAB//MAAP/7VAC///sAKu7Xj/wAAF//CP/AAAX/
+          8I/8AABf/wj/wAAF//CP/AAAX/8I/8AABf/wj/wAAF//CP/AAAb/8H/+AACf/wb/9AAu//Av/+mOz/8An///0//wAH39kR//EL/7
+          AAAF//Fv/xAACv+wH/9QAB7/UAr/oABf/hAF/+AAn/kAAe/0AO/0AACv+AT/0AAAT/0I/4AAAA7/Lf8wAAAJ/4/8AAAABP//9wAA
+          AADf//IAAAAAj/+wAADv8gAJ//MAB/+b/1AAz/9wAK/1f/gAH/77AA3/E/+wBf+P4AH/wA7+AJ/T/zBf+ACv8w35DvcI/1AG/2L/
+          UL+wv/EAP/lv8gf+DvwAAO/J/QBP9v+AAAr/z5AA78/0AABv//UAC///EAAC//8QAH//wAAADv/AAAP/+AAAT/9AAB7/gI/9AAn/
+          wADP+AT/8wAD//Pf9wAAB//v+wAAAAv//iAAAABv/7AAAAAe//9QAAAL/6/+IAAG/9Cf+wAC7/QB7/cAz/kABf/yf/4QAAv/wJ/8
+          AAAG//FP/yAACv+gDf9wAA7/UAf/wABP/gAB//IAn/kAAK/2AN/zAABf+wL/0AAADv8W/3AAAAj/Wv8gAAAC/677AAAAAL//9gAA
+          AABv//EAAAAAHv+gAAAAAB7/UAAAAACP/QAAAAV6//UAAAAL//+gAAAACv/GAAAAAI/////4CP////+ANmZo//YAAAHf+wAAAJ/+
+          EAAAX/9AAAAu/5AAAAv/wAAAB//iAAAD//YAAADf/mZmZh//////8v//////IAAAbf/QAG///QAM/9UwAO/1AAAO/yAAAO/yAAAO
+          /yAAAO/yAAAv/xAAPP/AAJ//wgAJ/+gAADfv+gAABP/xAAAP/yAAAO/yAAAO/yAAAO/yAAAO/1AAAM/9UwAG///QAAbf/T/+P/4/
+          /j/+P/4//j/+P/4//j/+P/4//j/+P/4//j/+P/4//j/+P/4//j/+j/2RAAj//7AAJK//IAAB7/QAAA3/QAAAz/QAAAz/QAAAz/QA
+          AAv/cAAAf/5hAACf//AABd//AAX/+VAAv/kAAAz/UAAAz/QAAAz/QAAA3/QAAB7/QAJK//IAj//7AAj/2RAABL7sggAAMR/////I
+          evIft4v////yBAAAF878YA==
+        `,
+        glyphs: [
+          [0, 0, 0, 7, 0, 0],
+          [0, 4, 17, 8, 2, -16],
+          [34, 9, 6, 11, 1, -16],
+          [61, 13, 17, 13, 0, -16],
+          [172, 13, 20, 13, 0, -17],
+          [302, 21, 17, 21, 0, -16],
+          [481, 16, 17, 17, 1, -16],
+          [617, 4, 6, 6, 1, -16],
+          [629, 7, 22, 8, 1, -16],
+          [706, 7, 22, 8, 0, -16],
+          [783, 10, 9, 9, 0, -16],
+          [828, 13, 13, 14, 1, -13],
+          [913, 5, 8, 7, 1, -3],
+          [933, 7, 3, 8, 0, -7],
+          [944, 4, 4, 7, 1, -3],
+          [952, 7, 17, 7, 0, -16],
+          [1012, 13, 17, 13, 0, -16],
+          [1123, 12, 17, 13, 1, -16],
+          [1225, 13, 17, 13, 0, -16],
+          [1336, 13, 17, 13, 0, -16],
+          [1447, 14, 17, 13, 0, -16],
+          [1566, 13, 17, 13, 0, -16],
+          [1677, 13, 17, 13, 0, -16],
+          [1788, 12, 17, 13, 1, -16],
+          [1890, 13, 17, 13, 0, -16],
+          [2001, 13, 17, 13, 0, -16],
+          [2112, 4, 13, 8, 2, -12],
+          [2138, 4, 17, 8, 2, -12],
+          [2172, 13, 13, 14, 1, -13],
+          [2257, 12, 8, 14, 1, -11],
+          [2305, 13, 13, 14, 1, -13],
+          [2390, 13, 17, 15, 1, -16],
+          [2501, 21, 21, 23, 1, -16],
+          [2722, 17, 17, 17, 0, -16],
+          [2867, 16, 17, 17, 1, -16],
+          [3003, 16, 17, 17, 1, -16],
+          [3139, 16, 17, 17, 1, -16],
+          [3275, 15, 17, 16, 1, -16],
+          [3403, 13, 17, 15, 1, -16],
+          [3514, 17, 17, 19, 1, -16],
+          [3659, 15, 17, 17, 1, -16],
+          [3787, 5, 17, 7, 1, -16],
+          [3830, 12, 17, 13, 0, -16],
+          [3932, 16, 17, 17, 1, -16],
+          [4068, 13, 17, 15, 1, -16],
+          [4179, 18, 17, 20, 1, -16],
+          [4332, 15, 17, 17, 1, -16],
+          [4460, 17, 17, 19, 1, -16],
+          [4605, 15, 17, 16, 1, -16],
+          [4733, 17, 22, 19, 1, -16],
+          [4920, 16, 17, 17, 1, -16],
+          [5056, 16, 17, 16, 0, -16],
+          [5192, 15, 17, 15, 0, -16],
+          [5320, 15, 17, 17, 1, -16],
+          [5448, 16, 17, 16, 0, -16],
+          [5584, 23, 17, 23, 0, -16],
+          [5780, 16, 17, 16, 0, -16],
+          [5916, 16, 17, 16, 0, -16],
+          [6052, 14, 17, 15, 0, -16],
+          [6171, 7, 22, 8, 1, -16],
+          [6248, 7, 17, 7, 0, -16],
+          [6308, 7, 22, 8, 0, -16],
+          [6385, 14, 10, 14, 0, -16],
+          [6455, 15, 1, 13, -1, 3],
+          [6463, 7, 4, 8, 0, -17],
+          [6477, 14, 13, 13, 0, -12],
+          [6568, 13, 17, 15, 1, -16],
+          [6679, 13, 13, 13, 0, -12],
+          [6764, 13, 17, 15, 1, -16],
+          [6875, 13, 13, 13, 0, -12],
+          [6960, 9, 17, 8, 0, -16],
+          [7037, 13, 18, 15, 1, -12],
+          [7154, 13, 17, 15, 1, -16],
+          [7265, 4, 17, 7, 1, -16],
+          [7299, 6, 22, 7, -1, -16],
+          [7365, 13, 17, 13, 1, -16],
+          [7476, 4, 17, 7, 1, -16],
+          [7510, 19, 13, 21, 1, -12],
+          [7634, 13, 13, 15, 1, -12],
+          [7719, 14, 13, 15, 0, -12],
+          [7810, 13, 18, 15, 1, -12],
+          [7927, 13, 18, 15, 1, -12],
+          [8044, 8, 13, 9, 1, -12],
+          [8096, 12, 13, 13, 1, -12],
+          [8174, 8, 16, 8, 0, -15],
+          [8238, 13, 13, 15, 1, -12],
+          [8323, 14, 13, 13, 0, -12],
+          [8414, 19, 13, 19, 0, -12],
+          [8538, 13, 13, 13, 0, -12],
+          [8623, 14, 18, 13, 0, -12],
+          [8749, 11, 13, 12, 1, -12],
+          [8821, 9, 22, 9, 0, -16],
+          [8920, 4, 22, 7, 1, -16],
+          [8964, 9, 22, 9, 0, -16],
+          [9063, 14, 4, 14, 0, -9],
+        ]
+      },
+      bold18: {
+        bitmap: `
+          r//1r//0n//0n//zj//zj//yf//yf//xb//xb//wX//wX//gT//gT//QP//AP//AAAAAAAAAAAAAv//zv//zv//zv//zv//zr//g
+          Bv//Sf/9AF//84//0AT//yj//AA///F//7AD//8G//oAL//wX/+gAf/+Bf/5AA//0E//gAD//AAAAAAv9wAAT/YAAAAG/0AAB/8w
+          AAAAr/AAAL/gAAAADfwAAA76AAAAAv+AAAP/cAAAAF/1AAB/8wAI///////////gj//////////+BIiP/IiIn/uIcAAD/3AABP9Q
+          AAAAb/MAAI/yAAAACv8AAAv9AAAAAN/AAADvoAAAAB/4AAA/9wAAb///////////Bv//////////8DiO/oiIjv6IiAAA77AAAf+g
+          AAAAL/gAAD/3AAAABP9QAAb/QAAAAH/yAACf8QAAAAr+AAAM/QAAAADfwAAA77AAAAAP+QAAL/gAAAAAAAAABDAAAAAAAAAAAvsA
+          AAAAAAAAAC+wAAAAAAABet7/7IMAAAAH7//////6AAAI////////+wAD///5f9nv//YAj//0AvsD///AC//8AC+wCf//IL//sAL7
+          AE65cgr//iAvsAAAAABv//1S+wAAAAAB7///79QAAAAABf/////+pAAAAAXv//////wwAAABjf//////QAAAAAJ//////hAAAAAC
+          +yjv//gAAAAAL7AC7//AAAAAAvsACP/+JpzhAC+wAI//5f//YAL7AAv//B7//kAvsAf//5B////K/a3///IAv/////////YAAI//
+          /////9UAAAAnvf/9yVAAAAAAAAL7AAAAAAAAAAAvsAAAAAAAAAAC6wAAAAAAAp3u2BAAAAAACv/QAAAABf////4wAAAABf/zAAAA
+          Au//u//9AAAAAe/4AAAAAI//QAf/9QAAAK/9EAAAAAz/0AAf/6AAAF//QAAAAAD/+gAA3/0AAB7/kAAAAAAf/5AAC//gAAn/0QAA
+          AAAC//gAAL//AAT/9AAAAAAAH/+QAAv/4AHf+QAAAAAAAP/6AADf/ACf/RGM79owAAz/0AAf/5BP/1Lf////UAB//1AH//Ud/6DP
+          /7rv/yAB7/+8//wI/+FP/4AD//kABO////0j//UJ//IAC//QAAKd/scQ3/oAz/4AAJ//EAAAAAAAj/4QDf/QAAj/8gAAAAAAP/9Q
+          AN/8AAB//zAAAAAADP+wAA3/0AAI//IAAAAAB//iAAC//gAAn/8QAAAAA//2AAAJ//IADP/QAAAAAM/7AAAAT/+QBP/4AAAAAH/+
+          IAAAAL//y//+EAAAAC7/YAAAAALf///+QAAAAAv/sAAAAAABfO/ZIAAAAAACjO/scQAAAAAAAABe/////kAAAAAAAAP///7//+EA
+          AAAAAAr/+hAs//cAAAAAAA3/4AAE//oAAAAAAA7/wAAD//kAAAAAAA3/4AAL//YAAAAAAAr/8wPP/8AAAAAAAAX/+6///CAAAAAA
+          AADv////kQAAAAAAABjv//+iAAAAAAAABe////QAAAXHIAAAf/////sAAAr/9AAE///n7/9gAB7/4AAN//0gb//iAG//gAA///QA
+          C//9Ee//MABv/+AAAu//uP/6AAB//+AAAE/////yAABf//IAAAf///+AAAAv//sQAADP//+RAAAK///nVH3/////y9MC3///////
+          /v////MAK//////9Ua////MAAEnO/tpQAAJ7zKEv//cf//cP//YP//UO//QN//MM//MM//IL//EAAAj//0AAA///oAAAz//hAABf
+          //cAAAz//hAABP//gAAAr//yAAAf//sAAAX//3AAAJ//8wAADP//AAAA7//AAAAf//oAAAL//5AAAD//+AAABP//cAAAT//4AAAD
+          //+AAAAv//kAAAH//6AAAA7//AAAAM//8AAACf//MAAAX//3AAAB//+wAAAK//8gAABP//gAAADP/+EAAAX//3AAAAz//hAAAD//
+          +gAAAI//9K//8wAAHv/8AAAG//9gAADP/+EAAF//9wAADf/+AAAH//9QAAL//6AAAM//4AAAj//zAABf//YAAC//+QAAH//7AAAO
+          //wAAA3//QAADf/9AAAN//0AAA3//QAADv/8AAAf//sAAC//+QAAX//2AACP//MAAM//4AAC//+gAAf//1AADf/+AABf//cAAM//
+          4QAG//9gAB7//AAAr//zAAAAAA7/oAAAAAAN/5AAAAAADP+AAAANggv/cEqQT/+s/6z/4J////////VZ3/////yDAALv//oQAAAK
+          /+//UAAAn/9q//QACP/8Av/+MAPP8wCP+RAAB5AAG0AAAAAAC//yAAAAAAAAC//yAAAAAAAAC//yAAAAAAAAC//yAAAAAAAAC//y
+          AAAAAAAAC//yAAAAAAAAC//yAAAAj///////////j///////////j///////////fMzMzv/9zMzMAAAAC//yAAAAAAAAC//yAAAA
+          AAAAC//yAAAAAAAAC//yAAAAAAAAC//yAAAAAAAAC//yAAAAAAAACczCAAAAj//2j//2j//2j//2j//1AG/0AJ/yAe/QCP9wT/wA
+          n/////Sf////9J/////0n/////QjMzMzMZ//9Z//9Z//9Z//9Z//9QAADP/0AAAO//EAAC//4AAAX/+wAACP/4AAAL//UAAA7/8g
+          AAL//gAABf/8AAAI//kAAAr/9gAADf/zAAAf//EAAE//0AAAf/+gAACv/3AAAN//QAAB//8QAAP//gAABv/7AAAJ//gAAAz/9QAA
+          D//yAAA//+AAAG//wAAAj/+QAAAAABe+/tkwAAAAXv////+QAABP//////+QAB3//+zf//9QBv//oQBf//wAz//hAACf//If//oA
+          AAT//3T//3AAAB//+m//9QAAAO//yP//QAAADf/+n//zAAAAz//p//8wAAAM//+f//MAAADP//j//zAAAAz//n//9AAAAN//5v//
+          UAAADv/8P//3AAAB//+R//+gAABf//YL//4QAAr//xBf//oQBv//sADP//7O///zAAPv//////cAAAPf////9wAAAAFr3+yCAAAA
+          AAXv//AAAAAAGv///wAAAABN////8AAAAI//////AAAAn//43//wAAAJ/9MM//8AAACfkQDP//AAAAdAAAz//wAAAAAAAM//8AAA
+          AAAADP//AAAAAAAAz//wAAAAAAAM//8AAAAAAADP//AAAAAAAAz//wAAAAAAAM//8AAAAAAADP//AAAAAAAAz//wAAAAAAAM//8A
+          AAAAAADP//AAAAAAAAz//wAAAHmZme//+ZmZTP/////////3z/////////98//////////cAADnO/tphAAAAGv/////+QAABz///
+          ////9QAI////3v///hAe//+BAE7//1Bf//sAAAf//5Bs3uYAAAT//6AAAAAAAAT//5AAAAAAAAr//2AAAAAAAE///hAAAAAABO//
+          9wAAAAAAXv//sAAAAAAH///8EAAAAACf//+xAAAAABv///kAAAAAAc///lAAAAAAHP//0wAAAAAAr//8IAAAAAAH///RAAAAAAAv
+          //8wAAAAAACv///u7u7u7uHP//////////HP//////////HP//////////EAAAOc7+2lAAAAABr//////UAAAB3///////9AAAv/
+          ///f///9EAP///YABv//9QCP//cAAAn//4AHvN8gAABf//gAAAAAAAAF//9wAAAAAAAAv//yAAAAAAAUv//4AAAAAA/////4AAAA
+          AAD///2CAAAAAAAP///+pAAAAAAA3e////gAAAAAAAAW3//2AAAAAAAAAv//4AAAAAAAAAz//yGrzsAAAADP//MO//9AAAAv//8Q
+          r//+YQBN///AA/////7////2AAb////////6AAAF3//////4AAAAAFre/ttyAAAAAAAAAJ///xAAAAAAAAT///8QAAAAAAAN////
+          EAAAAAAAj////xAAAAAAA//+//8QAAAAAAz/6P//EAAAAAB//3f//xAAAAAC7/wI//8QAAAAC//zCP//EAAAAF//kAj//xAAAAHv
+          /RAI//8QAAAJ//QACP//EAAAT/+gAAj//xAAAd/+EAAI//8QAAj/9gAACP//EAA//7AAAAj//xAAf///////////9H//////////
+          //R////////////0SZmZmZmc//+ZkgAAAAAACP//EAAAAAAAAAj//xAAAAAAAAAI//8QAAAAAAAACP//EAAG/////////xAH////
+          /////xAI/////////xAJ//+ZmZmZmRAK//4AAAAAAAAL//0AAAAAAAAM//wAAAAAAAAN//sAAAAAAAAO//op3+2UAAAP//3v////
+          oQAf////////+wAv////7v///3Av//+BAE3//+AXd3QAAAL///MAAAAAAACv//YAAAAAAAB///cAAAAAAAB///aLzeEAAACv//Wv
+          //cAAAL///Ff//9gAE3//7AM///+3v///zAC7///////9QAALP/////9QAAAAEnO/tpQAAAAAAOc7+txAAAAAZ/////+QAAAG///
+          ////8wAAn///3f///AAD///kAC3//0AJ//9AAAPsqDAO//sAAAAAAAA///YAAAAAAABv//MAAAAAAACP//EXzv2lAACf//Pf////
+          sQCv//3/////+wC////8mt///2Cv//9QABr//8Cf//oAAAHv//GP//YAAAC///Jf//YAAACv//Mv//kAAADP//EM//4QAAL//+AG
+          //+yACz//5AAz///zP///yAALv//////9gAAAs/////+UAAAAAWt7+txAACP/////////+j//////////o//////////5+7u7u7u
+          7//+AAAAAAAB3/9wAAAAAACf/9AAAAAAAE//9AAAAAAAHf/5AAAAAAAJ//4QAAAAAAP//2AAAAAAAM//0AAAAAAAb//1AAAAAAAN
+          //0AAAAAAAb//2AAAAAAAN//4QAAAAAAT//5AAAAAAAK//9AAAAAAADv/+AAAAAAAE//+gAAAAAAB///cAAAAAAAr//0AAAAAAAN
+          //8gAAAAAADv//EAAAAAAA///xAAAAAAAEnO/ttxAAAALP/////+cAAC3///////+AAK///oZ8///zAf//8wAAv//4BP//sAAAT/
+          /7Bf//kAAAP//8A///oAAAP//6AN//4QAAf//1AF///DEn7//AAAb///////sQAAAq/////VAAAAXf//////ogAH///YZ7///SA/
+          //wQAAb//7Cf//QAAADP//LP//IAAACf//Xf//EAAACf//XP//QAAADP//SP//wQAAX///Eu///pd7///5AG/////////BAATf//
+          ////oQAAAFrO/tuCAAAAADnO/sgwAAAAGv/////5AAAB3///////oAAK///+zv//9gAv//9wAH///gB///oAAAr//0Cv//QAAAP/
+          /5C///IAAAH//8C///IAAADv/+Cv//QAAAD///GP//kAAAX///I///9AAD7///IM///7m/////ID///////P//EATv////af//AA
+          AYzu2SC//9AAAAAAAADv/6AAAAAAAAP//3AorOYAAAv//xAf//5AAZ//+gAJ///9zv//4gAB7///////QAAALf/////UAAAAAGrf
+          /bYQAACv//Sv//Sv//Sv//Sv//QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACv//Sv//Sv//Sv//Sv//Sf//Wf//Wf//Wf//Wf//UA
+          AAAAAAAAAAAAAAAAAAAAAAAAAAAAAACf//Wf//Wf//Wf//Wf//QAf/MAr/AB77AJ/1BP/AAAAAAAAAAAAWwAAAAAAAAEr/8AAAAA
+          ACjf//8AAAABW/////8AAAOe/////XIAF8/////6QAA6/////9cQAACP////pAAAAACP//xhAAAAAACP/2AAAAAAAACP//xhAAAA
+          AACP///+pAAAAAA67////9cQAAAAFs/////6QAAAAAOO/////XEAAAAAW/////8AAAAAACff//8AAAAAAAAEr/8AAAAAAAAAAWyP
+          //////////+P//////////+P//////////98zMzMzMzMzMwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+          AAAAAABszMzMzMzMzMyP//////////+P//////////+P//////////95MAAAAAAAAACP/XEAAAAAAACP//+lAAAAAACP////6CAA
+          AAAEr/////xhAAAAAn3////+lAAAAABK/////9cAAAAAF9////8AAAAAAASv//8AAAAAAAACz/8AAAAAAASu//8AAAAAF9////8A
+          AABK/////8cAAX3////+kwAEr/////tRAACP////2CAAAACP//+kAAAAAACP/HEAAAAAAAB5MAAAAAAAAAAAAAOM7+23IAAAABr/
+          /////5EAAC3////////BAAz////e////kAb///gQAq///xDP//gAAADP//Qv//0AAAAI//9Uze6QAAAAr//zAAAAAAAAP//9AAAA
+          AAAAPv//YAAAAAAAf///cAAAAAABv//+UAAAAAABz//7EAAAAAAAn//4AAAAAAAAH//6AAAAAAAABP//QAAAAAAAAAAAAAAAAAAA
+          AAAAAAAAAAAAAAAAAAAAAAAAAAAI//9gAAAAAAAAj//2AAAAAAAACP//YAAAAAAAAI//9gAAAAAAAAj//2AAAAAAAAAAAASL3v7s
+          lRAAAAAAAAAAAY7///////+SAAAAAAAAB+//64dniu//9wAAAAAAHP/6QAAAAABK//oAAAAALf/DAAAAAAAABO/5AAAAHf+QAAAA
+          AAAAAALf9AAADP+AAABb79kgX/YD/9AAB/+wAALP///+OP8gCf9AAe/hAAPv+2V9/L/gAC/5AI/3AAHf9wAAHP/6AADfwA7+EACP
+          +AAAAE//cAAK/wT/kAAe/hAAAAD/9AAAj/GP9QAG/4AAAAAP/xAACP8b/xAAr/QAAAAC/8AAAJ/w3+AADf8AAAAAb/gAAAv+Dv0A
+          AP/gAAAACv9QAADvsP/AAA/9AAAAAf/yAABP9g78AADv4AAAAI//AAAL/xDf0AAM/zAAAE//0AAF/5AL/xAAj/sAAE75/gAE/+EA
+          j/UAAu/8d7/4X/lq/+MABP+gAAX////3Ae///9MAAA3/IAADrf6jAAO+7HEAAABv+wAAAAAAAAAAAAAAAAAAz/kAAAAAAAAAAAAA
+          AAAAAu/6EAAAAAAAABbBAAAAAAPv/nIAAAAAFa7/gAAAAAACz//8qHia3///owAAAAAAAG3////////ZMAAAAAAAAAADi97+3Kcw
+          AAAAAAAAAAAAj///wAAAAAAAAAAA3///8gAAAAAAAAAE////+AAAAAAAAAAJ/////QAAAAAAAAAe//j//0AAAAAAAABf//HP/5AA
+          AAAAAAC//7B//+EAAAAAAAH//2Av//UAAAAAAAf//xAM//sAAAAAAAz/+wAH//8QAAAAAD//9gAC//9wAAAAAI//8QAAz//AAAAA
+          AO//oAAAb//yAAAABP//UAAAH//4AAAACv/////////9AAAAHv//////////QAAAb///////////kAAAv//8zMzMzO//4QAC///A
+          AAAAAI//9QAH//9wAAAAAD//+wAN//8gAAAAAA3//xA///wAAAAAAAj//3Cf//YAAAAAAAL//8Dv//EAAAAAAADP//Ov///////t
+          uDAAAK//////////+yAAr///////////0gCv//27u7zf///6AK//9gAAAAO///8Qr//2AAAAAB///zCv//YAAAAADP//QK//9gAA
+          AAAN//8gr//2AAAAAD///QCv//YAAAAm7//1AK///////////mAAr/////////+SAACv//////////6RAK///Lu7u73///4wr//2
+          AAAAACn//9Gv//YAAAAAAL//9q//9gAAAAAAb//5r//2AAAAAAB///qv//YAAAAAAL//+K//9gAAAAAp///0r//9u7u7zf///8Cv
+          ///////////9IK///////////6IAr////////ttyAAAAAAAEi97+2nIAAAAAAAbf//////+iAAAAAb/////////+UAAADP//////
+          ////9AAAn///5zEBSf///RAD///8EAAAAD7//3AK///RAAAAAAP//8AO//9QAAAAAACbcwA///4AAAAAAAAAAABv//sAAAAAAAAA
+          AAB///kAAAAAAAAAAACP//gAAAAAAAAAAACP//gAAAAAAAAAAAB///kAAAAAAAAAAABf//wAAAAAAAAAAAAv//8QAAAAAABMYQAN
+          //9gAAAAAAC//pEI///hAAAAAAb//+EB7//8IAAAAF///3AAf///6DEBSv///AAACf//////////4gAAAI/////////9MAAAAAS/
+          //////+RAAAAAAADe97+2mEAAACv/////+2nMAAAAK/////////8UAAAr//////////6EACv//7d3v/////BAK//9gAAA47///oA
+          r//2AAAAAb///1Cv//YAAAAADP//wK//9gAAAAAD///yr//2AAAAAADP//av//YAAAAAAI//+a//9gAAAAAAX//7r//2AAAAAABP
+          //yv//YAAAAAAF///K//9gAAAAAAb//7r//2AAAAAACf//mv//YAAAAAAN//9q//9gAAAAAE///xr//2AAAAAB3//6Cv//YAAAAB
+          z///MK//9gAAAn7///kAr//+3d3v////sACv//////////oQAK/////////9UAAAr//////+yUAAAACv///////////0r///////
+          ////9K////////////Sv//7d3d3d3d3Ur//2AAAAAAAAAK//9gAAAAAAAACv//YAAAAAAAAAr//2AAAAAAAAAK//9gAAAAAAAACv
+          //YAAAAAAAAAr///////////QK///////////0Cv//////////9Ar//+3d3d3d3dMK//9gAAAAAAAACv//YAAAAAAAAAr//2AAAA
+          AAAAAK//9gAAAAAAAACv//YAAAAAAAAAr//2AAAAAAAAAK///t3d3d3d3d2v////////////r////////////6////////////+v
+          //////////8a///////////xr///////////Gv//7d3d3d3d0a//9gAAAAAAAAr//2AAAAAAAACv//YAAAAAAAAK//9gAAAAAAAA
+          r//2AAAAAAAACv//YAAAAAAAAK//////////+wr//////////7Cv//////////sK///t3d3d3d2Qr//2AAAAAAAACv//YAAAAAAA
+          AK//9gAAAAAAAAr//2AAAAAAAACv//YAAAAAAAAK//9gAAAAAAAAr//2AAAAAAAACv//YAAAAAAAAK//9gAAAAAAAAr//2AAAAAA
+          AAAAAAADet7+7JUQAAAAAABM///////+cAAAAACf/////////7EAAAC////////////BAACP///5QQA37///gAAv///SAAAAAc//
+          /yAJ///iAAAAAAHf/9QA7//2AAAAAAAGxzAAP//+EAAAAAAAAAAABv//sAAAAAAAAAAAAH//+QAAAAAAAAAAAAj//4AAAAB/////
+          //GP//gAAAAH//////8X//+QAAAAf//////xX//8AAAABbu7vf//Ev//8QAAAAAAAI//8Q7//3AAAAAAAAj//xCP//4gAAAAAACP
+          //EC///9MAAAAABe//8QB////5QQAUjf///xAAr////////////lAAAI//////////+yAAAABM////////tAAAAAAAA3ve/+yWEA
+          AACv//YAAAAAAv//6v//YAAAAAAv//6v//YAAAAAAv//6v//YAAAAAAv//6v//YAAAAAAv//6v//YAAAAAAv//6v//YAAAAAAv//
+          6v//YAAAAAAv//6v//YAAAAAAv//6v//YAAAAAAv//6v////////////6v////////////6v////////////6v////////////6v
+          //czMzMzNP//6v//YAAAAAAv//6v//YAAAAAAv//6v//YAAAAAAv//6v//YAAAAAAv//6v//YAAAAAAv//6v//YAAAAAAv//6v//
+          YAAAAAAv//6v//YAAAAAAv//6v//YAAAAAAv//6v//av//av//av//av//av//av//av//av//av//av//av//av//av//av//av
+          //av//av//av//av//av//av//av//av//YAAAAL//////EAAAAL//////EAAAAL//////EAAAAL7u7///EAAAAAAADv//EAAAAA
+          AADv//EAAAAAAADv//EAAAAAAADv//EAAAAAAADv//EAAAAAAADv//EAAAAAAADv//EAAAAAAADv//EAAAAAAADv//EAAAAAAADv
+          //EAAAAAAADv//EAAAAAAADv//EmitkAAAD///FP//0AAAL///Af//9QAAf//8AK///lEW7//3AD/////////hAAj///////9QAA
+          B//////+QAAAACi+/tphAACv//YAAAAABP//+Qr//2AAAAAE///5AK//9gAAAAT///kACv//YAAABP//+AAAr//2AAAE///4AAAK
+          //9gAAT///gAAACv//YABP//+AAAAAr//2AE7//4AAAAAK//9gTv//gAAAAACv//ZO//9wAAAAAAr//67///IAAAAAAK///////9
+          EAAAAACv///////7AAAAAAr///+k///4AAAAAK///2AH///1AAAACv//YAAK///jAAAAr//2AAAd///RAAAK//9gAAAu//+wAACv
+          //YAAABf//+AAAr//2AAAACP//9QAK//9gAAAAC///4wCv//YAAAAAHf//0Qr//2AAAAAAP///sK//9gAAAAAAb///iv//YAAAAA
+          AAAK//9gAAAAAAAAr//2AAAAAAAACv//YAAAAAAAAK//9gAAAAAAAAr//2AAAAAAAACv//YAAAAAAAAK//9gAAAAAAAAr//2AAAA
+          AAAACv//YAAAAAAAAK//9gAAAAAAAAr//2AAAAAAAACv//YAAAAAAAAK//9gAAAAAAAAr//2AAAAAAAACv//YAAAAAAAAK//9gAA
+          AAAAAAr//2AAAAAAAACv//YAAAAAAAAK//9gAAAAAAAAr//+3d3d3d3dSv//////////9K///////////0r///////////Sv///0
+          AAAAAAH////K////kAAAAABv///8r////QAAAAAK////yv////MAAAAB7////K//7/+AAAAAX//v/8r/+//9AAAACv/7//yv/7v/
+          8wAAAO/9n//K//t//3AAAE//mf/8r//D//wAAAn/9a//yv/8Df/yAADf/xr//K//wJ//cAA//7Cv/8r//AT//AAI//YK//yv/8AO
+          //EAz/8gr//K//wAn/9gL//ACv/8r//ABf/7B//3AK//yv/8AA7/4L//IAr//K//wACv/0//wACv/8r//AAF//z/9wAK//yv/8AA
+          Hv///yAAr//K//wAAK///9AACv/8r//AAAX///gAAK//yv/8AAAf//8wAAr//K//wAAAv//QAACv/8r//AAABv/4AAAK//yv//9g
+          AAAAAI//6v///hAAAAAI//6v///4AAAAAI//6v////IAAAAI//6v////oAAAAI//6v/+//9AAAAI//6v/63//AAAAI//6v/7X//2
+          AAAI//6v/8DP/+EAAI//6v/8A///gAAI//6v/8AK//8gAI//6v/8AC//+gAI//6v/8AAj//0AI//6v/8AAHv/8AI//6v/8AABv//
+          YI//6v/8AAAM//4Y//6v/8AAAE//+H//6v/8AAAAr//3//6v/8AAAAL//+//6v/8AAAACP////6v/8AAAAAe////6v/8AAAAAG//
+          //6v/8AAAAAA3///6v/8AAAAAAT///4AAAADe97+23QAAAAAAABL///////8UAAAAACP/////////5AAAACf//////////+wAAB/
+          ///4QQE47///kAAf///SAAAAAc///zAI///iAAAAAAHf//sA7//3AAAAAAAF///xP///EAAAAAAADf//Vv//wAAAAAAAAK//+H//
+          +QAAAAAAAAf//6j//4AAAAAAAABv//uP//gAAAAAAAAG//+3//+QAAAAAAAAf//6X//8AAAAAAAACv//gv//8QAAAAAAAO//9Q3/
+          /4AAAAAAAF///xB///8wAAAAAB3//5AB7//+MAAAABz///IABf///5QQE47///cAAAj///////////oAAAAH//////////gAAAAA
+          A7///////8QAAAAAAAA3ve/ttzAAAACv///////slAAACv/////////8MACv//////////9ACv//7u7u7////hCv//YAAAAp///4
+          Cv//YAAAAAn//9Cv//YAAAAAL///Gv//YAAAAADv//Kv//YAAAAAD///Kv//YAAAAAL///Cv//YAAAAAr//7Cv//YAAAAp///2Cv
+          //7d3d7///+wCv//////////0QCv/////////6EACv///////skwAACv//YAAAAAAAAACv//YAAAAAAAAACv//YAAAAAAAAACv//
+          YAAAAAAAAACv//YAAAAAAAAACv//YAAAAAAAAACv//YAAAAAAAAACv//YAAAAAAAAAAAAAADe97+23MAAAAAAABL///////8QAAA
+          AACP/////////5AAAACf//////////+wAABv///5QQE47///gAAe///SAAAAAc///zAI///iAAAAAAHf//oA7//3AAAAAAAF///x
+          L///EAAAAAAADv//Vv//wAAAAAAAAK//+H//+QAAAAAAAAf//5j//4AAAAAAAABv//uP//gAAAAAAAAG//+3//+QAAAAAAAAf//6
+          b//8AAAAAAAACv//gv//8QAAAAAAAN//9Q7//3AAAAAAAE///yCP//4gAAAAAAz//7AC///8EAAAAAr///QAB////mEAAVz///oA
+          AAv////9zf////0QAAAK//////////wgAAAABd////////kQAAAAAABJzv///IIAAAAAAAAAAC///hAAAAAAAAAAAADP//gAAAAA
+          AAAAAAAG///4EAAAAAAAAAAADP///9zWAAAAAAAAAD7/////YAAAAAAAAABO////9gAAAAAAAAAAGM7+2jAAr////////tphAAAK
+          ///////////nAACv///////////5AAr//+7u7u7////2AK//9gAAAAFu///QCv//YAAAAAA///8gr//2AAAAAADf//QK//9gAAAA
+          AAv//1Cv//YAAAAAAN//9Ar//2AAAAAAX//+EK//9gAAAAF+//+QCv//7u7u7v///9EAr///////////0gAK//////////2BAACv
+          /////////1AAAAr//2AAAG///hAAAK//9gAAAM//+gAACv//YAAAA///9QAAr//2AAAACP//4QAK//9gAAAAHf//kACv//YAAAAA
+          T///QAr//2AAAAAAr//9EK//9gAAAAAB7//5Cv//YAAAAAAG///0AAADi97+7KYQAAAAPP///////nAAAF//////////kAAu///8
+          qaz///9QCP//wgAABO///AC///MAAAAD///yDf//EAAAAAvbhhDP//cAAAAAAAAACf//+CAAAAAAAAAv////yVIAAAAAAH//////
+          /qYQAAAAbf///////5IAAAAGvv//////5AAAAAADet/////hAAAAAAAAJ9///4AAAAAAAAAAr//8AAAAAAAAAAH//+R5ziAAAAAA
+          Dv/+v//7AAAAAAT//8X///xAAAAW7//3C/////3M3////hAc//////////4wAAfv///////6IAAAAVm97+7KYgAAn///////////
+          //n/////////////n/////////////jd3d3f///t3d3dAAAAAM//8wAAAAAAAAAM//8wAAAAAAAAAM//8wAAAAAAAAAM//8wAAAA
+          AAAAAM//8wAAAAAAAAAM//8wAAAAAAAAAM//8wAAAAAAAAAM//8wAAAAAAAAAM//8wAAAAAAAAAM//8wAAAAAAAAAM//8wAAAAAA
+          AAAM//8wAAAAAAAAAM//8wAAAAAAAAAM//8wAAAAAAAAAM//8wAAAAAAAAAM//8wAAAAAAAAAM//8wAAAAAAAAAM//8wAAAAAAAA
+          AM//8wAAAAAAAAAM//8wAAAA3//yAAAAAADv//Lf//IAAAAAAO//8t//8gAAAAAA7//y3//yAAAAAADv//Lf//IAAAAAAO//8t//
+          8gAAAAAA7//y3//yAAAAAADv//Lf//IAAAAAAO//8t//8gAAAAAA7//y3//yAAAAAADv//Lf//IAAAAAAO//8t//8gAAAAAA7//y
+          3//yAAAAAADv//Lf//IAAAAAAO//8t//8gAAAAAA7//y3//zAAAAAAD///G///YAAAAABP//4I///AAAAAAK//+wT///cAAAAG//
+          /2AM///6QABK///9AAT///////////QAAF/////////+UAAAA8///////7IAAAAAA4ve/tpyAAAAn//6AAAAAAAE///j///gAAAA
+          AACf//gN//9QAAAAAA7//zB///kAAAAABP//wAL//+AAAAAAj//3AAv//0AAAAAN//8QAF//+QAAAAP//7AAAe//4AAAAI//9QAA
+          Cf//MAAADf/+AAAAT//4AAAC//+QAAAA3//QAAB///MAAAAI//8wAAz//QAAAAAv//gAAv//cAAAAAC//9AAf//yAAAAAAb//yAL
+          //sAAAAAAB7/9wH//2AAAAAAAK//wF//4QAAAAAABP//Gv/6AAAAAAAADf/17/9AAAAAAAAAj//P/9AAAAAAAAAC////+AAAAAAA
+          AAAM////MAAAAAAAAABv///AAAAAAAAAAAH///cAAAAA3//0AAAABv//+AAAAAP//9n//3AAAACf//+wAAAAf//5X//7AAAADf//
+          /gAAAAr//1H//+AAAAH////zAAAA3//xDP//IAAAX////3AAAB///QCP//YAAAj//P/7AAAF//+QBP//kAAAz/9v/+AAAI//9QAf
+          //0AAA//8f//MAAL//8QAM//8QAE//0M//YAAO//wAAI//9AAH//kJ//oAA///gAAE//+AAL//YG//0ABv//QAAA//+wAO//IC//
+          8gCf//EAAAv//gAv/+AA7/9gDf/7AAAAf//zBv/6AAr/+QH//4AAAAP//2Cf/3AAf//AT//0AAAADv/6DP/zAAP//wj//gAAAAC/
+          /9H//gAADv/zv/+wAAAAB///T/+wAAC//17/9wAAAAA///r/+AAACP/7//8wAAAAAO////9AAABP////4AAAAAAK////8QAAAf//
+          //oAAAAAAG////wAAAAM////YAAAAAAC////kAAAAI////MAAAAAAA3///UAAAAF///+AAAACv//oAAAAABP//4QHv//QAAAAB3/
+          /2AAX//9EAAACP//sAAAr//4AAAD///iAAAB7//zAADP//cAAAAE///AAH///AAAAAAJ//9wLv//MAAAAAAd//4q//+AAAAAAABP
+          //3//9AAAAAAAACf////8wAAAAAAAAHf///5AAAAAAAAAAj///8wAAAAAAAAAu////sAAAAAAAAAv/////UAAAAAAABv//z//+EA
+          AAAAAC7//hr//6AAAAAAC///YB7//0AAAAAG//+wAG///RAAAALv//IAAL//+AAAAL//9wAAAv//8wAAb//8AAAAB///wAAu//8w
+          AAAADP//cAr//5AAAAAAP//+Jf//0QAAAAAAn//7L///MAAAAAAM//9wf//7AAAAAAb//9AA3//1AAAAAe//9AAE///QAAAAj//6
+          AAAK//9wAAAv//4QAAAe//4QAAv//2AAAABv//kABf//wAAAAADP//MA3//zAAAAAAP//8B///kAAAAAAAn//37//hAAAAAAAB7/
+          ////UAAAAAAAAF////+wAAAAAAAAAL////IAAAAAAAAAAv//+AAAAAAAAAAADP//MAAAAAAAAAAAz//zAAAAAAAAAAAM//8wAAAA
+          AAAAAADP//MAAAAAAAAAAAz//zAAAAAAAAAAAM//8wAAAAAAAAAADP//MAAAAAAAAAAAz//zAAAAAAAAAAAM//8wAAAAAAAAAADP
+          //MAAAAACv//////////oAr//////////6AK//////////+gCe7u7u7u7///kAAAAAAAAG///RAAAAAAAAPv/+IAAAAAAAAd//9Q
+          AAAAAAAAv//4AAAAAAAACP//sAAAAAAAAF///RAAAAAAAALv/+MAAAAAAAAd//9gAAAAAAAAr//5AAAAAAAAB///wAAAAAAAAE//
+          /iAAAAAAAALv//QAAAAAAAAc//9gAAAAAAAAr//6AAAAAAAAB///wQAAAAAAAE///iAAAAAAAADf///u7u7u7u7l7///////////
+          9u////////////bv///////////2//////T/////9P/////0//+kREH//4AAAP//gAAA//+AAAD//4AAAP//gAAA//+AAAD//4AA
+          AP//gAAA//+AAAD//4AAAP//gAAA//+AAAD//4AAAP//gAAA//+AAAD//4AAAP//gAAA//+AAAD//4AAAP//gAAA//+AAAD//4AA
+          AP//gAAA//+AAAD//6REQf/////0//////T/////9I//gAAAX/+wAAA//+AAAA//8QAADP/0AAAJ//cAAAb/+gAAA//9AAAB//8Q
+          AADf/0AAAK//YAAAf/+QAABP/8AAAC//8AAADv/zAAAL//YAAAj/+QAABf/8AAAC//4AAADv/yAAAM//UAAAn/+AAABv/7AAAD//
+          4AAAH//yAAAN//Wf////+p/////6n/////okRE3/+gAADP/6AAAM//oAAAz/+gAADP/6AAAM//oAAAz/+gAADP/6AAAM//oAAAz/
+          +gAADP/6AAAM//oAAAz/+gAADP/6AAAM//oAAAz/+gAADP/6AAAM//oAAAz/+gAADP/6AAAM//oAAAz/+gAADP/6AAAM//oAAAz/
+          +iRETf/6n/////qf////+p/////6AAAADP//8wAAAAAAAD////kAAAAAAACv/9//EAAAAAAC//tf/4AAAAAACP/0Df/hAAAAAB7/
+          wAf/9gAAAAB//2AB7/0AAAAA3/4AAJ//UAAABf/4AAAv/7AAAAz/8QAACv/zAAA//5AAAAT/+gAAr/8wAAAAz/8gAv/7AAAAAF//
+          gAn/9QAAAAAN/+Ee/9AAAAAAB//3X////////////8JVVVVVVVVVVVVUz//SAAGv/9EAAH//wQAAPf/BAAAa/7AAADnO/tpQAAAA
+          Aa//////wgAAAM///////+EAAH///VJL//+QAA3//zAAHv/+AAGImqAAAM//8QAAAAAAABv//yAAAFre//////IAA9////////8g
+          Au///rqZ3//yAJ//+hAAC///IA3//yAAAN//8gDv//EAAE///yAO//9QAC3///MAv//+dp77//+SFP/////+HP//+gj////9IF//
+          /6AErv7GEABbzKWP//QAAAAAAACP//QAAAAAAACP//QAAAAAAACP//QAAAAAAACP//QAAAAAAACP//QAAAAAAACP//QAAAAAAACP
+          //QCjO7ZIACP//NO////9gCP//Xv/////0CP//37ZZ///9CP//9wAAP///SP//wAAACf//iP//cAAABf//uP//QAAAAv//2P//MA
+          AAAf//6P//MAAAAf//6P//QAAAAv//2P//cAAABf//uP//wAAACv//iP//9gAAT///Of//76VY///8Cf//b//////jCf//Jv////
+          5ACv//ECne7IEAAAAAat7+tyAAAABN//////cAAAb///////+gAD///6ZY7//2AK//+AAAP//9Av//4AAACu7cJf//oAAAAAAACP
+          //cAAAAAAACf//YAAAAAAACf//YAAAAAAACP//gAAAAAAABv//oAAAB+7cQv//4QAADP//IL//+AAAX//7AD///7VZ///zAAf///
+          ////9gAABe/////+UAAAABat7tthAAAAAAAAAAAN//4AAAAAAAAA3//gAAAAAAAADf/+AAAAAAAAAN//4AAAAAAAAA3//gAAAAAA
+          AADf/+AAAAAAAAAN//4AAAW+/bUA3//gABv////7Hf/+AAz/////+t//4Ab///pUfv///gDf//gAAC7//+Av//4QAABv//4F//+g
+          AAAB///gf//4AAAADf/+CP//cAAAAM//4I//9wAAAAz//gf//4AAAADv/+Bf//oAAAAv//4D///hAAAH///gDf//kAAC7//+AH//
+          /7VY7+//4ADf/////4z//gAC3////6C///AAAHzv2kAK//8QAAAWve7aYAAAAAbv/////TAAAH///////+IABP//1RJu//wADP//
+          MAAD//9QL//6AAAAr/+gb//4AAAAf//gj//////////xn//////////zn//////////0j//3AAAAAAAAb//4AAAAAAAAL//8AAAA
+          AAAADP//YAAAztuQBP//+URs//9gAI////////kAAAbv/////4AAAAAXve/rcgAAAAAFvv7YAACf///7AAP////7AAj//8VEAAr/
+          /zAAAAv//xAAAAv//xAAb//////7b//////7b//////7JEz//1RDAAv//xAAAAv//xAAAAv//xAAAAv//xAAAAv//xAAAAv//xAA
+          AAv//xAAAAv//xAAAAv//xAAAAv//xAAAAv//xAAAAv//xAAAAv//xAAAAv//xAAAABr79tQCf//ABz////7Gv//AM//////q//+
+          Bv//+2WO/v/+Df//kAAC7//+L//+EAAAf//+X//7AAAAH//+f//4AAAADv/+j//3AAAADP/+j//3AAAADP/+f//4AAAADv/+b//6
+          AAAAL//+P//+EAAAf//+Df//kAAC7//+B///+2WO/v/+AN//////nP/+AC3////6HP/+AAB879pADf/+AAAAAAAADv/9ACRnEAAA
+          L//6Cv//cAAAr//2BP//+UNL///QAJ////////4wAAj//////9MAAAAnvv/slAAAj//0AAAAAAAAj//0AAAAAAAAj//0AAAAAAAA
+          j//0AAAAAAAAj//0AAAAAAAAj//0AAAAAAAAj//0AAAAAAAAj//0AXzv2SAAj//zLf////UAj//z3/////8wj//6/qrf//+gj///
+          wQAK///gj//+EAAB///yj//5AAAAv//zj//1AAAAn//zj//0AAAAn//zj//0AAAAn//zj//0AAAAn//zj//0AAAAn//zj//0AAAA
+          n//zj//0AAAAn//zj//0AAAAn//zj//0AAAAn//zj//0AAAAn//zj//0AAAAn//zj//0j//0j//0SIiCAAAAAAAAAAAAj//0j//0
+          j//0j//0j//0j//0j//0j//0j//0j//0j//0j//0j//0j//0j//0j//0j//0j//0AAj//0AAj//0AAj//0AASIiCAAAAAAAAAAAA
+          AAAAAAAAj//0AAj//0AAj//0AAj//0AAj//0AAj//0AAj//0AAj//0AAj//0AAj//0AAj//0AAj//0AAj//0AAj//0AAj//0AAj/
+          /0AAj//0AAj//0AAj//0AAj//0AAv//0SL///yj////Aj///4wfv/qIAj//0AAAAAAAAj//0AAAAAAAAj//0AAAAAAAAj//0AAAA
+          AAAAj//0AAAAAAAAj//0AAAAAAAAj//0AAAAAAAAj//0AAAJ//+Aj//0AAB///kAj//0AAb//6AAj//0AE//+wAAj//0A+//wQAA
+          j//0Lv/9EAAAj//13//SAAAAj//+///AAAAAj//////3AAAAj//////+IAAAj//+ZP//sAAAj//0AK//9QAAj//0AC7//hAAj//0
+          AAf//6AAj//0AADf//QAj//0AABP//0Qj//0AAAK//+Aj//0AAAC7//zj//0j//0j//0j//0j//0j//0j//0j//0j//0j//0j//0
+          j//0j//0j//0j//0j//0j//0j//0j//0j//0j//0j//0j//0j//0j//0r//gAp3towAAS9/aIAn//wTv///2AI////9An//y7///
+          //Jf/////hn//6/az///jfyt///3j///kACf///3AAv//7j//+AAAf///AAAP//9j//4AAAM//9gAADv/+j//2AAAL//8wAADf/+
+          j//0AAAK//8gAADP/+j//0AAAK//8QAADP/+j//0AAAK//8QAADP/+j//0AAAK//8QAADP/+j//0AAAK//8QAADP/+j//0AAAK//
+          8QAADP/+j//0AAAK//8QAADP/+j//0AAAK//8QAADP/+j//0AAAK//8QAADP/+j//0AAAK//8QAADP/+r//gAXzv2SAAn//wLf//
+          //UAn//y3/////8wn//6/qrf//+gj///wQAK///gj//+EAAB///yj//5AAAAv//zj//1AAAAn//zj//0AAAAn//zj//0AAAAn//z
+          j//0AAAAn//zj//0AAAAn//zj//0AAAAn//zj//0AAAAn//zj//0AAAAn//zj//0AAAAn//zj//0AAAAn//zj//0AAAAn//zAAAE
+          nO/tpxAAAAAs//////+AAABO////////sAAu///XVq///4AK//+wAABP//8h///xAAAAn//4X//6AAAABP//uP//gAAAAC///p//
+          9gAAAAH///n//2AAAAAf//+P//gAAAAC///V//+wAAAAX//7H///EAAACv//cK//+gAABf//4QLv//xlav//9gAE7///////+QAA
+          As//////5gAAAABJzv7aYQAAr//xAozu2SAAn//yXv////UAn//1//////9An//++2af///Qj///cAAE///0j//9AAAAr//4j//3
+          AAAAX//7j//0AAAAL//9j//zAAAAH//+j//zAAAAH//+j//0AAAAL//9j//3AAAAX//7j//8AAAAr//4j///YAAE///zj//++lWP
+          ///Aj//3//////4wj//0b////+QAj//0Ap3uyBAAj//0AAAAAAAAj//0AAAAAAAAj//0AAAAAAAAj//0AAAAAAAAj//0AAAAAAAA
+          j//0AAAAAAAAj//0AAAAAAAAAABb79tQCv//ABv////7G///AL//////rP/+Bv//+2WO/v/+DP//kAAC7//+L//+EAAAb//+X//6
+          AAAAH//+f//4AAAADf/+j//3AAAADP/+j//3AAAADP/+f//4AAAADv/+b//6AAAAL//+P//+EAAAf//+Df//kAAC7//+B///+2WO
+          /v/+AN//////nP/+AC3////6HP/+AAB879pQDP/+AAAAAAAADP/+AAAAAAAADP/+AAAAAAAADP/+AAAAAAAADP/+AAAAAAAADP/+
+          AAAAAAAADP/+AAAAAAAADP/+r//gB9/hn//wj//xn//y///xn//5///xj//+5hEgj///MAAAj//6AAAAj//2AAAAj//0AAAAj//0
+          AAAAj//0AAAAj//0AAAAj//0AAAAj//0AAAAj//0AAAAj//0AAAAj//0AAAAj//0AAAAAABazv/bcgAAA9//////+AAD7///////
+          +QCv/+hDRs//8w7/9wAAAN3LUP//oAAAAAAADf//x0EAAAAAb/////yVEAAAn//////+gQAAS///////wQAAAUi+////gAAAAAAC
+          j//9SK2QAAAAj//3//4gAAAI//4e//50M0j//5Bv////////0QBe//////+yAAAWre/+uDAAAACv+AAAAAH/+AAAAAf/+AAAAAz/
+          +AAAn//////wn//////wn//////wJG//+kRAAE//+AAAAE//+AAAAE//+AAAAE//+AAAAE//+AAAAE//+AAAAE//+AAAAE//+AAA
+          AE//+AAAAD//+wAAAC///5ViAA7////0AAb////0AABb7+ySz//wAAAA3//gz//wAAAA3//gz//wAAAA3//gz//wAAAA3//gz//w
+          AAAA3//gz//wAAAA3//gz//wAAAA3//gz//wAAAA3//gz//wAAAA3//gz//wAAAA3//gz//wAAAA7//gz//yAAAD///gv//2AAAK
+          ///gn//+IAB////gT///6pz9v//gDP/////1r//gAt////9gn//wABfO7ZIAj//xr//2AAAAAN//8l//+wAAAAP//7AO//8QAAAI
+          //9QCf//UAAADf/+EAP//6AAAE//+QAA3//gAACf//MAAH//9QAA7//QAAAv//kABP//cAAAC//+AAn//yAAAAb//0AO//sAAAAB
+          7/+QT//1AAAAAK//0I//4AAAAABP//Pf/5AAAAAADf/6//8wAAAAAAj////8AAAAAAAD////9wAAAAAAAM////EAAAAAAAB///+g
+          AAAA7/+AAAAv//9QAABP//K//7AAAG///5AAAI//0H//4AAAr///0AAAv/+QP//zAADv/v/yAADv/1AO//YAA//4//YAA///EAr/
+          +gAI//Lv+gAG//wABv/9AAz/0L/+AAr/+AAC//8QH/+Qf/8wDf/0AADf/1Bf/1A//3Av//AAAJ//gJ//EA7/sF//sAAAX/+w3/wA
+          Cv/wn/9wAAAf/+L/+AAG//TP/zAAAAz/+P/0AAL/+P/+AAAACP/+/+AAAN/+//oAAAAE////sAAAn///9gAAAADv//9wAABf///y
+          AAAAAL///zAAAB///9AAAAAAf//+AAAADP//kAAALv/+IAAAC///cF//+wAABv//sACf//YAAu//0QAAz//iAL//9AAAAu//sG//
+          9wAAAAb//47/+wAAAAAJ/////hAAAAAAHf///0AAAAAAAD///5AAAAAAAAn///4QAAAAAAX////7AAAAAALv/8//9wAAAAC//+Gv
+          //MAAAB///UB7//RAAA///oABf//oAAd//4QAAr//2AK//9QAAAe//4m//+gAAAAX//8j//4AAAAAO//8i///QAAAAP//7AL//8w
+          AAAI//9QBf//gAAADf/+AADf/9AAAD//+AAAf//zAACP//MAAB//+QAA3//AAAAK//4AAv//YAAABP//QAf//xAAAADf/5AL//oA
+          AAAAf//gH//0AAAAAB//9F//0AAAAAAK//if/4AAAAAABP/83/8gAAAAAADP///7AAAAAAAAb///9QAAAAAAAB7//+EAAAAAAAAJ
+          //+QAAAAAAAACv//MAAAAAAAAC///AAAAAAAAAHP//UAAAAAApie//+wAAAAAAP////+IAAAAAAD////4wAAAAAAAt7+yBAAAAAA
+          AA3///////9gDf///////2AN////////YAZ3d3eP//9AAAAAAL//+AAAAAAH//+wAAAAAE///RAAAAAC7//zAAAAAAz//2AAAAAA
+          n//6AAAAAAb//8EAAAAAP//+IAAAAAHf//UAAAAAC///gAAAAAB///6IiIiIgp/////////0n/////////Sf////////9AAAADrv
+          /9AAAG////0AAB7////QAAX///hTAAB///cAAAAI//8QAAAAj//wAAAACP/+AAAAAI//4AAAAAj//gAAAACP/+AAAAAL//4AAAAC
+          ///AAAAl3//2AAB////4AAAH///TAAAAf///1AAAAmr///MAAAAG//+gAAAADP/9AAAAAJ//4AAAAAj//gAAAACP/+AAAAAI//4A
+          AAAAj//gAAAACP//AAAAAI//8gAAAAf//3AAAABf//+VQAAB7////QAABP///9AAAAOu//1f//Jf//Jf//Jf//Jf//Jf//Jf//Jf
+          //Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf//Jf
+          //JP//2BAAAAT////SAAAE////+gAAAUa///4AAAAADP//IAAAAAf//yAAAAAG//8gAAAABf//IAAAAAX//yAAAAAF//8gAAAABf
+          //MAAAAAX//1AAAAAD///AAAAAAM//+kEAAAAt////EAAAAX///xAAAAj///8QAACP//6GAAAB///iAAAABP//cAAAAAX//0AAAA
+          AF//8gAAAABf//IAAAAAX//yAAAAAF//8gAAAABv//IAAAAAj//yAAAAAN//8QAAFGz//+AAAE////+AAABP///8EAAAT//9cQAA
+          AAKd7slAAAAAAhb/////1xAABNKf//////+5nP8p/7mt///////ymiAAA47////9EwAAAAAFrv7HEA==
+        `,
+        glyphs: [
+          [0, 0, 0, 10, 0, 0],
+          [0, 6, 24, 12, 3, -23],
+          [72, 13, 9, 17, 2, -23],
+          [131, 19, 24, 19, 0, -23],
+          [359, 19, 30, 19, 0, -26],
+          [644, 31, 24, 31, 0, -23],
+          [1016, 24, 24, 25, 1, -23],
+          [1304, 6, 9, 8, 1, -23],
+          [1331, 11, 32, 12, 1, -24],
+          [1507, 10, 32, 12, 0, -24],
+          [1667, 14, 13, 14, 0, -23],
+          [1758, 18, 18, 20, 1, -20],
+          [1920, 6, 10, 10, 2, -4],
+          [1950, 10, 5, 12, 1, -10],
+          [1975, 6, 5, 10, 2, -4],
+          [1990, 10, 26, 10, 0, -24],
+          [2120, 17, 24, 19, 1, -23],
+          [2324, 17, 24, 19, 2, -23],
+          [2528, 18, 24, 19, 1, -23],
+          [2744, 19, 24, 19, 0, -23],
+          [2972, 20, 24, 19, 0, -23],
+          [3212, 18, 24, 19, 1, -23],
+          [3428, 18, 24, 19, 1, -23],
+          [3644, 17, 24, 19, 1, -23],
+          [3848, 18, 24, 19, 1, -23],
+          [4064, 18, 24, 19, 1, -23],
+          [4280, 6, 18, 12, 3, -17],
+          [4334, 6, 23, 12, 3, -17],
+          [4403, 18, 19, 20, 1, -20],
+          [4574, 18, 13, 20, 1, -17],
+          [4691, 18, 19, 20, 1, -20],
+          [4862, 19, 24, 21, 1, -23],
+          [5090, 31, 30, 34, 2, -23],
+          [5555, 24, 24, 25, 1, -23],
+          [5843, 22, 24, 25, 2, -23],
+          [6107, 24, 24, 25, 1, -23],
+          [6395, 22, 24, 25, 2, -23],
+          [6659, 20, 24, 23, 2, -23],
+          [6899, 19, 24, 21, 2, -23],
+          [7127, 25, 24, 27, 1, -23],
+          [7427, 21, 24, 25, 2, -23],
+          [7679, 6, 24, 10, 2, -23],
+          [7751, 18, 24, 19, 0, -23],
+          [7967, 23, 24, 25, 2, -23],
+          [8243, 19, 24, 21, 2, -23],
+          [8471, 25, 24, 29, 2, -23],
+          [8771, 21, 24, 25, 2, -23],
+          [9023, 25, 24, 27, 1, -23],
+          [9323, 21, 24, 23, 2, -23],
+          [9575, 25, 31, 27, 1, -23],
+          [9963, 23, 24, 25, 2, -23],
+          [10239, 21, 24, 23, 1, -23],
+          [10491, 21, 24, 21, 0, -23],
+          [10743, 22, 24, 25, 2, -23],
+          [11007, 23, 24, 23, 0, -23],
+          [11283, 33, 24, 33, 0, -23],
+          [11679, 23, 24, 23, 0, -23],
+          [11955, 23, 24, 23, 0, -23],
+          [12231, 20, 24, 21, 1, -23],
+          [12471, 10, 32, 12, 2, -24],
+          [12631, 10, 26, 10, 0, -24],
+          [12761, 10, 32, 12, 0, -24],
+          [12921, 20, 15, 20, 0, -23],
+          [13071, 21, 2, 19, -1, 4],
+          [13092, 9, 5, 12, 1, -24],
+          [13115, 19, 18, 19, 1, -17],
+          [13286, 18, 25, 21, 2, -24],
+          [13511, 18, 18, 19, 1, -17],
+          [13673, 19, 25, 21, 1, -24],
+          [13911, 18, 18, 19, 1, -17],
+          [14073, 12, 25, 12, 0, -24],
+          [14223, 18, 25, 21, 1, -17],
+          [14448, 18, 25, 21, 2, -24],
+          [14673, 6, 25, 10, 2, -24],
+          [14748, 9, 32, 10, -1, -24],
+          [14892, 18, 25, 19, 2, -24],
+          [15117, 6, 25, 10, 2, -24],
+          [15192, 27, 18, 31, 2, -17],
+          [15435, 18, 18, 21, 2, -17],
+          [15597, 19, 18, 21, 1, -17],
+          [15768, 18, 25, 21, 2, -17],
+          [15993, 18, 25, 21, 1, -17],
+          [16218, 12, 18, 14, 2, -17],
+          [16326, 17, 18, 19, 1, -17],
+          [16479, 12, 22, 12, 0, -21],
+          [16611, 18, 18, 21, 2, -17],
+          [16773, 20, 18, 19, 0, -17],
+          [16953, 28, 18, 27, 0, -17],
+          [17205, 19, 18, 19, 0, -17],
+          [17376, 20, 25, 19, 0, -17],
+          [17626, 16, 18, 18, 1, -17],
+          [17770, 13, 32, 14, 0, -24],
+          [17978, 6, 33, 10, 2, -24],
+          [18077, 14, 32, 14, 0, -24],
+          [18301, 19, 6, 20, 1, -14],
+        ]
+      },
+      bold24: {
+        bitmap: `
+          j///8o////KP///xf///8X////Bv///wb///4F///+Bf///gT///0E///9A////AP///wC///7Av//+wH///oB///6AP//+QD///
+          kA7//4AO//+ADf//cA3//3AAAAAAAAAAAAAAAAAAAAAAn///8J////Cf///wn///8J////Cf///w3///UAL///8s///0AB////LP
+          //8wAP///xv///MADv//8K///yAA3//+Cf//8QAN///Qn///AADP//wI///wAAv//8B///4AAK//+wb//9AACv//oF///AAAn//5
+          Bf//sAAI//+AAAAAAAv/wAAAAv/3AAAAAAAO/4AAAAX/8wAAAAAAP/9QAAAJ//AAAAAAAG//IAAADP/AAAAAAACf/gAAAA//kAAA
+          AAAAz/sAAAA//2AAAAAAAf/4AAAAb/8gAAAAAAT/9QAAAK/+AAAAAAAH//IAAADf+wAAAP//////////////9gD/////////////
+          //YA///////////////2AGZmn/+GZmZs/9ZmYgAAAI//EAAADf+QAAAAAAC//QAAAB//YAAAAAAA7/kAAABf/zAAAAAAAv/2AAAA
+          j/8AAAAAAAX/8wAAAL/8AAAAAAAI/+AAAADv+QAAAAAADP+wAAAC//YAAAA///////////////8wP///////////////MD//////
+          /////////zAWZs/+ZmZmf/+2ZmYQAADf+gAAAE//UAAAAAAB//cAAAB//yAAAAAAA//1AAAAr/4AAAAAAAb/8gAAAN/7AAAAAAAJ
+          /+AAAAH/+QAAAAAADP+wAAAD//YAAAAAAA//gAAABv/zAAAAAAA//1AAAAn/8AAAAAAAX/8gAAAM/8AAAAAAAAAAAAAAEQAAAAAA
+          AAAAAAAAAf9wAAAAAAAAAAAAAAH/cAAAAAAAAAAAAAAB/3AAAAAAAAAAAASL3v/9yVEAAAAAAAfv///////+cAAAAAHP////////
+          //sAAAAM////////////oAAAf////qj/vP////UAAN///7EB/3BO///8AAL///4QAf9wBf///zAE///7AAH/cADP//+ABf//+wAB
+          /3AAjblkEAT///0AAf9wAAAAAAAC////cAH/cAAAAAAAAN////pB/3AAAAAAAAB//////f+AAAAAAAAAC////////rYQAAAAAALf
+          ////////+kAAAAAAGv/////////7EAAAAABK/////////9IAAAAAABat///////9EAAAAAAAAf/N/////4AAAAAAAAH/cDn////g
+          AAAAAAAB/3AAX///8wAAAAAAAf9wAAv///YBR5yQAAH/cAAI///3T///0AAB/3AACP//9g7///QAAf9wAAz///UK///9EAH/cABf
+          ///xA////9YR/3Ao////sACv/////f/d/////0AAHf////////////gAAAHP//////////9wAAAAB9////////+jAAAAAAAEi97/
+          7LlRAAAAAAAAAAAB/3AAAAAAAAAAAAAAAf9wAAAAAAAAAAAAAAH/cAAAAAAAAAAAAAAB7mAAAAAAAAAAOc7+txAAAAAAAAAE//+A
+          AAAAABr/////5QAAAAAAAB3//QAAAAAAv///////QAAAAAAAj//0AAAAAAb///uc///RAAAAAAP//5AAAAAADf//QACv//cAAAAA
+          DP/9EAAAAAA///sAAC///AAAAAB///UAAAAAAH//9gAADf//EAAAAv//oAAAAAAAn//0AAAK//8wAAAL//4QAAAAAAC///MAAAn/
+          /1AAAG//9gAAAAAAAM//8gAACP//YAAB7/+wAAAAAAAAz//yAAAI//9gAAr//iAAAAAAAADP//IAAAj//2AAX//3AAAAAAAAAL//
+          8wAACf//UAHf/8ACjO/sggAAn//0AAAL//8wCf//MI/////+YABv//cAAA3//wBP//gJ///////2AC//+wAAL//7AN//0U///7i/
+          //4gDP//UAC///UI//9Av//2AAj//4AE///7nf//wD//+QH//9AAAO//0ACf//////4wz//hBf//kAAAr//yAAj/////0wb//1AH
+          //9wAACP//UAADne/bYALv/6AAn//1AAAH//9wAAAAAAAAC//+IACv//UAAAb//3AAAAAAAABf//YAAK//9AAABv//gAAAAAAAAe
+          //sAAAr//1AAAG//9wAAAAAAAJ//8gAACf//UAAAf//3AAAAAAAE//9wAAAH//9wAACP//UAAAAAAB3//AAAAAT//5AAAL//8gAA
+          AAAAj//zAAAAAf//0AAB7//QAAAAAAP//4AAAAAAr//3AAn//3AAAAAADP/9EAAAAAA////Kz//+EAAAAAB///QAAAAAAAf/////
+          //UAAAAAAu//oAAAAAAAAH/////+UAAAAAAL//4QAAAAAAAAAozv63EAAAAAAAAASc7+2mEAAAAAAAAAAAADz//////mAAAAAAAA
+          AAAD7///////+AAAAAAAAAAA3////v////QAAAAAAAAAX///kgBu//+wAAAAAAAACv//oAAAb///AAAAAAAAAM//9AAAAv//8QAA
+          AAAAAA3//yAAAC///wAAAAAAAADP//MAAAj//9AAAAAAAAAK//9gAAb///YAAAAAAAAAf//7ABn///wAAAAAAAAAAv//9J7///0g
+          AAAAAAAAAAz///////sQAAAAAAAAAABf/////+YAAAAAAAAAAAB+/////oEAAAAAAAAAAAPf////+RAAAAC5QAAAAAb//////5AA
+          AAAv/+kAAAf///////8wAAAH///QAAT////n7//9AAAAz//4AADf///BBv//+AAAP///IABf///RAAz///UAC///sAAK///2AAAv
+          ///iA///9QAA3///EAAAf///0c///QAADv//4AAAAK///9///1AAAN///wAAAAHf/////8AAAAz///MAAAAC7/////MAAACP//+w
+          AAAABP////4gAAAD////oQAAAr/////+ggAiC////+lme///////////cC7/////////////////9wA9/////////9R//////3AA
+          GO///////nEAKv////cAAAFpzu/slQAAAAJpvLkwf///tv//+m///5X///hP//+D///3P///Yv//9R///1D///QP//8w7//yAAAA
+          P///9AAAAM///6AAAAf///4QAAAe///3AAAAn///0AAAAv///1AAAAj///0AAAAe///3AAAAb///8QAAAL///6AAAAH///9QAAAF
+          ////EAAACf///AAAAA3///gAAAAP///2AAAAP///8wAAAF////EAAABv///gAAAAj///0AAAAJ///8AAAACf//+wAAAAr///sAAA
+          AK///7AAAACf//+wAAAAn///wAAAAI///9AAAABv///gAAAAX///8QAAAD////MAAAAP///2AAAADf//+AAAAAn///wAAAAF////
+          EAAAAf///1AAAAC///+wAAAAb///8QAAAB7///cAAAAI///+AAAAAv///2AAAACP///QAAAAHv//9wAAAAf///4QAAAAz///oAAA
+          AD////Sv///AAAAAHv//9wAAAAX///4gAAAAz///oAAAAD////MAAAAL///7AAAABP///zAAAADP//+gAAAAb///8QAAAB////YA
+          AAAK///7AAAABv///wAAAAL///9AAAAA7///cAAAAL///6AAAACP///QAAAAb///8AAAAE////EAAAA////zAAAAL///8wAAAB//
+          //QAAAAf///0AAAAH///9AAAAB////QAAAAv///zAAAAP///8wAAAE////EAAABv///wAAAAj///0AAAAL///6AAAADv//9wAAAC
+          ////QAAABv///gAAAAr///sAAAAf///2AAAAb///8QAAAM///6AAAAT///8wAAAL///7AAAAT///8wAAAM///6AAAAX///4gAAAe
+          ///3AAAAr///wAAAAAAAAD//+gAAAAAAAAL//5AAAAAAAAAf//gAAAAAEAAA//9wAAEACNYQDv/2ADrgAN/+gt//Vc//QE//////
+          /v//+gn//////////+FIvv///////ZYQAAOf///9UQAAAAAt////9QAAAAAd///P//QAAAAc//+C///jAAAL///RCP//4gAD3//1
+          AB3//2AAAI/6AABf+yAAAAA7IAAApgAAAAAAAAAFVVUgAAAAAAAAAAAN//9QAAAAAAAAAAAN//9QAAAAAAAAAAAN//9QAAAAAAAA
+          AAAN//9QAAAAAAAAAAAN//9QAAAAAAAAAAAN//9QAAAAAAAAAAAN//9QAAAAAAAAAAAN//9QAAAAAAAAAAAN//9QAAAAAP//////
+          ////////+P//////////////+P//////////////+P//////////////+P//////////////+CIiIiIt//9iIiIiIQAAAAAN//9Q
+          AAAAAAAAAAAN//9QAAAAAAAAAAAN//9QAAAAAAAAAAAN//9QAAAAAAAAAAAN//9QAAAAAAAAAAAN//9QAAAAAAAAAAAN//9QAAAA
+          AAAAAAAN//9QAAAAAAAAAAAHiIggAAAAAL///+v///6////r///+v///6////r///9AAz/wADv+gBP/3AJ//MC//wAr/9Qf/+wAv
+          ///////C///////8L///////wv///////C///////8GZmZmZmZfP///M///8z///zP///M///8z///zP///AAAAADv//cAAAAv//
+          9QAAAF///yAAAAj//+AAAAC///sAAAAO//+AAAAC///2AAAAX///MAAAB///8AAAAK///AAAAA3//5AAAAH///cAAABP//9AAAAH
+          ///xAAAAr//9AAAADf//oAAAAf//9wAAAD///1AAAAb///IAAACf//4AAAAM//+wAAAA7//4AAAAL///YAAABf//8wAAAI///wAA
+          AAv//8AAAADv//kAAAAv//9wAAAF///0AAAAj///EAAACv//0AAAAN//+gAAAB///3AAAAT///UAAAB///8gAAAAAAAAA4vu/sgw
+          AAAAAAACv//////7IAAAAAA+////////5AAAAALv/////////iAAAAv//////////7AAAE////xRFM////QAAK///9EAAAz///sA
+          Af///1AAAAX///8QBf///gAAAADv//9QCP///AAAAAC///+QC///+QAAAACf///ADf//+AAAAAB////gDv//9gAAAABv///wH///
+          9gAAAABf///yH///9QAAAABP///zL///9QAAAABP///zL///9QAAAABP///zL///9QAAAABP///zH///9QAAAABP///yD///9gAA
+          AABf///xDv//9gAAAABv///wDf//+AAAAAB////QCv//+QAAAACf//+gB////AAAAADP//+ABP///xAAAAH///9AAO///2AAAAb/
+          //4AAJ///9EAAB3///kAAC////xSJd////IAAAn//////////4AAAAHf/////////RAAAAAt////////0gAAAAABn//////5EAAA
+          AAAAAovv/rcgAAAAAAAAAI////YAAAAAAAAE3////2AAAAAAACr/////9gAAAAAAfv//////YAAAAATP///////2AAAAAM////z/
+          //9gAAAADP//1Q////YAAAAAz/6BAP///2AAAAAM+iAAD///9gAAAACUAAAA////YAAAAAAAAAAP///2AAAAAAAAAAD///9gAAAA
+          AAAAAA////YAAAAAAAAAAP///2AAAAAAAAAAD///9gAAAAAAAAAA////YAAAAAAAAAAP///2AAAAAAAAAAD///9gAAAAAAAAAA//
+          //YAAAAAAAAAAP///2AAAAAAAAAAD///9gAAAAAAAAAA////YAAAAAAAAAAP///2AAAAAAAAAAD///9gAAAAAAAAAA////YAAAAA
+          AAAAAP///2AAAAAAAAAAD///9gAAAAAAAAAA////YAAAABzMzMzP///9zMzMof/////////////8H//////////////B////////
+          //////wf/////////////8AAAAAFnO/uyWEAAAAAAAbf//////6BAAAAAK/////////9IAAACv//////////0QAAb///////////
+          +QAB7////FM1v////yAF////sAAACv///2AK////IAAAAf///5AN///7AAAAAN///6AKvN3nAAAAAM///7AAAAAAAAAAAO///5AA
+          AAAAAAAABP///3AAAAAAAAAADP///yAAAAAAAAAAn///+wAAAAAAAAAI////8gAAAAAAAACf////cAAAAAAAABr////6AAAAAAAA
+          Ac////+wAAAAAAAAPf////sQAAAAAAAE7////5AAAAAAAABf////9gAAAAAAAAX////9MAAAAAAAAE/////BAAAAAAAAA+////oA
+          AAAAAAAAHf///5AAAAAAAAAAr///+gAAAAAAAAAF////0QAAAAAAAAAN////lEREREREREFf//////////////Rv////////////
+          //Rv//////////////Rv//////////////Rv//////////////QAAAAWrO/tyVAAAAAAABn///////5wAAAAA+/////////8EAAA
+          Pv//////////wQAB3///////////+AAH////+UI23////xAN///+MAAAHf///1Av///3AAAABf///3A5q83jAAAAAP///5AAAAAA
+          AAAAAO///4AAAAAAAAAAAf///2AAAAAAAAAABf///yAAAAAAAAAALf//+gAAAAAAAAE47///4gAAAAAAn//////9IAAAAAAAn///
+          //1wAAAAAAAAn////oMAAAAAAAAAn//////XAAAAAAAAn///////wgAAAAAAIzRY3////RAAAAAAAAAACP///6AAAAAAAAAAAK//
+          //EAAAAAAAAAAE////Voq82wAAAAAD////a////hAAAAAE////aP///3AAAAAJ////Q/////QAAABf////EM////+mRGv////7AD
+          /////////////zAAb///////////+AAABv//////////gAAAACr////////DAAAAAAAmre/+2nIAAAAAAAAAAAAB7///+QAAAAAA
+          AAAACf////kAAAAAAAAAAE/////5AAAAAAAAAAHf////+QAAAAAAAAAJ//////kAAAAAAAAAP//////5AAAAAAAAAN//+///+QAA
+          AAAAAAj//7f///kAAAAAAAA///8o///5AAAAAAAAz//4CP//+QAAAAAAB///wAn///kAAAAAAC///zAJ///5AAAAAAC///gACf//
+          +QAAAAAG///QAAn///kAAAAALv//QAAJ///5AAAAAL//+QAACf//+QAAAAb//9EAAAn///kAAAAe//9AAAAJ///5AAAAr//5AAAA
+          Cf//+QAABf//0QAAAAn///kAAB7//0AAAAAJ///5AABP///////////////9T////////////////U////////////////1P////
+          ///////////9PMzMzMzMzM7///7MywAAAAAAAAAJ///5AAAAAAAAAAAACf//+QAAAAAAAAAAAAn///kAAAAAAAAAAAAJ///5AAAA
+          AAAAAAAACf//+QAAAAAAAAAAAAn///kAAAAAAAAAAAAJ///5AAAAj////////////gAAn////////////gAAr////////////gAA
+          v////////////gAAv///3MzMzMzMywAAz///UAAAAAAAAAAA3///QAAAAAAAAAAA7///MAAAAAAAAAAA////IAAAAAAAAAAB////
+          EAAAAAAAAAAC////AAAAAAAAAAAD///+AXvv7aUAAAAE///9bv/////WAAAF////////////kAAG////////////+AAH////////
+          /////0AI/////HRGv////7AI////cAAAB/////MDREREAAAAAK////cAAAAAAAAAAD////oAAAAAAAAAAA7///sAAAAAAAAAAAz/
+          //wAAAAAAAAAAA3///sAAAAAAAAAAA7///pIq83hAAAAAD////hf///3AAAAAK////Qf///+QAAAB////+AJ////+lM1v////3AC
+          7////////////AAAX///////////0gAABe/////////8IAAAACr///////5wAAAAAAAnre/tyVAAAAAAAAAASc7+24IAAAAAAABN
+          //////+hAAAAAAf////////9IAAAAH//////////wQAABP//////////9wAADf///6Qjj////hAAb///9gAABf///1AAz///oAAA
+          AL25dSAC////IAAAAAAAAAAH///8AAAAAAAAAAAK///4AAAAAAAAAAAN///1AAAAAAAAAAAP///zAEre7bcQAAAv///yLP/////n
+          AAA////07///////kABP///9////////9wBP//////zO/////yBP////+BAATf///5A/////cAAAAu///+Av///9AAAAAI////Mv
+          ///5AAAAAD////UP///4AAAAAB////YM///4AAAAAB////YJ///6AAAAAC////UG///+AAAAAF////MB////YAAAAK////AAr///
+          4wAABf///7AAL////nITj////1AACP///////////AAAAL//////////4gAAABv////////9MAAAAABu//////+RAAAAAAABWs7+
+          2mIAAAD//////////////x//////////////8f//////////////H//////////////x//////////////8URERERERERG///8AA
+          AAAAAAAAC///9AAAAAAAAAAG///6AAAAAAAAAAHv//4QAAAAAAAAAK///2AAAAAAAAAAX///wAAAAAAAAAAd///zAAAAAAAAAAj/
+          //oAAAAAAAAAA////yAAAAAAAAAAv///gAAAAAAAAABf///hAAAAAAAAAAz///gAAAAAAAAABf///yAAAAAAAAAAz///kAAAAAAA
+          AAA////zAAAAAAAAAAr///0AAAAAAAAAAf///3AAAAAAAAAAb///8gAAAAAAAAAL///9AAAAAAAAAAH///+QAAAAAAAAAF////QA
+          AAAAAAAACf///yAAAAAAAAAAz///4AAAAAAAAAAO///8AAAAAAAAAAH///+gAAAAAAAAAD////kAAAAAAAAABP///4AAAAAAAAAA
+          T///9wAAAAAAAAAAABas7/7acgAAAAAAKv///////7MAAAAE7/////////9wAAA////////////2AADP////uIrv///+EAT////S
+          AAAc////YAj///9AAAAC////sAr///4AAAAA3///wAv///0AAAAAv///0An///0AAAAAz///wAb///8QAAAA7///gADv//+QAAAG
+          ////IABf///6MQKP///3AAAG//////////+AAAAAOv///////7QAAAAABJ//////+lAAAAADz/////////5QAABP////uIrv///4
+          AALv//+yAAAZ////UAr///0QAAAAv///0B////cAAAAAX///9F////QAAAAAH///+H////IAAAAAD///+X////IAAAAAD///+m//
+          //QAAAAAL///+U////cAAAAAX///9x////0QAAAAz///8wr///+yAAAZ////0AL/////uZrv////QABv///////////4AAAG7///
+          //////+AAAAAKv///////8QAAAAAACas7/7acwAAAAAAABac7+23IAAAAAAAGO//////+hAAAAAD3////////+MAAAAu////////
+          //4gAADP///////////AAAX////5MSbv///2AAv///9wAAAt///9AB////wAAAAE////MD////YAAAAA3///gE////QAAAAAn///
+          sF////MAAAAAf///4F////MAAAAAf///8U////YAAAAAj///8x////sAAAAA3///9Az///9AAAAI////9Qf////mAAKf////9QHv
+          ////7N//////9gBf////////7///9QAI////////T///9QAAbv/////TH///8wAAAWve7JQAL///8gAAAAAAAAAAT///8AAAAAAA
+          AAAAf///wAAAAAAAAAAAv///kAAAAAAAAAAC////UANorOcAAAAJ///+AAj///4gAABv///4AAP////nMkn////hAAC/////////
+          //9gAAAu//////////kAAAAE7////////5AAAAAAPP//////1QAAAAAAADi+7+yVAAAAAH////J////yf///8n////J////yf///
+          8gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH////J////yf///8n////J////yf///8n//
+          //N////zf///83////N////zf///8wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH////N/
+          ///zf///83////N////zf///8gAI//EACv/gAA7/sABf/3AA3/8gB//5AD//4QAAAAAAAAAAAAAABJcAAAAAAAAAAAAn3/gAAAAA
+          AAAAAWv///gAAAAAAAAEnv////gAAAAAACjf//////gAAAABbP///////qMAAASu///////8YQAAKN///////9ggAABs////////
+          pAAAAAD///////xhAAAAAAD/////6TAAAAAAAAD///+1AAAAAAAAAAD//9MAAAAAAAAAAAD///+1AAAAAAAAAAD/////6DAAAAAA
+          AAD///////xhAAAAAABr////////pAAAAAAAJ9///////9ggAAAAAASe///////7UQAAAAABa////////pIAAAAAACff//////gA
+          AAAAAAAEnv////gAAAAAAAAAAVv///gAAAAAAAAAAAAn3/gAAAAAAAAAAAAABJcf//////////////+B///////////////4H///
+          ////////////gf//////////////+B///////////////4AiIiIiIiIiIiIiIiEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+          AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAREREREREREREREREf//////////////+B///////////////4H///
+          ////////////gf//////////////+B///////////////4DGEAAAAAAAAAAAAAD/+lAAAAAAAAAAAAD///6DAAAAAAAAAAD/////
+          xxAAAAAAAAD///////tQAAAAAAB8///////+kwAAAAAAOe///////9cgAAAAAAW////////7UQAAAAACff///////pMAAAAAAEnv
+          //////gAAAAAAAAWz/////gAAAAAAAAAAo3///gAAAAAAAAAAACf//gAAAAAAAAAAo3///gAAAAAAAAWv/////gAAAAAADnv////
+          //gAAAABff///////pIAAAWv///////6UAAAOO///////8cQAABs///////+gwAAAAD///////pQAAAAAAD/////xxAAAAAAAAD/
+          //6DAAAAAAAAAAD/+lAAAAAAAAAAAADGEAAAAAAAAAAAAAAAAAAEi97+24QAAAAAAAbf///////WAAAAAr//////////wQAALf//
+          /////////RAAz////////////6AH/////XQ0ff////QO////kAAAAa////lf///6AAAAAB7///yf///yAAAAAAn///6c3e7AAAAA
+          AAj///4AAAAAAAAAAAn///0AAAAAAAAAAB7///oAAAAAAAAAAJ////QAAAAAAAAACP///8AAAAAAAAABr////iAAAAAAAAA9////
+          0wAAAAAAAAb////7EAAAAAAAAG////+AAAAAAAAAA////+QAAAAAAAAADP///iAAAAAAAAAAT///8wAAAAAAAAAAj///sAAAAAAA
+          AAAAv///cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7///oAAAAAAAAAAA
+          7///oAAAAAAAAAAA7///oAAAAAAAAAAA7///oAAAAAAAAAAA7///oAAAAAAAAAAA7///oAAAAAAAAAAAAAAAACaL3v/tuWIAAAAA
+          AAAAAAAAAAABfP/////////XEAAAAAAAAAAAAAKe////////////+BAAAAAAAAAAAH7///64ZURWi////9MAAAAAAAAALP//+UAA
+          AAAAABW///5QAAAAAAAD3//4EAAAAAAAAAAE3//0AAAAAAA+//wwAAAAAAAAAAAAGv/+IAAAAALv/6EAAAAAAAAAAAAAAK//sAAA
+          AA3/+gAAAAAAAAAAAAAAAAz/9AAAAI//sAAAAAOM79tQAAAAAAP//AAAA//+EAAAAq/////8EI//EACv/yAAC//1AAAATv//////
+          sM/9AABP/3AAP/+wAAAE///GMjjv9//5AAAO/6AAr/9AAAAu//cAAAAu///1AAAK/9AB//wAAAC//3AAAAAF///xAAAI//AF//cA
+          AAX/+wAAAAAA7//QAAAH//EJ//MAAAv/8wAAAAAAz/+QAAAG//EM/+AAAC//wAAAAAAAz/9QAAAH//EP/7AAAG//cAAAAAAA7/8Q
+          AAAI//Av/5AAAK//MAAAAAAD//0AAAAK/9A//4AAAM//EAAAAAAH//kAAAAO/6BP/3AAAN/+AAAAAAAM//YAAAA//2BP/2AAAO/9
+          AAAAAAA///IAAACP/yBP/3AAAN/+AAAAAAC//+AAAAHv+wA//4AAAM//IAAAAAX//8AAAAj/9AAf/7AAAI//gAAAAD79/7AAAE//
+          wAAN/9AAAE//4wAABO/2/8AABe/+IAAK//MAAAz//5VGv/9k//c0r//1AAAF//gAAALv//////cC//////9QAAAB7/4QAAA9////
+          /UAAn////8MAAAAAj/+AAAABa+/rYQAABs/9pAAAAAAALv/zAAAAAAAAAAAAAAAAAAAAAAAAB//+IAAAAAAAAAAAAAAAAAAAAAAA
+          AL//4wAAAAAAAAAAAAAXsAAAAAAAAB3//4EAAAAAAAAAACjv9gAAAAAAAALP//6CAAAAAAACfP///QAAAAAAAAAa////2nZVZ4vv
+          ////ogAAAAAAAAAAXf////////////+jAAAAAAAAAAAAAFv/////////+2EAAAAAAAAAAAAAAAAVm97/7clkEAAAAAAAAAAAAAAA
+          AAP/////IAAAAAAAAAAAAAAJ/////3AAAAAAAAAAAAAADv/////QAAAAAAAAAAAAAE//////8wAAAAAAAAAAAACv//////gAAAAA
+          AAAAAAAB7//83//+AAAAAAAAAAAABf//+J///0AAAAAAAAAAAAv///NP//+QAAAAAAAAAAAf///QDv//4AAAAAAAAAAAb///gAr/
+          //UAAAAAAAAAAM///zAF///6AAAAAAAAAAL///0AAO///xAAAAAAAAAI///4AACf//9gAAAAAAAADf//8wAAT///sAAAAAAAAD//
+          /9AAAA7///IAAAAAAACf//+AAAAJ///3AAAAAAAA7///MAAABP///AAAAAAABP///QAAAADf//8wAAAAAAr///cAAAAAj///gAAA
+          AAAe/////////////9AAAAAAX//////////////0AAAAAL//////////////+QAAAAH///////////////4AAAAH////////////
+          ////UAAADP//+hEREREREb///6AAAC////UAAAAAAABv///xAACP///xAAAAAAAAH///9gAA3///sAAAAAAAAAz///sAA////2AA
+          AAAAAAAH////IAn///8QAAAAAAAAAv///3AO///7AAAAAAAAAADP///AT///9gAAAAAAAAAAf///8q////IAAAAAAAAAAC////jf
+          /////////+25YQAAAA3/////////////+jAAAN///////////////3AADf///////////////3AA3////////////////yAN///+
+          AAAAABNs////+ADf///gAAAAAAAK////wA3///4AAAAAAAAv///9AN///+AAAAAAAADv///gDf///gAAAAAAAA7///wA3///4AAA
+          AAAAAv///5AN///+AAAAAAAAr///8wDf///gAAAAACXP///5AA3///////////////kAAN//////////////xAAADf//////////
+          //+mEAAA3///////////////ogAN////////////////5QDf///gAAAAABJr////9A3///4AAAAAAAAF////0N///+AAAAAAAAAI
+          ////Xf///gAAAAAAAAA////53///4AAAAAAAAAD///+9///+AAAAAAAAAA////zf///gAAAAAAAAA////73///4AAAAAAAAAn///
+          +d///+AAAAAAAABf////Tf///gAAAAABJb/////g3/////////////////UN////////////////+ADf///////////////3AA3/
+          /////////////6IAAN///////////tyWEAAAAAAAAAAAFZve/+2oQAAAAAAAAAAAS/////////6BAAAAAAAAK////////////mAA
+          AAAAA+/////////////5AAAAAD7//////////////5AAAALv/////pdlee/////2AAAL/////VAAAAAG7////hAAT////7EAAAAA
+          ACz///+AAL////0QAAAAAAAB3///4AH////0AAAAAAAAAF///IEG////wAAAAAAAAAAMphAACf///2AAAAAAAAAAAAAAAAz///8g
+          AAAAAAAAAAAAAAAO///+AAAAAAAAAAAAAAAAD////QAAAAAAAAAAAAAAAB////wAAAAAAAAAAAAAAAAf///7AAAAAAAAAAAAAAAA
+          H////AAAAAAAAAAAAAAAAA////0AAAAAAAAAAAAAAAAN////AAAAAAAAAAAAAAAAC////zAAAAAAAAAAAAAAAAj///9wAAAAAAAA
+          AAAAAAAE////0AAAAAAAAAAHthAAAO////UAAAAAAAAAHv/qQACP///+EAAAAAAAAK////cALv///9IAAAAAAAn////hAAf////+
+          YAAAAATP////YAAAz/////6nZWjP////+gAAAB3//////////////8EAAAABz/////////////wQAAAAAAj///////////+AAAAA
+          AAAAKO////////6SAAAAAAAAAAAEi97/7bhAAAAAAN////////7bliAAAAAADf///////////8YAAAAA3/////////////1QAAAN
+          //////////////+QAADf//////////////+wAA3///5ERERoz/////+gAN///+AAAAAAKf////9gDf///gAAAAAABO////4Q3///
+          4AAAAAAABP////cN///+AAAAAAAAB////9Df///gAAAAAAAAHv///z3///4AAAAAAAAAj///99///+AAAAAAAAAF////rf///gAA
+          AAAAAAAf///83///4AAAAAAAAAD////t///+AAAAAAAAAA3///7f///gAAAAAAAAAN///+3///4AAAAAAAAADv///t///+AAAAAA
+          AAAA////3f///gAAAAAAAAAv///73///4AAAAAAAAAb///+N///+AAAAAAAAAK////Xf///gAAAAAAAAL////x3///4AAAAAAAAK
+          ////sN///+AAAAAAAAX////0Df///gAAAAAABf////wA3///4AAAAAAY/////zAN///+REREVq7/////cADf//////////////+Q
+          AA3//////////////4AAAN/////////////9QAAADf///////////9cQAAAA3////////+2oMAAAAAAA3///////////////+Q3/
+          //////////////+Q3///////////////+Q3///////////////+Q3///////////////+Q3///5EREREREREREQg3///4AAAAAAA
+          AAAAAA3///4AAAAAAAAAAAAA3///4AAAAAAAAAAAAA3///4AAAAAAAAAAAAA3///4AAAAAAAAAAAAA3///4AAAAAAAAAAAAA3///
+          4AAAAAAAAAAAAA3///4AAAAAAAAAAAAA3///////////////MA3///////////////MA3///////////////MA3/////////////
+          //MA3///////////////MA3///5EREREREREREEA3///4AAAAAAAAAAAAA3///4AAAAAAAAAAAAA3///4AAAAAAAAAAAAA3///4A
+          AAAAAAAAAAAA3///4AAAAAAAAAAAAA3///4AAAAAAAAAAAAA3///4AAAAAAAAAAAAA3///5ERERERERERERC3///////////////
+          /43////////////////43////////////////43////////////////43////////////////4Df///////////////f////////
+          ///////f///////////////f///////////////f///////////////f///kREREREREREPf///gAAAAAAAAAADf///gAAAAAAAA
+          AADf///gAAAAAAAAAADf///gAAAAAAAAAADf///gAAAAAAAAAADf///gAAAAAAAAAADf///gAAAAAAAAAADf///gAAAAAAAAAADf
+          ///gAAAAAAAAAADf//////////////ff//////////////ff//////////////ff//////////////ff//////////////ff///k
+          RERERERERELf///gAAAAAAAAAADf///gAAAAAAAAAADf///gAAAAAAAAAADf///gAAAAAAAAAADf///gAAAAAAAAAADf///gAAAA
+          AAAAAADf///gAAAAAAAAAADf///gAAAAAAAAAADf///gAAAAAAAAAADf///gAAAAAAAAAADf///gAAAAAAAAAADf///gAAAAAAAA
+          AAAAAAAAAASKzv/uyoQAAAAAAAAAAAKe/////////oIAAAAAAAAZ////////////9wAAAAAALf/////////////7EAAAAC7/////
+          //////////sAAAAd/////+t2Vov/////+AAACf////5xAAAAAY/////yAAP////9IAAAAAAAPv///6AAr////hAAAAAAAAA///2U
+          AB////9QAAAAAAAAAIxzAAAF////0AAAAAAAAAAAAAAAAJ////cAAAAAAAAAAAAAAAAM////MAAAAAAAAAAAAAAAAO///+AAAAAA
+          AAAAAAAAAAAP///9AAAAAAAAAAAAAAAAAf///8AAAAAAAAAAAAAAAAAf///8AAAAAAB/////////of///8AAAAAAB/////////oP
+          ///9AAAAAAB/////////oN////EAAAAAB/////////oL////QAAAAAB/////////oI////gAAAAAAAAAAAj///oE////4AAAAAAA
+          AAAAj///oA7///9wAAAAAAAAAAj///oAn////zAAAAAAAAAAj///oAL////+MAAAAAAAAD3///oACP////+BAAAAAAW/////oAAM
+          //////t2VXjP//////gAAC3////////////////4AAAALP//////////////1AAAAAAI/////////////nAAAAAAAAKe////////
+          /qUAAAAAAAAAAASL3v/uynQQAAAAAN///+AAAAAAAAAP///83///4AAAAAAAAA////zf///gAAAAAAAAD////N///+AAAAAAAAAP
+          ///83///4AAAAAAAAA////zf///gAAAAAAAAD////N///+AAAAAAAAAP///83///4AAAAAAAAA////zf///gAAAAAAAAD////N//
+          /+AAAAAAAAAP///83///4AAAAAAAAA////zf///gAAAAAAAAD////N///+AAAAAAAAAP///83/////////////////zf////////
+          /////////N/////////////////83/////////////////zf/////////////////N////mZmZmZmZmf///83///4AAAAAAAAA//
+          //zf///gAAAAAAAAD////N///+AAAAAAAAAP///83///4AAAAAAAAA////zf///gAAAAAAAAD////N///+AAAAAAAAAP///83///
+          4AAAAAAAAA////zf///gAAAAAAAAD////N///+AAAAAAAAAP///83///4AAAAAAAAA////zf///gAAAAAAAAD////N///+AAAAAA
+          AAAP///83///4AAAAAAAAA////zf///gAAAAAAAAD////N///+3///7f///t///+3///7f///t///+3///7f///t///+3///7f//
+          /t///+3///7f///t///+3///7f///t///+3///7f///t///+3///7f///t///+3///7f///t///+3///7f///t///+3///7f///g
+          AAAAAAT////////gAAAAAE////////4AAAAABP///////+AAAAAAT////////gAAAAAE////////4AAAAAAURERN///+AAAAAAAA
+          AADP///gAAAAAAAAAAz///4AAAAAAAAAAM///+AAAAAAAAAADP///gAAAAAAAAAAz///4AAAAAAAAAAM///+AAAAAAAAAADP///g
+          AAAAAAAAAAz///4AAAAAAAAAAM///+AAAAAAAAAADP///gAAAAAAAAAAz///4AAAAAAAAAAM///+AAAAAAAAAADP///gAAAAAAAA
+          AAz///4AAAAAAAAAAM///+AAAAAAAAAADP///gAAAAAAAAAA3///4CRpvYAAAAAN///8L////AAAAAH///+w7///9AAAAG////gJ
+          ////0gAALv///0A/////6FWO////wACv///////////1AAHv//////////kAAAPv////////+QAAAAGf///////VAAAAAAAWrO/9
+          yVAAAADf///gAAAAAAAALf///8EN///+AAAAAAAALf///8EA3///4AAAAAAAHf///8EADf///gAAAAAAHf///8EAAN///+AAAAAA
+          HP///9EAAA3///4AAAAAHP///9EAAADf///gAAAAHP///9EAAAAN///+AAAAHP///9EAAAAA3///4AAAG////9IAAAAADf///gAA
+          C////9IAAAAAAN///+AAC////9IAAAAAAA3///4ACv///9IAAAAAAADf///gCv///9IAAAAAAAAN///+Cv///9IAAAAAAAAA3///
+          6f////0QAAAAAAAADf/////////7AAAAAAAAAN//////////+AAAAAAAAA3///////////UAAAAAAADf/////Tn////jAAAAAAAN
+          ////+xAM////0QAAAAAA3///+AAALv///6AAAAAADf///gAAAE////9wAAAAAN///+AAAACP////QAAAAA3///4AAAAAv////iAA
+          AADf///gAAAAAe////wAAAAN///+AAAAAAT////5AAAA3///4AAAAAAH////9gAADf///gAAAAAACv////MAAN///+AAAAAAAB3/
+          ///RAA3///4AAAAAAAA/////sADf///gAAAAAAAAb////4AN///+AAAAAAAAAK////9Q3///4AAAAAAAAAHP///+IN///+AAAAAA
+          AAAAAA3///4AAAAAAAAAAADf///gAAAAAAAAAAAN///+AAAAAAAAAAAA3///4AAAAAAAAAAADf///gAAAAAAAAAAAN///+AAAAAA
+          AAAAAA3///4AAAAAAAAAAADf///gAAAAAAAAAAAN///+AAAAAAAAAAAA3///4AAAAAAAAAAADf///gAAAAAAAAAAAN///+AAAAAA
+          AAAAAA3///4AAAAAAAAAAADf///gAAAAAAAAAAAN///+AAAAAAAAAAAA3///4AAAAAAAAAAADf///gAAAAAAAAAAAN///+AAAAAA
+          AAAAAA3///4AAAAAAAAAAADf///gAAAAAAAAAAAN///+AAAAAAAAAAAA3///4AAAAAAAAAAADf///gAAAAAAAAAAAN///+AAAAAA
+          AAAAAA3///4AAAAAAAAAAADf///gAAAAAAAAAAAN///+RERERERERERB3///////////////Tf//////////////9N//////////
+          /////03///////////////Tf//////////////9A3/////UAAAAAAAAD//////3/////oAAAAAAAAH//////3/////4AAAAAAAAM
+          //////3/////9AAAAAAAAf//////3/////+QAAAAAABv//////3//////gAAAAAAC///////3//+7//0AAAAAAH///3///3//+r/
+          /4AAAAAAX//83///3///b//9AAAAAAn//43///3///L///MAAAAA7//07///3///HP//cAAAAE///g7///3///KP//wAAAAI//+w
+          ////3///JP//8gAAAN//9g////3///IO//9gAAAv//8g////3///IK//+wAAB///0A////3///IG///xAADP//gA////3///IB//
+          /2AAH///MA////3///IAv//6AAb//9AA////3///IAb//+AAr//5AA////3///IAL///QA7//0AA////3///IADP//gE///gAA//
+          //3///IAB///wI//+QAA////3///IAAv//8c//9QAA////3///IAAN//9v//4QAA////3///IAAI///f//oAAA////3///IAAD//
+          ////UAAA////3///IAAA3/////EAAA////3///IAAAn////7AAAA////3///IAAAT////2AAAA////3///IAAADv///xAAAA////
+          3///IAAACf///AAAAA////3///IAAABf//9wAAAA////3///IAAAAO//8gAAAA////Df////IAAAAAAABP///N////+wAAAAAAAE
+          ///83/////QAAAAAAAT///zf/////AAAAAAABP///N//////YAAAAAAE///83//////hAAAAAAT///zf//////cAAAAABP///N//
+          /v///iAAAAAE///83//9v///kAAAAAT///zf//4////zAAAABP///N///wr///sAAAAE///83///Ev///0AAAAT///zf//8gj///
+          0AAABP///N///yAe///2AAAE///83///IAb///4QAAT///zf//8gAN///4AABP///N///yAAX///4gAE///83///IAAL///6AAT/
+          //zf//8gAAP///8wBP///N///yAAAK///7AD///83///IAAAL///9QP///zf//8gAAAI///9Av///N///yAAAAHv//9i///83///
+          IAAAAH///+H///zf//8gAAAADf//+O///N///yAAAAAF////7//83///IAAAAADP//////zf//8gAAAAAD///////N///yAAAAAA
+          Cv/////83///IAAAAAAC//////zf//8gAAAAAACP/////N///yAAAAAAAB7////83///IAAAAAAAB/////wAAAAAAASKzv/tyWEA
+          AAAAAAAAAAAo7////////7QAAAAAAAAAB+///////////7IAAAAAAAG//////////////lAAAAAAHf//////////////9QAAAADP
+          /////qdled//////QAAACP////5wAAAAA8/////RAAAv////0gAAAAAACf////gAAJ////4gAAAAAAAAr////xAB7///9gAAAAAA
+          AAAe////cAX////QAAAAAAAAAAf////ACP///3AAAAAAAAAAAf////EL////MAAAAAAAAAAAz///9A7///8AAAAAAAAAAACf///2
+          D////QAAAAAAAAAAAH////cf///8AAAAAAAAAAAAb///+B////wAAAAAAAAAAABf///4H////AAAAAAAAAAAAG////gP///9AAAA
+          AAAAAAAAf///9w3///8QAAAAAAAAAACf///1C////0AAAAAAAAAAAM////MI////gAAAAAAAAAAB////4AP////gAAAAAAAAAAf/
+          //+gAN////gAAAAAAAAAHv///1AAf////zAAAAAAAACv///9AAAe////4wAAAAAACf////YAAAb/////gQAAAAPP////sAAAAK//
+          ////t2V53/////4gAAAAC///////////////4wAAAAAAr/////////////0gAAAAAAAG7///////////kQAAAAAAAAAX7///////
+          /pIAAAAAAAAAAAAEet7/7bhBAAAAAADf/////////tyWEAAADf////////////+iAADf/////////////+UADf//////////////
+          9QDf///////////////zDf///kRERERp7////7Df///gAAAAAAGv////Lf///gAAAAAAAM////bf///gAAAAAAAF////nf///gAA
+          AAAAAC////rf///gAAAAAAAB////vf///gAAAAAAAD////rf///gAAAAAAAG////jf///gAAAAAAAd////Tf///gAAAAAAG////+
+          Df///jMzMzNY7////4Df///////////////RDf//////////////4gDf/////////////9IADf////////////6BAADf////////
+          /+yVEAAADf///gAAAAAAAAAAAADf///gAAAAAAAAAAAADf///gAAAAAAAAAAAADf///gAAAAAAAAAAAADf///gAAAAAAAAAAAADf
+          ///gAAAAAAAAAAAADf///gAAAAAAAAAAAADf///gAAAAAAAAAAAADf///gAAAAAAAAAAAADf///gAAAAAAAAAAAADf///gAAAAAA
+          AAAAAADf///gAAAAAAAAAAAAAAAAAAAABIrO/+25UQAAAAAAAAAAABjv////////tAAAAAAAAAAH7///////////sgAAAAAAAb//
+          ///////////+QAAAAAAc///////////////0AAAAAL/////+p2V53/////4wAAAH/////nEAAAAEz////9AAAC7////SAAAAAAAK
+          ////9wAAj////iAAAAAAAACv///+EADv///2AAAAAAAAAB7///9gBP///9AAAAAAAAAAB////7AI////cAAAAAAAAAAB////8Av/
+          //8wAAAAAAAAAADP///zDf///wAAAAAAAAAAAJ////UP///9AAAAAAAAAAAAf///9x////wAAAAAAAAAAABv///4H///+wAAAAAA
+          AAAAAF////gP///8AAAAAAAAAAAAb///+A7///0AAAAAAAAAAAB////3Df///wAAAAAAAAAAAJ////YL////MAAAAAAAAAAAz///
+          8wj///9wAAAAAAAAAAH////xBP///9AAAAAAAAAABv///8AA7///9gAAAAAAAAAN////cACP///+EAAAAAAAAI////8QAC/////B
+          AAAAAAAG////+QAAB/////1AAAAAAY/////hAAAAz/////x0IjWe/////2AAAAAt///////////////4AAAAAALf////////////
+          /5AAAAAAABn////////////lAAAAAAAAADr/////////+SAAAAAAAAAAABac7////7cgAAAAAAAAAAAAAAAv///8AAAAAAAAAAAA
+          AAAAAAv///9QAAAAAAAAAAAAAAAABv///+MAAAAAAAAAAAAAAAAA3////5QhIyAAAAAAAAAAAABf////////YAAAAAAAAAAAAAr/
+          //////9gAAAAAAAAAAAAAL///////2AAAAAAAAAAAAAACP//////YAAAAAAAAAAAAAAAF77+7aggAN///////////tuFAAAAAN//
+          ////////////6BAAAN///////////////+QAAN////////////////5AAN/////////////////hAN///+RERERERq7////4AN//
+          /+AAAAAAAALP///9AN///+AAAAAAAAAe////IN///+AAAAAAAAAJ////QN///+AAAAAAAAAH////UN///+AAAAAAAAAH////UN//
+          /+AAAAAAAAAK////MN///+AAAAAAAAAv///+AN///+AAAAAAAALf///5AN///+RERERERq/////iAN////////////////9gAN//
+          //////////////cAAN///////////////EAAAN/////////////6QAAAAN/////////////7AAAAAN///+AAAAAN////UAAAAN//
+          /+AAAAAE////0QAAAN///+AAAAAAv///+AAAAN///+AAAAAAL////zAAAN///+AAAAAACP///8AAAN///+AAAAAAAe////YAAN//
+          /+AAAAAAAG////4QAN///+AAAAAAAAz///+QAN///+AAAAAAAAT////0AN///+AAAAAAAACv///8AN///+AAAAAAAAAu////cN//
+          /+AAAAAAAAAI////4t///+AAAAAAAAAB3///+gAAAAA3rN7/7blhAAAAAAAABt/////////7MAAAAAAt////////////gAAAAD7/
+          ////////////gAAADf/////tze//////QAAG////6CAAADn////8AADP///zAAAAAAT////zAA////kAAAAAAAj///9wAf///3AA
+          AAAAAB7KhkEAH///+QAAAAAAAAAAAAAA////4gAAAAAAAAAAAAAM////1QAAAAAAAAAAAAB//////YQQAAAAAAAAAAHv///////J
+          UgAAAAAAAAT//////////ZUAAAAAAATf//////////6BAAAAAAF+///////////lAAAAAAAFnf/////////2AAAAAAAAAmnP////
+          ///zAAAAAAAAAAAUjf////+wAAAAAAAAAAAABd////8QAAAAAAAAAAAAAd////UAAAAAAAAAAAAABf///3Akec4QAAAAAAAAL///
+          93////cAAAAAAAAD////Y////+IAAAAAAACP///0DP///9QAAAAAAG////4AT/////t0ISJH3////5AAn///////////////0QAA
+          r//////////////jAAAAf////////////8IAAAAAKe/////////8UAAAAAAAAEis7v7tuWIAAAAAf/////////////////83////
+          //////////////N//////////////////zf/////////////////83//////////////////MkRERERE////xERERERBAAAAAAAP
+          ///7AAAAAAAAAAAAAAD///+wAAAAAAAAAAAAAA////sAAAAAAAAAAAAAAP///7AAAAAAAAAAAAAAD///+wAAAAAAAAAAAAAA////
+          sAAAAAAAAAAAAAAP///7AAAAAAAAAAAAAAD///+wAAAAAAAAAAAAAA////sAAAAAAAAAAAAAAP///7AAAAAAAAAAAAAAD///+wAA
+          AAAAAAAAAAAA////sAAAAAAAAAAAAAAP///7AAAAAAAAAAAAAAD///+wAAAAAAAAAAAAAA////sAAAAAAAAAAAAAAP///7AAAAAA
+          AAAAAAAAD///+wAAAAAAAAAAAAAA////sAAAAAAAAAAAAAAP///7AAAAAAAAAAAAAAD///+wAAAAAAAAAAAAAA////sAAAAAAAAA
+          AAAAAP///7AAAAAAAAAAAAAAD///+wAAAAAAAAAAAAAA////sAAAAAAAAAAAAAAP///7AAAAAAAAAAAAAAD///+wAAAAAAAAAAAA
+          AA////sAAAAAAAA////5AAAAAAAAAL////E////5AAAAAAAAAL////E////5AAAAAAAAAL////E////5AAAAAAAAAL////E////5
+          AAAAAAAAAL////E////5AAAAAAAAAL////E////5AAAAAAAAAL////E////5AAAAAAAAAL////E////5AAAAAAAAAL////E////5
+          AAAAAAAAAL////E////5AAAAAAAAAL////E////5AAAAAAAAAL////E////5AAAAAAAAAL////E////5AAAAAAAAAL////E////5
+          AAAAAAAAAL////E////5AAAAAAAAAL////E////5AAAAAAAAAL////E////5AAAAAAAAAL////E////5AAAAAAAAAL////E////5
+          AAAAAAAAAL////Ev///6AAAAAAAAAM////Ef///7AAAAAAAAAN///+AP///9AAAAAAAAAf///9AN////IAAAAAAABv///6AJ////
+          kAAAAAAADf///2AF////9AAAAAAAn////yAA3////2AAAAAq////+QAAb/////2WVXr/////4QAACv//////////////QAAAAL//
+          ///////////1AAAAAAj///////////wwAAAAAAA6/////////GAAAAAAAAAAFZze/tymMAAAAAB////4AAAAAAAAAAL////S////
+          0AAAAAAAAAB////3DP///zAAAAAAAAAL////IG////cAAAAAAAAB////wAH////AAAAAAAAAb///9gAK////IAAAAAAACv///xAA
+          X///9gAAAAAAAO///6AAAO///7AAAAAAAF////UAAAn///8QAAAAAAn///4AAAA////1AAAAAADv//+QAAAA3///oAAAAABP///0
+          AAAACP///gAAAAAI///9AAAAAC////QAAAAA3///gAAAAADP//+QAAAAP///8gAAAAAG///+AAAAB////AAAAAAAH///9AAAAM//
+          /3AAAAAAAK///4AAAC////EAAAAAAAX///0AAAb///sAAAAAAAAO///zAAC///9QAAAAAAAAn///cAAf///hAAAAAAAABP///AAF
+          ///6AAAAAAAAAA3///IAr///QAAAAAAAAACP//9gDv//4AAAAAAAAAAC///6A///+AAAAAAAAAAADP//4H///zAAAAAAAAAAAH//
+          /zv//9AAAAAAAAAAAAH///j///cAAAAAAAAAAAAL///v//8gAAAAAAAAAAAAX/////+wAAAAAAAAAAAAAe/////2AAAAAAAAAAAA
+          AAn/////EAAAAAAAAAAAAABP////oAAAAAAAAAAAAAAA3///9QAAAAAAAM////AAAAAAAK////8gAAAAAAr///85////MAAAAAAN
+          ////9gAAAAAA3///4F////cAAAAAAv////+QAAAAAB////oB////oAAAAABf/////QAAAAAE////YAz///0AAAAACP/////xAAAA
+          AI////MAn///8gAAAADP/////1AAAAAL///+AAX///9QAAAAH//////4AAAAAO///6AAH///+AAAAAT///v//8AAAAAv///2AADP
+          //+wAAAAf//9j///EAAABf///yAACP///gAAAAv//6X///QAAACP///gAABf///zAAAA7//3L///cAAADP//+gAAAf///2AAAC//
+          /0Dv//sAAADv//9gAAAM///5AAAG///xC///4AAAP///8gAAAI///9AAAJ///ACP//8wAAb///0AAAAE////EAAM//+QBP//9gAA
+          n///oAAAAB////QAAf//9gAf//+gAAz///YAAAAAz///gABP//8gAN///QAB////IAAAAAj///sAB///4AAJ///yAE///9AAAAAA
+          T///4AC///sAAG///1AH///6AAAAAAH///8gDv//cAAC///4AK///2AAAAAADP//9gL///QAAA7//7AO///yAAAAAACP//+QX///
+          EAAAv//9Av///QAAAAAABP///Aj//8AAAAf///Ff//+QAAAAAAAf///wv//4AAAAT///Sf//9gAAAAAAAM///z7//1AAAAH///bP
+          //8gAAAAAAAI///4///yAAAADP//n///0AAAAAAAAE///+///QAAAACP//7///kAAAAAAAAB//////+gAAAABf//////UAAAAAAA
+          AAv/////9gAAAAAv//////IAAAAAAAAAj/////8wAAAAAN/////9AAAAAAAAAAT/////4AAAAAAK/////5AAAAAAAAAAD/////sA
+          AAAAAG/////1AAAAAAAAAAC/////gAAAAAAD/////xAAAAAABf///8AAAAAAAAB////6AAr///9wAAAAAAAu///+IAAe///+IAAA
+          AAAK////YAAAX///+gAAAAAE////wAAAAK////QAAAAB3///8wAAAALv///QAAAAj///+AAAAAAG////gAAAL////RAAAAAAC///
+          /yAAC////0AAAAAAAC7///sABv///6AAAAAAAABv///1Ae///+EAAAAAAAAAv///4Z////YAAAAAAAAAAu///7////wAAAAAAAAA
+          AAf///////8gAAAAAAAAAAAM//////+AAAAAAAAAAAAAL//////QAAAAAAAAAAAAAJ/////1AAAAAAAAAAAAAB3/////sAAAAAAA
+          AAAAAAn//////1AAAAAAAAAAAAT///////0QAAAAAAAAAADf///////4AAAAAAAAAACP///13///8wAAAAAAAAA////6BP///8AA
+          AAAAAAAM///+IAr///9gAAAAAAAH////cAAu///+EAAAAAAC7///wAAAb///+gAAAAAAv///8wAAAM////QAAAAAb///+QAAAAP/
+          ///RAAAALv///hAAAAAJ////gAAACv///1AAAAAAHv///yAABf///7AAAAAAAF////sAAe////IAAAAAAAC////2AJ////gAAAAA
+          AAAC////4U////0AAAAAAAAAB////5Df///zAAAAAAAAAM////RP///7AAAAAAAABf///6AK////QAAAAAAADf///iAC7///wAAA
+          AAAAf///9wAAf///9gAAAAAB7///0AAADf///RAAAAAJ////QAAABP///3AAAAAv///6AAAAAK///+EAAAC////hAAAAAB7///kA
+          AAT///9wAAAAAAf///8wAAz///wAAAAAAADP//+wAG////QAAAAAAAA////0Ad///5AAAAAAAAAJ///8CP///hAAAAAAAAAB7///
+          fv//9gAAAAAAAAAAb///////wAAAAAAAAAAADP//////MAAAAAAAAAAAA//////5AAAAAAAAAAAAAJ/////hAAAAAAAAAAAAAB7/
+          //9gAAAAAAAAAAAAAAr///8QAAAAAAAAAAAAAAr///8QAAAAAAAAAAAAAAr///8QAAAAAAAAAAAAAAr///8QAAAAAAAAAAAAAAr/
+          //8QAAAAAAAAAAAAAAr///8QAAAAAAAAAAAAAAr///8QAAAAAAAAAAAAAAr///8QAAAAAAAAAAAAAAr///8QAAAAAAAAAAAAAAr/
+          //8QAAAAAAAAAAAAAAr///8QAAAAAAAAAAAAAAr///8QAAAAAAAAAAAAAAr///8QAAAAAAAAAAAAAAr///8QAAAAAAAA3///////
+          ///////2AA3//////////////2AA3//////////////2AA3//////////////2AA3//////////////2AAREREREREREj////AAA
+          AAAAAAAAAC7///4gAAAAAAAAAAAM////QAAAAAAAAAAACP///4AAAAAAAAAAAAX///+wAAAAAAAAAAAC7///4QAAAAAAAAAAAM//
+          //QAAAAAAAAAAACf///3AAAAAAAAAAAAb///+wAAAAAAAAAAAD7///0QAAAAAAAAAAAd////MAAAAAAAAAAACv///3AAAAAAAAAA
+          AAb///+gAAAAAAAAAAAD////0QAAAAAAAAAAAd////MAAAAAAAAAAAC////2AAAAAAAAAAAAf///+gAAAAAAAAAAAE////0QAAAA
+          AAAAAAAe///+IAAAAAAAAAAAC////1AAAAAAAAAAAAj///+QAAAAAAAAAAAE////wAAAAAAAAAAAAu////ZEREREREREREKf////
+          ////////////Wf////////////////Wf////////////////Wf////////////////Wf////////////////UF////////Ff////
+          ///xX///////8V////////Ff///VVVVQX///sAAAAF///7AAAABf//+wAAAAX///sAAAAF///7AAAABf//+wAAAAX///sAAAAF//
+          /7AAAABf//+wAAAAX///sAAAAF///7AAAABf//+wAAAAX///sAAAAF///7AAAABf//+wAAAAX///sAAAAF///7AAAABf//+wAAAA
+          X///sAAAAF///7AAAABf//+wAAAAX///sAAAAF///7AAAABf//+wAAAAX///sAAAAF///7AAAABf//+wAAAAX///sAAAAF///7AA
+          AABf//+wAAAAX///sAAAAF///7AAAABf//+wAAAAX///sAAAAF///9ZmZmBf///////xX///////8V////////Ff///////xb///
+          EAAABP//9AAAAB///2AAAADf//kAAAAK///AAAAAf///AAAABf//8wAAAC///2AAAADv//kAAAAL//+wAAAAj//+AAAABf//8gAA
+          AD///1AAAAD///gAAAAM//+wAAAAn//+AAAABv//8QAAAE///0AAAAH///cAAAAN//+gAAAAr//9AAAAB///8QAAAF///0AAAAL/
+          //YAAAAO//+QAAAAv//8AAAACP//8AAAAF///zAAAAP///YAAAAP//+QAAAAz//7AAAACf//4AAAAG///yAAAAT///UAAAAf//+A
+          b///////9v///////2////////b///////8lVVVv///wAAAB////AAAAH///8AAAAf///wAAAB////AAAAH///8AAAAf///wAAAB
+          ////AAAAH///8AAAAf///wAAAB////AAAAH///8AAAAf///wAAAB////AAAAH///8AAAAf///wAAAB////AAAAH///8AAAAf///w
+          AAAB////AAAAH///8AAAAf///wAAAB////AAAAH///8AAAAf///wAAAB////AAAAH///8AAAAf///wAAAB////AAAAH///8AAAAf
+          ///wAAAB////AAAAH///8AAAAf///wAAAB////JmZmb///9v///////2////////b///////9v///////wAAAAA/////kAAAAAAA
+          AAAAr////+EAAAAAAAAAAf/////3AAAAAAAAAAf//8///QAAAAAAAAAO//8s//9QAAAAAAAAX//7Bv//sAAAAAAAAM//9QHv//MA
+          AAAAAAP//9AAj//5AAAAAAAK//9wAC///xAAAAAAH///EAAL//9wAAAAAH//+gAABP//0AAAAADf//MAAADf//UAAAAF///AAAAA
+          f//8AAAADP//YAAAAB7//zAAAD///hAAAAAJ//+QAACf//gAAAAAA///8QAB///yAAAAAAC///cAB///sAAAAAAAX//9AA3//0AA
+          AAAAAA3//1Bf//0AAAAAAAAH///Av//3AAAAAAAAAf//83/////////////////4XMzMzMzMzMzMzMzMzMd////BAAABv///wQAA
+          AH///7AAAABO//+QAAAALP//gAAAAAn//3AAAAAG7/8gAAAAFZzu/slQAAAAAAAAGO///////mAAAAAAAs/////////6AAAAAAz/
+          /////////4AAAACP///9Yzfv///yAAAB7///0QAAP///9wAABP///3AAAAv///sAAANniJowAAAI///9AAAAAAAAAAAAB////gAA
+          AAAAAAAAERj///8AAAAABJze////////AAAABe///////////wAAAJ////////////8AAAf////9qIh7////AAAe///+QAAAB///
+          /wAAX///9wAAAAn///8AAI////IAAAAM////AACf///yAAAAP////wAAn///9AAAAM////8AAH////wQACz/////MAA/////2Yv/
+          /a///8MyDP////////Rv////9wLv//////9gHv////cAPf/////UAAb////3AABq3/2mAAAAOczKcr///7AAAAAAAAAAAL///7AA
+          AAAAAAAAAL///7AAAAAAAAAAAL///7AAAAAAAAAAAL///7AAAAAAAAAAAL///7AAAAAAAAAAAL///7AAAAAAAAAAAL///7AAAAAA
+          AAAAAL///7AAAAAAAAAAAL///7AAKM7+yDAAAL///7AJ//////kQAL///6C///////+wAL///6j////////4AL///8//uIv/////
+          IL/////SAAA9////kL////4gAAAD////4L////gAAAAAr///9L////IAAAAAX///9r///+AAAAAAL///+b///7AAAAAAD///+r//
+          /6AAAAAAD///+7///6AAAAAADv///L///6AAAAAAD///+7///7AAAAAAH///+r///+AAAAAAP///+b////IAAAAAb///9r////cA
+          AAAAv///87////4QAAAD////0L/////CAAA9////gL///+/+l3r////+EL///6r////////2AM///5HP//////+AAM///4Aa////
+          /+YAAN///3AASd79txAAAAAAAAFqzv7bcgAAAAAAAY///////6EAAAAAPf////////4wAAAD7//////////jAAAd////2HjP///9
+          EACf///6AAAI////gAHv///AAAAAz///4Ab///9QAAAAX///9Ar///8QAAAAH+3MtQ3///wAAAAAAAAAAA////oAAAAAAAAAAB//
+          //oAAAAAAAAAAC////kAAAAAAAAAAB////oAAAAAAAAAAA////sAAAAAAAAAAA7///0AAAAAAAAAAAv///8QAAAADO3cuAf///9g
+          AAAAH///+AL////RAAAAj///8wCf///6EAAG////sAAe////2HfP////MAAE///////////1AAAATv////////5QAAAAAp//////
+          /6EAAAAAAAJq3v7bcgAAAAAAAAAAAAAAAP///2AAAAAAAAAAAA////YAAAAAAAAAAAD///9gAAAAAAAAAAAP///2AAAAAAAAAAAA
+          ////YAAAAAAAAAAAD///9gAAAAAAAAAAAP///2AAAAAAAAAAAA////YAAAAAAAAAAAD///9gAAADjO/sggAP///2AAAZ//////kA
+          ////YAAc///////7D///9gAL////////9////2AF/////pZ7/+////YA3///+hAAA+////9gP////RAAAAT////2CP///2AAAAAL
+          ////YL////EAAAAAb///9g3///0AAAAAA////2D///+wAAAAAA////YP///6AAAAAAD///9h////oAAAAAAO///2D///+gAAAAAA
+          ////YP///7AAAAAAH///9g3///0AAAAAA////2C////xAAAAAH////YI////YAAAAA3///9gT////RAAAAb////2AN////oQAAX/
+          ////YAb////+l3v/7///9wAM////////9e///3AALf//////+Q3///cAACv/////9wDP//+AAAAEre/rcQAL///5AAAAAmre/spR
+          AAAAAAACr//////+YAAAAABO////////+gAAAAX//////////5AAAC7///5yE4////UAAK///+IAAAT///0AAv///2AAAACP//9Q
+          B////xAAAAAv//+gC////AAAAAAO///gDv//+gAAAAAL///yD//////////////1H//////////////2L//////////////3H///
+          ///////////4D///+hEREREREREQDv//+gAAAAAAAAAAC////QAAAAAAAAAAB////yAAAAAAAAAAAv///5AAAAA+3LmAAK////cA
+          AAHP//+gAC7////HVp7///4gAAX///////////UAAABf/////////2AAAAADr///////swAAAAAAA3ve/ttyAAAAAAAAA5zv7sgA
+          AACf////+wAACP/////7AAAf//////sAAF////6FZQAAj///8wAAAACf///gAAAAAJ///9AAAAAAn///0AAAP/////////s/////
+          ////+z/////////7P/////////sVVb///+VVVAAAn///0AAAAACf///QAAAAAJ///9AAAAAAn///0AAAAACf///QAAAAAJ///9AA
+          AAAAn///0AAAAACf///QAAAAAJ///9AAAAAAn///0AAAAACf///QAAAAAJ///9AAAAAAn///0AAAAACf///QAAAAAJ///9AAAAAA
+          n///0AAAAACf///QAAAAAJ///9AAAAAAn///0AAAAACf///QAAAAAAA4zv7IMACf//+AAAGf/////5AL///4AAHP//////+wz///
+          cAC/////////ff//9wBf////6Xe//u///3AN////sQAATv////YD////0QAAAF////9gj///9wAAAADP///2C////yAAAAAH////
+          YN///+AAAAAAP///9g////sAAAAAAf///2D///+gAAAAAA////Yf///6AAAAAADv//9g////oAAAAAAP///2D///+wAAAAAB////
+          YO///9AAAAAAP///9gv///8gAAAAB////2CP///2AAAAAM////YE////0QAAAG////9gDf///7EAAF/////2AH/////qiM/+7///
+          YADP////////bv//9gAC3///////kO///2AAAr//////cA////YAAABK3v63IAD///9gAAAAAAAAAAAf///1AAAAAAAAAAAD////
+          QAAAE1MAAAAAf///8QCt7//AAAAADf///AAK////gAAACf///1AAT////8ZEff///8AAAJ///////////+IAAACf/////////9MA
+          AAAAXf///////oEAAAAAAASL3v7clRAAAAC///+wAAAAAAAAAAv///sAAAAAAAAAAL///7AAAAAAAAAAC///+wAAAAAAAAAAv///
+          sAAAAAAAAAAL///7AAAAAAAAAAC///+wAAAAAAAAAAv///sAAAAAAAAAAL///7AAAAAAAAAAC///+wABe+/skwAAv///oAbv////
+          +QAL///6B///////+wC///+U////////9gv///nf/97/////0L///+/5IAKv////S/////cAAAC////4v////AAAAAP///+r////
+          UAAAAA7///u////wAAAAAL///8v///wAAAAACv///L///7AAAAAAn///y///+wAAAAAJ///8v///sAAAAACf///L///7AAAAAAn/
+          //y///+wAAAAAJ///8v///sAAAAACf///L///7AAAAAAn///y///+wAAAAAJ///8v///sAAAAACf///L///7AAAAAAn///y///+w
+          AAAAAJ///8v///sAAAAACf///L///7AAAAAAn///y///+wAAAAAJ///8v///u///+7///7v///uLu7uAAAAAAAAAAAAAAAAAAAv/
+          //u///+7///7v///u///+7///7v///u///+7///7v///u///+7///7v///u///+7///7v///u///+7///7v///u///+7///7v///
+          u///+7///7v///sAAK///7AACv//+wAAr///sAAK///7AACLu7uAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAK///7AACv//+wAAr/
+          //sAAK///7AACv//+wAAr///sAAK///7AACv//+wAAr///sAAK///7AACv//+wAAr///sAAK///7AACv//+wAAr///sAAK///7AA
+          Cv//+wAAr///sAAK///7AACv//+wAAr///sAAK///7AACv//+wAAr///sAAK///7AACv//+wAAr///sAAL///7AADf//+wAE////
+          qKz////3v/////8r/////5C/////oQnu/9pQAL///7AAAAAAAAAAC///+wAAAAAAAAAAv///sAAAAAAAAAAL///7AAAAAAAAAAC/
+          //+wAAAAAAAAAAv///sAAAAAAAAAAL///7AAAAAAAAAAC///+wAAAAAAAAAAv///sAAAAAAAAAAL///7AAAAAc///+K///+wAAAA
+          r///4wv///sAAACP///0AL///7AAAG////YAC///+wAAT///9wAAv///sAA+///5AAAL///7AB3///oAAAC///+wHP///BAAAAv/
+          //sK///9EAAAAL///7j///4gAAAAC////v////QAAAAAv////////9AAAAAL/////////3AAAAC//////f///yAAAAv////mHv//
+          +wAAAL///9IAb///9QAAC///+wAAz///0QAAv///sAAE////kAAL///7AAAK////MAC///+wAAAu///8AAv///sAAACP///2AL//
+          /7AAAAHf///hC///+wAAAAX///+gv///sAAAAAv///9L///7AAAAAD////2///+7///7v///u///+7///7v///u///+7///7v///
+          u///+7///7v///u///+7///7v///u///+7///7v///u///+7///7v///u///+7///7v///u///+7///7v///u///+7///7v///u/
+          //+7///7v///u///+9///0AAOd/tkwAAACjO/rYAAM///1AJ/////4AABe/////SAM///2Cf//////cAX//////9EL///3X/////
+          //8i7///////kL///43/7f////96//3v////8b///+/lACz////f+iAG////9r////8wAAHv////sAAAf///+b////kAAACf////
+          IAAAH///+7////MAAABf///8AAAADP///L///+AAAAA////4AAAACv///b///8AAAAAv///2AAAACP///b///7AAAAAf///1AAAA
+          CP///b///7AAAAAf///0AAAACP///b///7AAAAAf///0AAAACP///b///7AAAAAf///0AAAACP///b///7AAAAAf///0AAAACP//
+          /b///7AAAAAf///0AAAACP///b///7AAAAAf///0AAAACP///b///7AAAAAf///0AAAACP///b///7AAAAAf///0AAAACP///b//
+          /7AAAAAf///0AAAACP///b///7AAAAAf///0AAAACP///b///7AAAAAf///0AAAACP///b///7AAAAAf///0AAAACP///b///7AA
+          AAAf///0AAAACP///d///0AAF77+yTAADP//9QBu/////5AAz///YH///////7AL///3T////////2C///+N//3v/////Qv///7/
+          kgAq////9L////9wAAAL////i////8AAAAA////6v///9QAAAADv//+7////AAAAAAv///y////AAAAAAK///8v///sAAAAACf//
+          /L///7AAAAAAn///y///+wAAAAAJ///8v///sAAAAACf///L///7AAAAAAn///y///+wAAAAAJ///8v///sAAAAACf///L///7AA
+          AAAAn///y///+wAAAAAJ///8v///sAAAAACf///L///7AAAAAAn///y///+wAAAAAJ///8v///sAAAAACf///L///7AAAAAAn///
+          wAAAAABIve/tt0AAAAAAAABt///////9YAAAAAAb//////////oQAAAB3///////////wQAADP////uHjP////oAAH////0wAABO
+          ////UAHv///iAAAABP///8AG////cAAAAACv///yCv///yAAAAAAX///9g3///0AAAAAAC////kP///7AAAAAAAP///7H///+gAA
+          AAAADv///C////kAAAAAAA3///0f///6AAAAAAAO///8D///+wAAAAAAD///+w3///0AAAAAAC////kK////IAAAAABv///1Bv//
+          /4AAAAAAz///8QHv///iAAAABf///6AAf////SAAAF////8gAAv////6d4z////3AAAB3///////////kAAAABv/////////9wAA
+          AAAAbf//////+zAAAAAAAABIze/tpiAAAADf//9wADjO/sgwAADP//+AGv/////4AADP//+Rz///////oAC///+a////////+AC/
+          ///f/7iL/////yC/////0wAAPv///5C////+IAAABP///+C////4AAAAAL////S////zAAAAAG////a////gAAAAAD////m////A
+          AAAAAB////q///+gAAAAAA////u///+gAAAAAA7///y///+gAAAAAA////u///+wAAAAAB////q////gAAAAAD////m////yAAAA
+          AG////a////3AAAAAL////O////+EAAABP///9C/////wgAAPv///4C////f/pd6/////hC///+q////////9gC///+x3///////
+          gAC///+wGv/////mAAC///+wAEne/bcQAAC///+wAAAAAAAAAAC///+wAAAAAAAAAAC///+wAAAAAAAAAAC///+wAAAAAAAAAAC/
+          //+wAAAAAAAAAAC///+wAAAAAAAAAAC///+wAAAAAAAAAAC///+wAAAAAAAAAAC///+wAAAAAAAAAAC///+wAAAAAAAAAAAAAAA4
+          zv7IMAC///+AAAGf/////5AM///4AAG///////+w3///cACv////////fv//9wBf////6Xe//v///3AM////sQAATv////YD////
+          0QAAAE////9gf///9wAAAADP///2Cv///yAAAAAG////YN///+AAAAAAP///9g////sAAAAAAP///2D///+gAAAAAA////Yf///6
+          AAAAAADv//9g////oAAAAAAP///2D///+wAAAAAB////YN///9AAAAAAP///9gv///8gAAAAB////2CP///2AAAAAM////YE////
+          0QAAAG////9gDf///7EAAE7////2AG/////pd7/+7///YADP////////ff//9gAC3///////oO///2AAAr//////gA7///YAAABK
+          3v63IAD///9gAAAAAAAAAAAP///2AAAAAAAAAAAA////YAAAAAAAAAAAD///9gAAAAAAAAAAAP///2AAAAAAAAAAAA////YAAAAA
+          AAAAAAD///9gAAAAAAAAAAAP///2AAAAAAAAAAAA////YAAAAAAAAAAAD///9gAAAAAAAAAAAP///2Df//9AAq3+bP//9QPv//nP
+          //9h3///m///93////m///+N////m////P/pZ4a/////wQAAC////+EAAAC////3AAAAC////yAAAAC////gAAAAC////AAAAAC/
+          //+wAAAAC///+wAAAAC///+wAAAAC///+wAAAAC///+wAAAAC///+wAAAAC///+wAAAAC///+wAAAAC///+wAAAAC///+wAAAAC/
+          //+wAAAAC///+wAAAAC///+wAAAAAAAAACes7v7acgAAAAAAKv///////7MAAAAF7/////////9gAAA////////////1AADP///p
+          ZVaO///9EAL///0QAAABz///UAT///kAAAAATtuoQAX///wAAAAAAAAAAAP///+zAAAAAAAAAAHv////2nQQAAAAAACP///////8
+          gwAAAAAL/////////9YAAAAAj//////////CAAAAAo3////////9EAAAAAAmnP//////gAAAAAAAABSN////4AAAAAAAAAAAj///
+          8hNovXAAAAAADf//8y///9AAAAAADP//8gz///kAAAAAT///0AX////YVEV6////gACv///////////8AAAK///////////BAAAA
+          bf///////+YAAAAAAEi97/7bhAAAAAAAAv//EAAAAAAH//8QAAAAAAz//xAAAAAAL///EAAAAAB///8QAAAAAM///xAAAG//////
+          ///Ab////////8Bv////////wG/////////AJVj///9lVUAABP///xAAAAAE////EAAAAAT///8QAAAABP///xAAAAAE////EAAA
+          AAT///8QAAAABP///xAAAAAE////EAAAAAT///8QAAAABP///xAAAAAE////EAAAAAT///8QAAAABP///yAAAAAE////QAAAAAT/
+          //+wAAAAAv////yIoQAA3//////xAAB///////EAAAr/////8QAAAFvv7clQH///9QAAAAAP///2H///9QAAAAAP///2H///9QAA
+          AAAP///2H///9QAAAAAP///2H///9QAAAAAP///2H///9QAAAAAP///2H///9QAAAAAP///2H///9QAAAAAP///2H///9QAAAAAP
+          ///2H///9QAAAAAP///2H///9QAAAAAP///2H///9QAAAAAP///2H///9QAAAAAP///2H///9QAAAAAf///2H///9gAAAAAv///2
+          H///9wAAAABP///2D///+gAAAACf///2Dv///gAAAAHv///2DP///3AAAAv////2Cf////cQAr/+///2A//////t3/+c///3AL//
+          //////4b///3AC7//////+ML///3AALP/////TAK///4AAAFre/aYAAJ///5r///8gAAAAAADv//+0////cAAAAAAE////YO///8
+          AAAAAACf///hCf///xAAAAAA7///oAP///9gAAAABP///0AA3///sAAAAAn///4AAI////EAAAAO///4AAAv///1AAAAT///8wAA
+          DP//+gAAAI///8AAAAf///4AAADf//9wAAAB////QAAD////IAAAAL///4AACP//+wAAAABv///QAA3///UAAAAAH///8wAv///h
+          AAAAAAr///cAf///kAAAAAAF///8AM///0AAAAAAAO///xL///0AAAAAAACf//9W///4AAAAAAAAT///mv//8gAAAAAAAA3//97/
+          /8AAAAAAAAAI//////9gAAAAAAAAA///////EAAAAAAAAADP////+gAAAAAAAAAAf/////UAAAAAAAAAAC/////gAAAAAB////EA
+          AAAF////wAAAAAb///gL///0AAAACf////EAAAAK///0CP//9wAAAA3////1AAAADf//8AT///oAAAAv////+QAAAB///7AA7//9
+          AAAAb/////0AAABf//9wAL///xAAAK//+f//IAAAj///MAB///9QAADv/9X//2AAAM///gAAP///gAAD//+S//+gAAD///oAAA7/
+          /7AAB///YO//4AAD///3AAAL///gAAv//zCv//IAB///8wAAB///8gAO//4Ab//2AAr//+AAAAP///YAT//6AD//+gAN//+gAAAA
+          7//5AI//9gAO//4AL///YAAAAK///ADP//IACv//MF///yAAAABv//8B///QAAb//3CP//0AAAAAL///NP//kAAC//+wz//5AAAA
+          AA7//3f//1AAAN//4P//9QAAAAAK//+q//8QAACf//X///EAAAAABv//3f/8AAAAb//7///AAAAAAAL/////+AAAAC//////gAAA
+          AAAA3/////QAAAAN/////0AAAAAAAJ/////xAAAACf////8QAAAAAABf////sAAAAAX////8AAAAAAAAL////4AAAAAB////+AAA
+          AAAAAA3///9AAAAAAM////QAAAAd///+IAAAAAHv///RA////6AAAAAK////MAB////1AAAAX///9wAAC////hAAAe///7AAAALv
+          //+gAAn///4gAAAAX///9ABP///1AAAAAAn///0R3///kAAAAAAB3///mP///RAAAAAAAD////////MAAAAAAAAH//////9wAAAA
+          AAAAAL/////7AAAAAAAAAAAe////4QAAAAAAAAAAHf///+EAAAAAAAAAAJ/////6AAAAAAAAAAT//////2AAAAAAAAAe///////i
+          AAAAAAAAr///qf///AAAAAAABv///hHv//+AAAAAAC7///UAX///8wAAAADP//+wAAv///0QAAAI///+IAAC7///kAAAP///9wAA
+          AH////UAAd///8AAAAAM///+IAn///8wAAAAA////7Bf///4AAAAAACP///3b///9QAAAAAAH///+x////oAAAAAAF////UK///+
+          EAAAAACf///gBP///1AAAAAA7///kADf//+gAAAABP///zAAf///4QAAAAj///0AAB////UAAAAN///3AAAK///6AAAAL///8gAA
+          BP///gAAAH///7AAAADf//9QAADP//9gAAAAj///oAAB///+EAAAAC///+AABv//+gAAAAAL///0AAr///QAAAAABf//+QAO///Q
+          AAAAAADv//4AP///gAAAAAAAj///MH///yAAAAAAAC///4C///wAAAAAAAAL///B///2AAAAAAAABf//9f//8QAAAAAAAAHv//3/
+          /6AAAAAAAAAAn/////9QAAAAAAAAAD/////+AAAAAAAAAAAM////+AAAAAAAAAAABv////MAAAAAAAAAAAHv///AAAAAAAAAAAAB
+          7///cAAAAAAAAAAABv///xAAAAAAAAAAAA3///oAAAAAAAAAAACP///zAAAAAAAAAAAY////oAAAAAAAAHy87////iAAAAAAAACP
+          //////YAAAAAAAAAj/////+QAAAAAAAAAI/////4AAAAAAAAAABs7/7IIAAAAAAAAAAD///////////6AD///////////6AD////
+          ///////6AD///////////6ACqqqqqqrf///5AAAAAAAALv///hAAAAAAAAz///9AAAAAAAAI////gAAAAAAABP///8AAAAAAAALv
+          ///iAAAAAAAAv///9QAAAAAAAI////kAAAAAAABP///8AAAAAAAAHv///iAAAAAAAAv///9QAAAAAAAH////kAAAAAAAA////9EA
+          AAAAAAHf///jAAAAAAAAr///9gAAAAAAAH////oAAAAAAAAf////u7u7u7u7gv////////////wv////////////wv//////////
+          //wv////////////wAAAAAAFrf//9AAAAAG/////9AAAAAv/////9AAAAF//////9AAAAK////6WUgAAAN///+IAAAAAAO///3AA
+          AAAAAP///zAAAAAAAP///xAAAAAAAP///wAAAAAAAP///wAAAAAAAP///wAAAAAAAP///wAAAAAAAP///wAAAAAAAP///wAAAAAA
+          Af///wAAAAAAA////wAAAAAACP///QAAAAAAT///+QAAAAFJ////4gAAAE//////UAAAAE////+zAAAAAE////xQAAAAAE/////8
+          EAAAACiu////wAAAAAABn///9wAAAAAAC////AAAAAAABf///wAAAAAAAf///wAAAAAAAP///wAAAAAAAP///wAAAAAAAP///wAA
+          AAAAAP///wAAAAAAAP///wAAAAAAAP///wAAAAAAAP///xAAAAAAAP///zAAAAAAAO///3AAAAAAAN///+IAAAAAAK////6WYgAA
+          AF//////9AAAAAv/////9AAAAAG/////9AAAAAAFrf//9G///5b///lv//+W///5b///lv//+W///5b///lv//+W///5b///lv//
+          +W///5b///lv//+W///5b///lv//+W///5b///lv//+W///5b///lv//+W///5b///lv//+W///5b///lv//+W///5b///lv//+W
+          ///5b///lv//+W///5b///lv//+W///5b///lv//+W///5b///n///63EAAAAA/////9MAAAAP/////+IAAAD//////5AAAAVo3/
+          ///gAAAAAAv///8gAAAAAD////QAAAAAAO///0AAAAAADP//9AAAAAAAv///QAAAAAAL///0AAAAAAC///9AAAAAAAv///QAAAAA
+          AL///0AAAAAAC///9AAAAAAAv///UAAAAAAL///4AAAAAACf///QAAAAAAX///+AAAAAAAz///+1IAAAAC7/////kAAAABn////5
+          AAAAADr///+QAAAAn/////kAAACf////uEAAAD////wgAAAACP///iAAAAAAv///kAAAAAAL///2AAAAAAC///9AAAAAAAv///QA
+          AAAAAL///0AAAAAAC///9AAAAAAAv///QAAAAAAL///0AAAAAADP//9AAAAAAA7///QAAAAAA////0AAAAAAv///8wAABmjf///+
+          AAAA//////+QAAAP/////+EAAAD/////0wAAAA///+txAAAAAAAnve7clSAAAAAAACCf///////ZUQAAFsov//////////7M3/+i
+          ///////////////6L//9ze//////////ovlBAAAlnf//////5REAAAAAAAJq3v7aYQA=
+        `,
+        glyphs: [
+          [0, 0, 0, 13, 0, 0],
+          [0, 8, 33, 16, 4, -32],
+          [132, 17, 12, 22, 3, -32],
+          [234, 26, 33, 26, 0, -32],
+          [663, 26, 40, 26, 0, -35],
+          [1183, 40, 33, 42, 1, -32],
+          [1843, 31, 33, 34, 2, -32],
+          [2355, 7, 12, 11, 2, -32],
+          [2397, 14, 44, 16, 2, -33],
+          [2705, 14, 44, 16, 0, -33],
+          [3013, 19, 17, 18, 0, -32],
+          [3175, 24, 25, 27, 2, -27],
+          [3475, 7, 14, 13, 3, -6],
+          [3524, 13, 6, 16, 1, -14],
+          [3563, 7, 7, 13, 3, -6],
+          [3588, 13, 35, 13, 0, -33],
+          [3816, 24, 33, 26, 1, -32],
+          [4212, 23, 33, 26, 2, -32],
+          [4592, 24, 33, 26, 1, -32],
+          [4988, 24, 33, 26, 1, -32],
+          [5384, 26, 33, 26, 0, -32],
+          [5813, 24, 33, 26, 1, -32],
+          [6209, 24, 33, 26, 1, -32],
+          [6605, 23, 33, 26, 2, -32],
+          [6985, 24, 33, 26, 1, -32],
+          [7381, 24, 33, 26, 1, -32],
+          [7777, 8, 24, 16, 4, -23],
+          [7873, 8, 31, 16, 4, -23],
+          [7997, 24, 25, 27, 2, -27],
+          [8297, 25, 17, 27, 1, -23],
+          [8510, 24, 25, 27, 2, -27],
+          [8810, 24, 33, 29, 2, -32],
+          [9206, 42, 40, 46, 2, -32],
+          [10046, 32, 33, 34, 1, -32],
+          [10574, 29, 33, 34, 3, -32],
+          [11053, 32, 33, 34, 1, -32],
+          [11581, 29, 33, 34, 3, -32],
+          [12060, 27, 33, 31, 3, -32],
+          [12506, 24, 33, 29, 3, -32],
+          [12902, 33, 33, 37, 1, -32],
+          [13447, 28, 33, 34, 3, -32],
+          [13909, 7, 33, 13, 3, -32],
+          [14025, 23, 33, 26, 0, -32],
+          [14405, 31, 33, 34, 3, -32],
+          [14917, 25, 33, 29, 3, -32],
+          [15330, 33, 33, 39, 3, -32],
+          [15875, 28, 33, 34, 3, -32],
+          [16337, 34, 33, 37, 1, -32],
+          [16898, 27, 33, 31, 3, -32],
+          [17344, 34, 42, 37, 1, -32],
+          [18058, 30, 33, 34, 3, -32],
+          [18553, 29, 33, 31, 1, -32],
+          [19032, 29, 33, 29, 0, -32],
+          [19511, 30, 33, 34, 2, -32],
+          [20006, 31, 33, 31, 0, -32],
+          [20518, 45, 33, 44, 0, -32],
+          [21261, 31, 33, 31, 0, -32],
+          [21773, 30, 33, 31, 1, -32],
+          [22268, 27, 33, 29, 1, -32],
+          [22714, 14, 44, 16, 2, -33],
+          [23022, 13, 35, 13, 0, -33],
+          [23250, 13, 44, 16, 0, -33],
+          [23536, 26, 21, 27, 1, -32],
+          [23809, 28, 2, 26, -1, 5],
+          [23837, 13, 7, 16, 1, -33],
+          [23883, 26, 25, 26, 1, -24],
+          [24208, 24, 34, 29, 3, -33],
+          [24616, 24, 25, 26, 1, -24],
+          [24916, 25, 34, 29, 1, -33],
+          [25341, 24, 25, 26, 1, -24],
+          [25641, 16, 34, 16, 0, -33],
+          [25913, 25, 35, 29, 1, -24],
+          [26351, 23, 34, 29, 3, -33],
+          [26742, 7, 34, 13, 3, -33],
+          [26861, 11, 44, 13, -1, -33],
+          [27103, 23, 34, 26, 3, -33],
+          [27494, 7, 34, 13, 3, -33],
+          [27613, 36, 25, 42, 3, -24],
+          [28063, 23, 25, 29, 3, -24],
+          [28351, 26, 25, 29, 1, -24],
+          [28676, 24, 35, 29, 3, -24],
+          [29096, 25, 35, 29, 1, -24],
+          [29534, 15, 25, 18, 3, -24],
+          [29722, 24, 25, 26, 1, -24],
+          [30022, 16, 31, 16, 0, -30],
+          [30270, 24, 25, 29, 2, -24],
+          [30570, 26, 25, 26, 0, -24],
+          [30895, 38, 25, 37, -1, -24],
+          [31370, 26, 25, 26, 0, -24],
+          [31695, 26, 35, 26, 0, -24],
+          [32150, 21, 25, 24, 1, -24],
+          [32413, 18, 44, 18, 0, -33],
+          [32809, 7, 44, 13, 3, -33],
+          [32963, 17, 44, 18, 1, -33],
+          [33337, 25, 7, 27, 1, -18],
+        ]
+      },
+    };
+    // END GENERATED SMOOTH FONTS
+
+    function decodeFonts(data) {
+      return Object.fromEntries(Object.entries(data).map(([name, data]) => [name, {
       glyphs: data.glyphs,
       bits: Uint8Array.from(atob(data.bitmap.replace(/\s/g, "")), char => char.charCodeAt(0))
-    }]));
+      }]));
+    }
+    const fonts = decodeFonts(fontData);
+    const smoothFonts = decodeFonts(smoothFontData);
 
     const colors = {
       BG: 0x10a3, PANEL: 0x21a7, EDGE: 0x3a49, WHITE: 0xffff,
@@ -534,6 +2144,7 @@
     const resortInput = document.getElementById("resort");
     const unitsInput = document.getElementById("units");
     const scenarioInput = document.getElementById("scenario");
+    const rendererInput = document.getElementById("renderer");
     const announcement = document.getElementById("announcement");
 
     // All of these measurements are illustrative, in centimeters. The same
@@ -577,25 +2188,34 @@
     }
 
     function drawText(x, baseline, text, color, fontName) {
-      const font = fonts[fontName];
+      const smooth = rendererInput.value === "smooth";
+      const font = smooth ? smoothFonts[fontName] : fonts[fontName];
       ctx.fillStyle = cssColor(color);
       for (const character of text) {
         const [offset, width, height, advance, dx, dy] = glyphFor(font, character);
         for (let row = 0; row < height; row++) {
           for (let col = 0; col < width; col++) {
             const bit = row * width + col;
-            if (font.bits[offset + (bit >> 3)] & (0x80 >> (bit & 7))) {
+            if (smooth) {
+              const packed = font.bits[offset + (bit >> 1)];
+              const coverage = (bit & 1) ? packed & 15 : packed >> 4;
+              if (coverage) {
+                ctx.globalAlpha = coverage / 15;
+                ctx.fillRect(x + dx + col, baseline + dy + row, 1, 1);
+              }
+            } else if (font.bits[offset + (bit >> 3)] & (0x80 >> (bit & 7))) {
               ctx.fillRect(x + dx + col, baseline + dy + row, 1, 1);
             }
           }
         }
         x += advance;
       }
+      ctx.globalAlpha = 1;
     }
 
-    // Like getTextBounds() in Arduino_GFX, measure the occupied glyph pixels.
-    function textWidth(text, fontName) {
-      const font = fonts[fontName];
+    // Measure occupied pixels, matching the corresponding firmware font.
+    function textBounds(text, fontName) {
+      const font = rendererInput.value === "smooth" ? smoothFonts[fontName] : fonts[fontName];
       let x = 0;
       let left = Infinity;
       let right = -Infinity;
@@ -607,11 +2227,18 @@
         }
         x += advance;
       }
-      return Number.isFinite(left) ? right - left : 0;
+      return Number.isFinite(left) ? { left, right } : { left: 0, right: 0 };
+    }
+
+    function textWidth(text, fontName) {
+      const bounds = textBounds(text, fontName);
+      return bounds.right - bounds.left;
     }
 
     function centerText(x, width, baseline, text, color, fontName) {
-      drawText(x + Math.trunc((width - textWidth(text, fontName)) / 2), baseline, text, color, fontName);
+      const bounds = textBounds(text, fontName);
+      const offset = rendererInput.value === "smooth" ? bounds.left : 0;
+      drawText(x + Math.trunc((width - (bounds.right - bounds.left)) / 2) - offset, baseline, text, color, fontName);
     }
 
     function deviceButton(x, y, width, height, label, outlined = false, color = colors.PANEL, baseline = y + Math.trunc(height / 2) + 9) {
@@ -762,6 +2389,7 @@
       activePage = "powder";
       render();
     }));
+    rendererInput.addEventListener("change", render);
 
     render();
   </script>

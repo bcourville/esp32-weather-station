@@ -45,7 +45,7 @@ The screen shows five ski days starting today. Each day covers the previous even
 
 ### Browser preview
 
-Open [`tools/powder-preview.html`](tools/powder-preview.html) in a browser to try the 800×480 Powder screen with sample forecasts, including resorts and unit settings.
+Open [`tools/powder-preview.html`](tools/powder-preview.html) in a browser to try the 800×480 Powder screen with sample forecasts, including resorts and unit settings. The text rendering selector switches between the new anti-aliased fonts and the original bitmap fonts for comparison.
 
 ### TrueNAS service for earlier firmware
 
@@ -56,6 +56,7 @@ To update an existing TrueNAS app, paste the new YAML into the app's custom conf
 ## How the screen works
 
 - The home screen is drawn at the full 800x480.
+- Text uses antialiased sans-serif and monospaced fonts, with four-bit pixel coverage blended into the RGB565 framebuffer. The large clock digits are rasterized at their final size. The generated masks are bundled with the firmware. To regenerate them, run `python3 tools/gen_smooth_fonts.py --font-dir /path/to/liberation-fonts` using Pillow and Liberation Sans/Mono 2.1.5. The raster font data is distributed under the [SIL Open Font License](src/smooth_font.LICENSE.txt).
 - Settings, keyboards and menus were designed for 320x240 and are drawn at 2x in the middle of the screen.
 - Camera pictures are scaled to cover the whole screen (the overflow is cropped, no bars) and kept in PSRAM, one per camera. Switching places shows that place's last picture immediately while a new one downloads. They are lost at power-off.
 - The bottom panel is the camera picture at half brightness, so it looks translucent.
