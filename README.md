@@ -37,32 +37,21 @@ Use your own port name (on Windows something like `COM5`). If the upload will no
 
 Tap **SET**, then **Wi-Fi networks**, pick your 2.4 GHz network and type the password. Then use **Fam places**, **Fav places**, **Ski resorts** or **Choose city**, **Units**, and **Cycle places** (steps through Off, 1, 3, 5, 10 minutes). Settings survive power loss.
 
-## OpenSnow powder forecasts
+## Open-Meteo powder forecasts
 
-Select Monarch, Breckenridge, Keystone, Crested Butte, or Telluride under **SET → Ski resorts**, then tap **POWDER** on the home screen. The forecast shows the five-day snowfall range and the amount of new snow forecast to be skiable each day, including the prior night. It uses the station's units setting and includes a QR code to open the detailed OpenSnow forecast on a phone.
+Select Monarch, Breckenridge, Keystone, Crested Butte, Telluride, or another configured ski resort under **SET → Ski resorts**, then tap **POWDER** on the home screen. The firmware fetches snowfall directly from [Open-Meteo](https://open-meteo.com/en/docs) using the resort's coordinates and configured elevation. The API is free for personal, non-commercial use and requires no account or API key.
 
-Live forecasts require an [OpenSnow partner API key](https://opensnow.com/api/index.html) with access to the [five-day snow forecast route](https://opensnow.com/api/routes/forecast_snow-detail_:id_or_slug__GET.html). Run the service on a computer reachable from the station over your LAN. The service renders the forecast for the display and holds the API key in its environment.
+The screen shows five ski days starting today. Each day covers the previous evening at 6 PM through 6 PM on that day, in the resort's local time. It sums hourly snowfall (including overnight snow), displays the amount in inches or centimeters according to the station's units, and refreshes with the regular 15-minute weather update. A missing hour produces an unavailable daily total. These are Open-Meteo model estimates using the service's standard snowfall conversion. The screen shows the weather model time and keeps the last forecast visible if an update fails. Tap **REFRESH** to request another update.
 
-### Run on TrueNAS
+### Browser preview
 
-1. On TrueNAS SCALE 24.10 or newer, open **Apps → Discover Apps → ⋮ → Install via YAML**. Use `opensnow` as the app name. [TrueNAS custom app documentation](https://apps.truenas.com/managing-apps/installing-custom-apps/#installing-via-yaml)
-2. Paste [`deploy/truenas/opensnow.yaml`](deploy/truenas/opensnow.yaml) into **Custom Config**. Fill in `OPENSNOW_API_KEY` in the TrueNAS editor, then click **Save**. TrueNAS builds the container from the YAML.
-3. When the app is running, enter `http://<TrueNAS-LAN-IP>:8765` on the station under **POWDER → SERVER**. If your TrueNAS uses `192.168.18.8`, enter `http://192.168.18.8:8765`.
+Open [`tools/powder-preview.html`](tools/powder-preview.html) in a browser to try the 800×480 Powder screen with sample forecasts, including resorts and unit settings.
 
-To check the running app from a computer on the same LAN, open `http://<TrueNAS-LAN-IP>:8765/forecast/monarch` in a browser. It returns a forecast image when the partner key has access. Regenerate the install YAML with `python3 tools/gen_truenas_app.py` after changing the service.
+### TrueNAS service for earlier firmware
 
-### Run directly on another computer
+The prior firmware version has a **SERVER** button and uses a JPEG service. The compatibility app [`deploy/truenas/opensnow.yaml`](deploy/truenas/opensnow.yaml) has also been switched to Open-Meteo. It keeps the existing service address and forecast routes, and runs without credentials.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install 'Pillow>=10.1' qrcode
-read -rs -p 'OpenSnow partner API key: ' OPENSNOW_API_KEY
-export OPENSNOW_API_KEY
-python tools/opensnow_server.py --bind 192.168.18.10
-```
-
-Replace the example IP with the service computer's LAN address. On the station, tap **POWDER → SERVER**, enter `http://192.168.18.10:8765` using that address, and tap **OK**. Tap **REFRESH** to request a fresh forecast.
+To update an existing TrueNAS app, paste the new YAML into the app's custom configuration and save. To install it, use **Apps → Discover Apps → ⋮ → Install via YAML**. Enter the NAS LAN address with port 8765 on older firmware, for example `http://192.168.18.8:8765`. Regenerate the YAML with `python3 tools/gen_truenas_app.py` after editing the service.
 
 ## How the screen works
 
