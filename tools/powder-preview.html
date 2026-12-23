@@ -19,7 +19,7 @@
     .description { margin: 8px 0 24px; color: #b8c8d1; font-size: 15px; line-height: 1.5; }
     .controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 18px; }
     label { flex: 1 1 165px; display: grid; gap: 6px; font-size: 13px; color: #c2d2dc; }
-    select {
+    select, input[type="number"] {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #435764;
@@ -44,6 +44,7 @@
     .screen-button:focus-visible, select:focus-visible { outline: 2px solid #6adcdf; outline-offset: 3px; }
     .screen-button:hover { background: #ffffff0a; }
     .screen-button:active { background: #ffffff18; }
+    #temperature-control[hidden] { display: none; }
     #refresh { left: 71.75%; top: 3.3333%; width: 15%; height: 9.5833%; }
     #back { left: 87.75%; top: 3.3333%; width: 10.25%; height: 9.5833%; }
     #powder { left: 2.5%; top: 15%; width: 18%; height: 8.3333%; }
@@ -97,6 +98,9 @@
           <option value="smooth">Anti-aliased</option>
           <option value="original">Original bitmap</option>
         </select>
+      </label>
+      <label id="temperature-control" for="sample-temperature" hidden>Sample temperature
+        <input id="sample-temperature" type="number" value="22" min="-999" max="999" step="1">
       </label>
     </div>
     <div class="case">
@@ -2145,6 +2149,7 @@
     const unitsInput = document.getElementById("units");
     const scenarioInput = document.getElementById("scenario");
     const rendererInput = document.getElementById("renderer");
+    const temperatureInput = document.getElementById("sample-temperature");
     const announcement = document.getElementById("announcement");
 
     // All of these measurements are illustrative, in centimeters. The same
@@ -2241,6 +2246,24 @@
       drawText(x + Math.trunc((width - (bounds.right - bounds.left)) / 2) - offset, baseline, text, color, fontName);
     }
 
+    function drawTemperature(right, baseline, value, unit) {
+      const number = textBounds(value, "bold18");
+      const suffix = textBounds(unit, "bold12");
+      const radius = 4;
+      const gap = 6;
+      const degree = number.right - number.left + gap + radius;
+      const unitLeft = degree + radius + 1 + gap;
+      const left = right - unitLeft - (suffix.right - suffix.left);
+      drawText(left - number.left, baseline, value, colors.YELLOW, "bold18");
+      ctx.strokeStyle = cssColor(colors.AQUA);
+      for (const r of [radius, radius - 1]) {
+        ctx.beginPath();
+        ctx.arc(left + degree, baseline - 18, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      drawText(left + unitLeft - suffix.left, baseline, unit, colors.AQUA, "bold12");
+    }
+
     function deviceButton(x, y, width, height, label, outlined = false, color = colors.PANEL, baseline = y + Math.trunc(height / 2) + 9) {
       if (outlined) {
         roundedRect(x, y, width, height, 8, colors.EDGE);
@@ -2327,13 +2350,9 @@
       drawText(24 + textWidth("9:00", "bold18") + 10, 402, "AM", colors.AQUA, "bold12");
       drawText(24, 436, "Wed Dec 23", colors.MUTED, "regular12");
       const imperial = unitsInput.value === "imperial";
-      const temp = imperial ? "22" : "-6";
-      drawText(752 - textWidth(temp, "bold18"), 402, temp, colors.YELLOW, "bold18");
-      ctx.strokeStyle = cssColor(colors.AQUA);
-      ctx.beginPath();
-      ctx.arc(759, 384, 3.5, 0, Math.PI * 2);
-      ctx.stroke();
-      drawText(768, 402, imperial ? "F" : "C", colors.AQUA, "bold12");
+      const entered = temperatureInput.valueAsNumber;
+      const temp = Number.isFinite(entered) ? String(Math.round(Math.max(-999, Math.min(999, entered)))) : "--";
+      drawTemperature(784, 402, temp, imperial ? "F" : "C");
       drawText(784 - textWidth("Snow", "regular12"), 436, "Snow", colors.WHITE, "regular12");
       [[392, "FEELS", imperial ? "13F" : "-11C"], [418, "HUMIDITY", "72%"],
         [444, "WIND", imperial ? "8mph" : "13kmh"]].forEach(([y, name, value]) => {
@@ -2351,6 +2370,7 @@
       document.getElementById("refresh").hidden = !powder;
       document.getElementById("back").hidden = !powder;
       document.getElementById("powder").hidden = powder;
+      document.getElementById("temperature-control").hidden = powder;
       if (powder) drawPowder(); else drawHome();
     }
 
@@ -2384,11 +2404,16 @@
         }, 700);
       }, 400);
     });
-    [resortInput, unitsInput, scenarioInput].forEach(input => input.addEventListener("change", () => {
+    [resortInput, scenarioInput].forEach(input => input.addEventListener("change", () => {
       cancelRefresh();
       activePage = "powder";
       render();
     }));
+    unitsInput.addEventListener("change", () => {
+      cancelRefresh();
+      render();
+    });
+    temperatureInput.addEventListener("input", render);
     rendererInput.addEventListener("change", render);
 
     render();

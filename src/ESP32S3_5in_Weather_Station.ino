@@ -13,6 +13,7 @@
 #include <Preferences.h>
 #include <Arduino_GFX_Library.h>
 #include "smooth_font_data.h"
+#include "temperature_layout.h"
 #include <esp_heap_caps.h>
 #include "types.h"   // shared types (kept in a header so the auto-generated prototypes can see them)
 #include "powder_forecast.h"
@@ -488,6 +489,13 @@ void gCentered(int x,int w,int base,const String &s,uint16_t c,const SmoothFont 
   SmoothTextBounds bounds=smoothTextBounds(*f,s.c_str());
   gText(x+(w-bounds.width())/2-bounds.left,base,s,c,f);
 }
+void drawTemperature(int x,int base,const String &value,const char *unit,
+                     uint16_t valueColor,uint16_t unitColor,const TemperatureLayout &layout) {
+  gText(x+layout.valueX,base,value,valueColor,&TextBold18);
+  gfx->drawCircle(x+layout.degreeX,base-18,TemperatureLayout::DEGREE_RADIUS,unitColor);
+  gfx->drawCircle(x+layout.degreeX,base-18,TemperatureLayout::DEGREE_RADIUS-1,unitColor);
+  gText(x+layout.unitX,base,unit,unitColor,&TextBold12);
+}
 // Text with a 2px black shadow so it stays readable straight on the picture.
 void shadowText(int x,int base,const String &s,const SmoothFont *f) {
   gText(x+2,base+2,s,0x0000,f);
@@ -572,12 +580,9 @@ void home() {
 
   // Temperature, right side.
   String temp=weatherValid?String(temperature,0):"--";
-  int tw=gWidth(temp,&TextBold18);
-  int tempX=752-tw;
-  gText(tempX,402,temp,YELLOW,&TextBold18);
-  gfx->drawCircle(tempX+tw+7,384,3,AQUA);                    // degree sign
-  gfx->drawCircle(tempX+tw+7,384,4,AQUA);
-  gText(tempX+tw+16,402,displayFahrenheit?"F":"C",AQUA,&TextBold12);
+  const char *unit=displayFahrenheit?"F":"C";
+  TemperatureLayout tempLayout=temperatureLayout(temp.c_str(),unit);
+  drawTemperature(784-tempLayout.width,402,temp,unit,YELLOW,AQUA,tempLayout);
 
   // Conditions under the temperature.
   gRight(784,436,trunc(description(weatherCode),22),WHITE,&TextRegular12);
@@ -1295,14 +1300,13 @@ void drawClockPage(bool force) {
   // Temperature and conditions.
   String cond=cwx.valid?String(description(cwx.code)):String("Waiting for weather...");
   if(cwx.valid) {
-    String unit=cwx.fahrenheit?"F":"C";
-    int tmw=gWidth(temp,&TextBold18), uw=gWidth(unit,&TextBold12), cw=gWidth(cond,&TextRegular18);
-    int total=tmw+16+uw+40+cw;
+    const char *unit=cwx.fahrenheit?"F":"C";
+    TemperatureLayout tempLayout=temperatureLayout(temp.c_str(),unit);
+    SmoothTextBounds condBounds=smoothTextBounds(TextRegular18,cond.c_str());
+    int total=tempLayout.width+40+condBounds.width();
     int x=(SCR_W-total)/2;
-    gText(x,390,temp,cWarm,&TextBold18);
-    gfx->drawCircle(x+tmw+7,372,3,cAcc); gfx->drawCircle(x+tmw+7,372,4,cAcc);
-    gText(x+tmw+16,390,unit,cAcc,&TextBold12);
-    gText(x+tmw+16+uw+40,390,cond,cMain,&TextRegular18);
+    drawTemperature(x,390,temp,unit,cWarm,cAcc,tempLayout);
+    gText(x+tempLayout.width+40-condBounds.left,390,cond,cMain,&TextRegular18);
     gCentered(0,SCR_W,440,cwx.place,cMut,&TextRegular12);
   } else {
     gCentered(0,SCR_W,390,cond,cMut,&TextRegular18);

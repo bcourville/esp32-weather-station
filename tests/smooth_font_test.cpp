@@ -1,8 +1,25 @@
 #include "../src/smooth_font_data.h"
+#include "../src/temperature_layout.h"
 #include <algorithm>
 #include <cassert>
 #include <cstdio>
 #include <string>
+
+static void checkTemperature(const std::string &value,const char *unit) {
+  SmoothTextBounds number=smoothTextBounds(TextBold18,value.c_str());
+  SmoothTextBounds suffix=smoothTextBounds(TextBold12,unit);
+  TemperatureLayout layout=temperatureLayout(value.c_str(),unit);
+  int x=784-layout.width;
+  int numericRight=x+layout.valueX+number.right;
+  int degreeLeft=x+layout.degreeX-TemperatureLayout::DEGREE_RADIUS;
+  int degreeRight=x+layout.degreeX+TemperatureLayout::DEGREE_RADIUS;
+  int unitLeft=x+layout.unitX+suffix.left;
+  assert(x+layout.valueX+number.left==x);
+  assert(degreeLeft-numericRight==TemperatureLayout::GAP);
+  assert(unitLeft-degreeRight-1==TemperatureLayout::GAP);
+  assert(x+layout.unitX+suffix.right==784);
+  assert(x>=646);
+}
 
 int main() {
   // A 3-pixel glyph with transparent, half-covered, and fully covered pixels.
@@ -46,5 +63,10 @@ int main() {
   }
   assert(smoothGlyph(TextMenuSmall,'A')->advance==12);
   assert(smoothGlyph(TextMenuLarge,'A')->advance==24);
+  // Every signed temperature up to three digits, both units and missing data.
+  for(const char *unit : {"F","C"}) {
+    for(int value=-999;value<=999;value++) checkTemperature(std::to_string(value),unit);
+    checkTemperature("--",unit);
+  }
   std::puts("Smooth font blending, rotation, clipping and metrics passed");
 }

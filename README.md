@@ -45,7 +45,7 @@ The screen shows five ski days starting today. Each day covers the previous even
 
 ### Browser preview
 
-Open [`tools/powder-preview.html`](tools/powder-preview.html) in a browser to try the 800×480 Powder screen with sample forecasts, including resorts and unit settings. The text rendering selector switches between the new anti-aliased fonts and the original bitmap fonts for comparison.
+Open [`tools/powder-preview.html`](tools/powder-preview.html) in a browser to try the 800×480 Powder screen with sample forecasts, including resorts and unit settings. Tap **BACK** in the preview to enter different sample temperatures on the home screen. The text rendering selector switches between the new anti-aliased fonts and the original bitmap fonts for comparison.
 
 ### TrueNAS service for earlier firmware
 
