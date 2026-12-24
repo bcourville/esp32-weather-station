@@ -108,7 +108,7 @@ SearchResult searchResults[4];
 int resultCount = 0;
 
 String wifiName, wifiPass;
-String statusText = "Starting";
+String statusText = "Starting";  // Empty after a successful update: show the formatted timestamp.
 String editBuffer;
 String editTitle;
 int keyboardMode = 0; // 0 alpha, 1 numbers
@@ -117,8 +117,9 @@ bool weatherValid = false;
 bool timeConfigured = false;
 bool touching = false;
 bool displayFahrenheit = true;
-float temperature = NAN, feels = NAN, wind = NAN;
-int humidity = 0, weatherCode = -1, utcOffset = 9 * 3600;
+// Keep cached readings in one unit system, even when the display setting changes.
+float temperatureC = NAN, feelsC = NAN, windKmh = NAN;
+int humidity = 0, weatherCode = -1, utcOffset = 0;
 unsigned long lastWeatherAttempt = 0;
 unsigned long lastClockPaint = 0;
 unsigned long lastWiFiTry = 0;
@@ -173,6 +174,13 @@ String lastClockPageKey;
 const char *const BRIGHT_NAMES[4] = {"Bright", "Medium", "Low", "Night"};
 const uint8_t BRIGHT_PWM[4] = {255, 140, 45, 8};   // backlight duty per level
 int blCurrent = -1;
+
+float displayTemperature(float celsius) {
+  return displayFahrenheit ? celsius * 1.8f + 32.0f : celsius;
+}
+float displayWind(float kmh) {
+  return displayFahrenheit ? kmh / 1.609344f : kmh;
+}
 
 String formatClockTime(const String &timeText) {
   if(clock24Hour || timeText.length()<5) return timeText;
@@ -249,7 +257,7 @@ const char* description(int c) {
 void setCityTheme() {
   time_t now=time(nullptr);
   int hour=12;
-  if(now > 1700000000) {
+  if(timeConfigured && now > 1700000000) {
     time_t cityNow=now+utcOffset;
     struct tm p;
     gmtime_r(&cityNow,&p);
@@ -286,20 +294,29 @@ int camLocalFails = 0;
 // wait for its timeout. Network jobs therefore (a) only start when the screen has not been touched
 // for a few seconds, (b) use short timeouts, and (c) back off for longer and longer after failures.
 unsigned long lastTouchMs = 0;
-unsigned long netBackoffUntil = 0;
+uint32_t netBackoffStart = 0;
+uint32_t netBackoffMs = 0;
 int netFailStreak = 0;
 int wifiFailStreak = 0;
 int lastHttpCode = 0;          // set by each download; <0 = could not reach the server at all
 bool wifiAbortOnTouch = false; // lets a tap interrupt a background Wi-Fi connection attempt
-bool netBlocked(unsigned long now) { return (long)(now-netBackoffUntil)<0; }
+bool netBlocked(uint32_t now) {
+  // Unsigned elapsed time spans millis() rollover. Zero duration means no retry delay.
+  if(netBackoffMs && now-netBackoffStart>=netBackoffMs) netBackoffMs=0;
+  return netBackoffMs!=0;
+}
+bool canDownload() {
+  uint32_t now=millis();
+  return now-lastTouchMs>3000 && !netBlocked(now);
+}
 void netFail() {
   netFailStreak++;
   int shift=netFailStreak-1; if(shift>5) shift=5;
-  netBackoffUntil=millis()+(30000UL<<shift);   // 30 s, 1 min, 2, 4, 8, then 16 min
-  if(!netBackoffUntil) netBackoffUntil=1;
+  netBackoffStart=millis();
+  netBackoffMs=30000UL<<shift;   // 30 s, 1 min, 2, 4, 8, then 16 min
   Serial.printf("Network unreachable (streak %d), pausing downloads\n",netFailStreak);
 }
-void netOK() {netFailStreak=0; netBackoffUntil=0;}
+void netOK() {netFailStreak=0; netBackoffMs=0;}
 // Call after a download job: negative HTTP codes mean no route / no internet.
 void noteNet() {
   if(lastHttpCode<0) {netFail(); statusText="Wi-Fi connected, but no internet"; if(page==HOME) footer(statusText);}
@@ -551,7 +568,7 @@ void drawClockOnly() {
   if(page!=HOME) return;
   time_t now=time(nullptr);
   String t="--:--", ap="", dateStr="Syncing time...";
-  if(now>=1700000000) {
+  if(timeConfigured && now>=1700000000) {
     time_t local=now+utcOffset;
     struct tm p;
     gmtime_r(&local,&p);
@@ -601,7 +618,7 @@ void home() {
   drawClockOnly();
 
   // Temperature, right side.
-  String temp=weatherValid?String(temperature,0):"--";
+  String temp=weatherValid?String(displayTemperature(temperatureC),0):"--";
   const char *unit=displayFahrenheit?"F":"C";
   TemperatureLayout tempLayout=temperatureLayout(temp.c_str(),unit);
   drawTemperature(784-tempLayout.width,402,temp,unit,YELLOW,AQUA,tempLayout);
@@ -610,9 +627,9 @@ void home() {
   gRight(784,436,trunc(description(weatherCode),22),WHITE,&TextRegular12);
 
   // Feels / humidity / wind on one line.
-  String f=weatherValid?String(feels,0)+(displayFahrenheit?"F":"C"):"--";
+  String f=weatherValid?String(displayTemperature(feelsC),0)+(displayFahrenheit?"F":"C"):"--";
   String h=weatherValid?String(humidity)+"%":"--";
-  String w=weatherValid?String(wind,0)+(displayFahrenheit?"mph":"kmh"):"--";
+  String w=weatherValid?String(displayWind(windKmh),0)+(displayFahrenheit?"mph":"kmh"):"--";
   labelVal(330,392,"FEELS",f);
   labelVal(330,418,"HUMIDITY",h);
   labelVal(330,444,"WIND",w);
@@ -621,7 +638,8 @@ void home() {
   gCentered(646,134,466,"REFRESH",WHITE,&TextBold12);
   panelFill(496,442,134,34,8);
   gCentered(496,134,466,"CLOCK",WHITE,&TextBold12);
-  footer(statusText);
+  if(statusText.length()) footer(statusText);
+  else footer("Weather updated "+formatClockTime(weatherUpdatedAt));
 }
 
 // ---------------- Menu pages ----------------
@@ -1176,8 +1194,7 @@ void updateWeather() {
   String url="https://api.open-meteo.com/v1/forecast?latitude="+String(location.lat,5)+
     "&longitude="+String(location.lon,5)+
     "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m"+
-    String("&temperature_unit=")+(displayFahrenheit?"fahrenheit":"celsius")+
-    String("&wind_speed_unit=")+(displayFahrenheit?"mph":"kmh")+
+    "&temperature_unit=celsius&wind_speed_unit=kmh"+
     "&timezone=auto"+
     (isnan(location.elev)?String(""):String("&elevation=")+String(location.elev,0));
   if(ski) url+="&hourly=snowfall&daily=snowfall_sum&past_days=1&forecast_days=6";
@@ -1205,18 +1222,18 @@ void updateWeather() {
     if(page==HOME) footer(statusText);
     return;
   }
-  temperature=cur["temperature_2m"].as<float>();
-  feels=cur["apparent_temperature"].as<float>();
+  temperatureC=cur["temperature_2m"].as<float>();
+  feelsC=cur["apparent_temperature"].as<float>();
   humidity=cur["relative_humidity_2m"].as<int>();
-  wind=cur["wind_speed_10m"].as<float>();
+  windKmh=cur["wind_speed_10m"].as<float>();
   weatherCode=cur["weather_code"].as<int>();
   utcOffset=doc["utc_offset_seconds"] | 0;
-  timeConfigured=true;
+  timeConfigured=doc["utc_offset_seconds"].is<int>();
   weatherValid=true;
   weatherUpdatedAt=cur["time"].as<String>();
   if(weatherUpdatedAt.length()>11) weatherUpdatedAt=weatherUpdatedAt.substring(11,16);
-  statusText="Weather updated "+formatClockTime(weatherUpdatedAt);
-  Serial.printf("Weather %.1f, UTC offset %d\n",temperature,utcOffset);
+  statusText="";
+  Serial.printf("Weather %.1f %s, UTC offset %d\n",displayTemperature(temperatureC),displayFahrenheit?"F":"C",utcOffset);
   if(page==HOME) home();
 }
 
@@ -1228,16 +1245,15 @@ bool fetchClockWx() {
   String url="https://api.open-meteo.com/v1/forecast?latitude="+String(la,5)+
     "&longitude="+String(lo,5)+
     "&current=temperature_2m,weather_code&daily=sunrise,sunset&forecast_days=1"+
-    String("&temperature_unit=")+(displayFahrenheit?"fahrenheit":"celsius")+
+    "&temperature_unit=celsius"+
     "&timezone=auto"+
     ((!useZip && !isnan(location.elev))?String("&elevation=")+String(location.elev,0):String(""));
   JsonDocument doc;
   if(!getJson(url,doc)) return false;
   JsonObject cur=doc["current"].as<JsonObject>();
-  if(cur.isNull()||cur["temperature_2m"].isNull()) return false;
-  cwx.temp=cur["temperature_2m"].as<float>();
+  if(cur.isNull()||cur["temperature_2m"].isNull()||!doc["utc_offset_seconds"].is<int>()) return false;
+  cwx.tempC=cur["temperature_2m"].as<float>();
   cwx.code=cur["weather_code"].as<int>();
-  cwx.fahrenheit=displayFahrenheit;
   cwx.utcOffset=doc["utc_offset_seconds"] | 0;
   const char *sr=doc["daily"]["sunrise"][0] | "";
   const char *ss=doc["daily"]["sunset"][0] | "";
@@ -1245,7 +1261,7 @@ bool fetchClockWx() {
   cwx.sunsetMin=(strlen(ss)>=16)?atoi(ss+11)*60+atoi(ss+14):-1;
   cwx.place=useZip?zipName:location.name;
   cwx.valid=true;
-  Serial.printf("Clock weather %.1f at %s, sunrise %d sunset %d (min)\n",cwx.temp,cwx.place.c_str(),cwx.sunriseMin,cwx.sunsetMin);
+  Serial.printf("Clock weather %.1f C at %s, sunrise %d sunset %d (min)\n",cwx.tempC,cwx.place.c_str(),cwx.sunriseMin,cwx.sunsetMin);
   return true;
 }
 // US ZIP -> place + coordinates. Tries Zippopotam.us, then Open-Meteo geocoding.
@@ -1318,10 +1334,10 @@ uint16_t dimC(uint16_t c,int f) {
 void drawClockPage(bool force) {
   if(page!=CLOCK_PAGE) return;
   int lv=effectiveLevel();
-  int off=cwx.valid?cwx.utcOffset:utcOffset;
   time_t now=time(nullptr);
   String t="--:--", ap="", ds="Syncing time...";
-  if(now>=1700000000) {
+  if(now>=1700000000 && (cwx.valid || (!clockUseZip && timeConfigured))) {
+    int off=cwx.valid?cwx.utcOffset:utcOffset;
     time_t local=now+off;
     struct tm p; gmtime_r(&local,&p);
     char digits[10],meridian[4],d[40];
@@ -1332,7 +1348,7 @@ void drawClockPage(bool force) {
     if(!clock24Hour) ap=String(meridian);
     ds=String(d);
   }
-  String temp=cwx.valid?String(cwx.temp,0):"--";
+  String temp=cwx.valid?String(displayTemperature(cwx.tempC),0):"--";
   String key=t+ap+ds+temp+String(cwx.code)+String(lv)+String(cwx.valid)+cwx.place+String(autoNight)+String(clock24Hour);
   if(!force && key==lastClockPageKey) return;
   lastClockPageKey=key;
@@ -1353,7 +1369,7 @@ void drawClockPage(bool force) {
   // Temperature and conditions.
   String cond=cwx.valid?String(description(cwx.code)):String("Waiting for weather...");
   if(cwx.valid) {
-    const char *unit=cwx.fahrenheit?"F":"C";
+    const char *unit=displayFahrenheit?"F":"C";
     TemperatureLayout tempLayout=temperatureLayout(temp.c_str(),unit);
     SmoothTextBounds condBounds=smoothTextBounds(TextRegular18,cond.c_str());
     int total=tempLayout.width+40+condBounds.width();
@@ -1650,6 +1666,21 @@ int indexIn(const Preset *arr,int n) {
     if(location.name==arr[i].name) return i;
   return -1;
 }
+void finishLocationChange() {
+  // The home readings and time zone belong to the previous place. A ZIP clock
+  // has its own location and can keep its cached readings.
+  weatherValid=false;
+  timeConfigured=false;
+  utcOffset=0;
+  weatherCode=-1;
+  weatherUpdatedAt="";
+  if(!clockUseZip) cwx=WxData{};
+  statusText=WiFi.status()==WL_CONNECTED?"Waiting for weather...":"Offline - Wi-Fi unavailable";
+  powderForecast=PowderForecast(); powderError="";
+  camUrlOverride=""; invalidateCustom();
+  lastCycle=millis();
+  saveSettings(); lastCamAttempt=0; home(); refreshRequested=true;
+}
 void usePreset(const Preset &p,bool snowStake=false) {
   location.name=p.name;
   location.country=p.country;
@@ -1657,17 +1688,13 @@ void usePreset(const Preset &p,bool snowStake=false) {
   location.lon=p.lon;
   location.elev=p.elev;
   location.snowStake=snowStake;
-  powderForecast=PowderForecast(); powderError="";
-  camUrlOverride=""; invalidateCustom();
-  lastCycle=millis();
-  weatherValid=false; timeConfigured=false;
-  saveSettings(); lastCamAttempt=0; home(); refreshRequested=true;
+  finishLocationChange();
 }
 // Menu taps arrive in the 320x240 coordinates the pages were designed in.
 void handleMenuTap(int x,int y) {
   if(page==SETTINGS) {
     if(y>=213) {
-      if(x<160) {displayFahrenheit=!displayFahrenheit;saveSettings();settings(); refreshRequested=true;}
+      if(x<160) {displayFahrenheit=!displayFahrenheit;saveSettings();settings();}
       else home();
     } else if(y>=38 && y<213) {
       int row=(y-38)/22;
@@ -1707,7 +1734,6 @@ void handleMenuTap(int x,int y) {
       }
       else if(row==5) {
         clock24Hour=!clock24Hour;
-        if(weatherUpdatedAt.length()) statusText="Weather updated "+formatClockTime(weatherUpdatedAt);
         saveSettings(); lastClockPageKey=""; clockDirty=true; displayMenu();
       }
       else if(row==6) beginKeyboard(ZIP_CODE,"Clock ZIP code",zipCode);
@@ -1760,10 +1786,7 @@ void handleMenuTap(int x,int y) {
         location.lon=searchResults[i].lon;
         location.elev=searchResults[i].elev;
         location.snowStake=false;
-        powderForecast=PowderForecast(); powderError="";
-        camUrlOverride=""; invalidateCustom();
-        weatherValid=false; timeConfigured=false;
-        saveSettings(); lastCamAttempt=0; home(); refreshRequested=true;
+        finishLocationChange();
       }
     } else if(y>=202) citySearch();
   } else if(page==KEYBOARD) handleKeyboard(x,y);
@@ -1834,7 +1857,6 @@ void loop() {
   touching=pressed;
   unsigned long now=millis();
   bool idle=(now-lastTouchMs>3000);
-  bool netGo=idle && !netBlocked(now);   // downloads may start
   if(page==POWDER_PAGE && now-lastClockPaint>=1000) {
     lastClockPaint=now;
     String message=powderStatus();
@@ -1857,14 +1879,14 @@ void loop() {
     if(page==HOME) {connectWifi();home();}
     else if(page==CLOCK_PAGE || page==POWDER_PAGE) connectWifi();
   }
-  if(page==HOME && netGo && WiFi.status()==WL_CONNECTED && (lastConfigFetch==0 || now-lastConfigFetch>6UL*3600UL*1000UL)) {
+  if(page==HOME && WiFi.status()==WL_CONNECTED && (lastConfigFetch==0 || now-lastConfigFetch>6UL*3600UL*1000UL) && canDownload()) {
     lastConfigFetch=now?now:1;
     if(fetchConfig()) home();
     noteNet();
   }
   if(page==CLOCK_PAGE) {
     if(now-lastClockPaint>=1000) {lastClockPaint=now; drawClockPage(false);}
-    if(WiFi.status()==WL_CONNECTED && netGo && (clockWxRequested || now-lastClockWx>900000UL)) {
+    if(WiFi.status()==WL_CONNECTED && (clockWxRequested || now-lastClockWx>900000UL) && canDownload()) {
       clockWxRequested=false; lastClockWx=now;
       if(fetchClockWx()) drawClockPage(true);
       else lastClockWx=now-840000UL;   // failed: try again in a minute
@@ -1879,13 +1901,12 @@ void loop() {
     int n=GROUP_COUNTS[dataGroup];
     if(n>0) usePreset(list[(indexIn(list,n)+1)%n],cycleGroup==SNOW_STAKE_GROUP);
   }
-  if(WiFi.status()==WL_CONNECTED && netGo &&
-     (refreshRequested || now-lastWeatherAttempt>WEATHER_INTERVAL_MS)) {
+  if(WiFi.status()==WL_CONNECTED && (refreshRequested || now-lastWeatherAttempt>WEATHER_INTERVAL_MS) && canDownload()) {
     refreshRequested=false;lastWeatherAttempt=millis();updateWeather();
     noteNet();
   }
-  if(page==HOME && camEnabled() && WiFi.status()==WL_CONNECTED && netGo &&
-     (lastCamAttempt==0 || now-lastCamAttempt>=CAM_INTERVAL_MS)) {
+  if(page==HOME && camEnabled() && WiFi.status()==WL_CONNECTED &&
+     (lastCamAttempt==0 || now-lastCamAttempt>=CAM_INTERVAL_MS) && canDownload()) {
     lastCamAttempt=millis(); if(!lastCamAttempt) lastCamAttempt=1;
     bool camOk=fetchCamera();
     noteNet();

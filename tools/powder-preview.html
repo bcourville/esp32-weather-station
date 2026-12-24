@@ -2302,6 +2302,10 @@
       return "";
     }
 
+    function sampleTime() {
+      return clockFormatInput.value === "24" ? "09:00" : "9:00 AM";
+    }
+
     function drawPowder() {
       const amounts = forecastValues();
       const status = forecastStatus();
@@ -2337,8 +2341,7 @@
 
       if (available) {
         const day = `2026-12-${modelDay}`;
-        const time = clockFormatInput.value === "24" ? "09:00" : "9:00 AM";
-        const date = `${day} ${time}`;
+        const date = `${day} ${sampleTime()}`;
         drawText(24, 439, `Model time: ${date} (local)`, colors.MUTED, "regular9");
       }
       if (status) drawText(24, 466, status, colors.MUTED, "regular9");
@@ -2361,10 +2364,10 @@
       deviceButton(20, 72, 144, 40, "POWDER", true, colors.DAY_PANEL, 99);
       fillRect(0, 360, 800, 120, colors.DAY_PANEL);
       fillRect(0, 360, 800, 1, colors.EDGE);
-      const clockTime = clockFormatInput.value === "24" ? "09:00" : "9:00";
+      const [clockTime, meridian] = sampleTime().split(" ");
       drawText(24, 402, clockTime, colors.WHITE, "bold18");
-      if (clockFormatInput.value === "12") {
-        drawText(24 + textWidth(clockTime, "bold18") + 10, 402, "AM", colors.AQUA, "bold12");
+      if (meridian) {
+        drawText(24 + textWidth(clockTime, "bold18") + 10, 402, meridian, colors.AQUA, "bold12");
       }
       drawText(24, 436, "Wed Dec 23", colors.MUTED, "regular12");
       const imperial = unitsInput.value === "imperial";
@@ -2379,7 +2382,7 @@
       });
       deviceButton(496, 442, 134, 34, "CLOCK", true, colors.DAY_PANEL, 466);
       deviceButton(646, 442, 134, 34, "REFRESH", true, colors.DAY_PANEL, 466);
-      drawText(24, 474, "Weather updated 09:00", colors.MUTED, "regular9");
+      drawText(24, 474, `Weather updated ${sampleTime()}`, colors.MUTED, "regular9");
       announcement.textContent = `Home screen for ${resortInput.value}. Select Powder to open the sample forecast.`;
     }
 

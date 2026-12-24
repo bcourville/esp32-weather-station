@@ -9,8 +9,7 @@ struct BgSlot { uint16_t *pix; int site; unsigned long used; };
 // Weather shown on the clock face (can come from a different place than the home screen).
 struct WxData {
   bool valid = false;
-  bool fahrenheit = true;
-  float temp = 0;
+  float tempC = 0;
   int code = -1;
   int utcOffset = 0;      // seconds, for that place
   int sunriseMin = -1;    // local minutes after midnight, -1 = unknown
