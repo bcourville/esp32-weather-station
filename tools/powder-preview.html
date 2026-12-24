@@ -99,6 +99,12 @@
           <option value="original">Original bitmap</option>
         </select>
       </label>
+      <label for="clock-format">Clock format
+        <select id="clock-format">
+          <option value="12">12-hour</option>
+          <option value="24">24-hour</option>
+        </select>
+      </label>
       <label id="temperature-control" for="sample-temperature" hidden>Sample temperature
         <input id="sample-temperature" type="number" value="22" min="-999" max="999" step="1">
       </label>
@@ -2149,6 +2155,7 @@
     const unitsInput = document.getElementById("units");
     const scenarioInput = document.getElementById("scenario");
     const rendererInput = document.getElementById("renderer");
+    const clockFormatInput = document.getElementById("clock-format");
     const temperatureInput = document.getElementById("sample-temperature");
     const announcement = document.getElementById("announcement");
 
@@ -2321,9 +2328,13 @@
         centerText(x, 144, 351, formatted, colors.WHITE, fontName);
       });
 
-      drawText(24, 405, "Ski-day totals: 6 PM to 6 PM (local)", colors.MUTED, "regular12");
+      drawText(24, 405, clockFormatInput.value === "24"
+        ? "Ski-day totals: 18:00 to 18:00 (local)"
+        : "Ski-day totals: 6 PM to 6 PM (local)", colors.MUTED, "regular12");
       if (available) {
-        const date = scenarioInput.value === "stale" ? "2026-12-22 09:00" : "2026-12-23 09:00";
+        const day = scenarioInput.value === "stale" ? "2026-12-22" : "2026-12-23";
+        const time = clockFormatInput.value === "24" ? "09:00" : "9:00 AM";
+        const date = `${day} ${time}`;
         drawText(24, 437, `Model time: ${date} (local)`, colors.MUTED, "regular9");
       }
       if (status) drawText(24, 466, status, colors.MUTED, "regular9");
@@ -2346,8 +2357,11 @@
       deviceButton(20, 72, 144, 40, "POWDER", true, colors.DAY_PANEL, 99);
       fillRect(0, 360, 800, 120, colors.DAY_PANEL);
       fillRect(0, 360, 800, 1, colors.EDGE);
-      drawText(24, 402, "9:00", colors.WHITE, "bold18");
-      drawText(24 + textWidth("9:00", "bold18") + 10, 402, "AM", colors.AQUA, "bold12");
+      const clockTime = clockFormatInput.value === "24" ? "09:00" : "9:00";
+      drawText(24, 402, clockTime, colors.WHITE, "bold18");
+      if (clockFormatInput.value === "12") {
+        drawText(24 + textWidth(clockTime, "bold18") + 10, 402, "AM", colors.AQUA, "bold12");
+      }
       drawText(24, 436, "Wed Dec 23", colors.MUTED, "regular12");
       const imperial = unitsInput.value === "imperial";
       const entered = temperatureInput.valueAsNumber;
@@ -2415,6 +2429,7 @@
     });
     temperatureInput.addEventListener("input", render);
     rendererInput.addEventListener("change", render);
+    clockFormatInput.addEventListener("change", render);
 
     render();
   </script>

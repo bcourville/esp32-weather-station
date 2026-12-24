@@ -154,6 +154,7 @@ EditPurpose editPurpose = CITY_QUERY;
 bool flipScreen = false;        // true = device mounted upside down
 int brightLevel = 1;            // clock brightness: 0 Bright, 1 Medium, 2 Low, 3 Night
 bool autoNight = false;         // clock switches to Night after local sunset
+bool clock24Hour = false;       // use 24-hour time on every clock display
 bool clockUseZip = false;       // clock weather from the ZIP code instead of the selected place
 String zipCode, zipName;
 float zipLat = 0, zipLon = 0;
@@ -164,6 +165,15 @@ String lastClockPageKey;
 const char *const BRIGHT_NAMES[4] = {"Bright", "Medium", "Low", "Night"};
 const uint8_t BRIGHT_PWM[4] = {255, 140, 45, 8};   // backlight duty per level
 int blCurrent = -1;
+
+String formatClockTime(const String &timeText) {
+  if(clock24Hour || timeText.length()<5) return timeText;
+  int hour=timeText.substring(0,2).toInt();
+  String suffix=hour<12?" AM":" PM";
+  hour%=12;
+  if(hour==0) hour=12;
+  return String(hour)+timeText.substring(2,5)+suffix;
+}
 
 // Backlight on LCD_BL through LEDC PWM (works on Arduino core 2.x and 3.x).
 void initBacklight() {
@@ -535,12 +545,12 @@ void drawClockOnly() {
     struct tm p;
     gmtime_r(&local,&p);
     char digits[10],meridian[4],d[30];
-    strftime(digits,sizeof(digits),"%I:%M",&p);
-    strftime(meridian,sizeof(meridian),"%p",&p);
+    strftime(digits,sizeof(digits),clock24Hour?"%H:%M":"%I:%M",&p);
+    if(!clock24Hour) strftime(meridian,sizeof(meridian),"%p",&p);
     strftime(d,sizeof(d),"%a %b %d",&p);
     t=String(digits);
-    if(t.startsWith("0")) t.remove(0,1);
-    ap=String(meridian);
+    if(!clock24Hour && t.startsWith("0")) t.remove(0,1);
+    if(!clock24Hour) ap=String(meridian);
     dateStr=String(d);
   }
   String key=t+ap+dateStr;
@@ -727,13 +737,14 @@ void settings() {
 // Flip screen, clock mode, brightness, clock weather source.
 void displayMenu() {
   page=DISPLAY_PAGE; heading("Display & clock");
-  button(12,40,296,22,"Open clock mode",true,2);
-  button(12,66,296,22,String("Brightness: ")+BRIGHT_NAMES[brightLevel],true,2);
-  button(12,92,296,22,autoNight?"Auto night: On":"Auto night: Off",true,2);
-  button(12,118,296,22,flipScreen?"Flip screen: On":"Flip screen: Off",true,2);
-  button(12,144,296,22,(clockUseZip&&zipName.length())?String("Weather: ZIP ")+zipCode:String("Weather: Selected place"),true,2);
-  button(12,170,296,22,"Set ZIP code",true,2);
-  button(12,196,296,20,"Back",true,2);
+  button(12,40,296,20,"Open clock mode",true,2);
+  button(12,62,296,20,String("Brightness: ")+BRIGHT_NAMES[brightLevel],true,2);
+  button(12,84,296,20,autoNight?"Auto night: On":"Auto night: Off",true,2);
+  button(12,106,296,20,flipScreen?"Flip screen: On":"Flip screen: Off",true,2);
+  button(12,128,296,20,(clockUseZip&&zipName.length())?String("Weather: ZIP ")+zipCode:String("Weather: Selected place"),true,2);
+  button(12,150,296,20,clock24Hour?"Time: 24-hour":"Time: 12-hour",true,2);
+  button(12,172,296,20,"Set ZIP code",true,2);
+  button(12,194,296,20,"Back",true,2);
   footer(zipName.length()?String("ZIP ")+zipCode+": "+zipName:String("No ZIP set. Clock uses the selected place."));
 }
 // A category list, 5 per page.
@@ -882,6 +893,7 @@ void saveSettings() {
   prefs.putBool("flip",flipScreen);
   prefs.putUChar("bri",(uint8_t)brightLevel);
   prefs.putBool("auto",autoNight);
+  prefs.putBool("clock24",clock24Hour);
   prefs.putBool("zuse",clockUseZip);
   prefs.putString("zip",zipCode);
   prefs.putString("zname",zipName);
@@ -908,6 +920,7 @@ void loadSettings() {
   brightLevel=prefs.getUChar("bri",1);
   if(brightLevel>3) brightLevel=1;
   autoNight=prefs.getBool("auto",false);
+  clock24Hour=prefs.getBool("clock24",false);
   clockUseZip=prefs.getBool("zuse",false);
   zipCode=prefs.getString("zip","");
   zipName=prefs.getString("zname","");
@@ -1163,7 +1176,7 @@ void updateWeather() {
   weatherValid=true;
   weatherUpdatedAt=cur["time"].as<String>();
   if(weatherUpdatedAt.length()>11) weatherUpdatedAt=weatherUpdatedAt.substring(11,16);
-  statusText="Weather updated "+weatherUpdatedAt;
+  statusText="Weather updated "+formatClockTime(weatherUpdatedAt);
   Serial.printf("Weather %.1f, UTC offset %d\n",temperature,utcOffset);
   if(page==HOME) home();
 }
@@ -1273,14 +1286,15 @@ void drawClockPage(bool force) {
     time_t local=now+off;
     struct tm p; gmtime_r(&local,&p);
     char digits[10],meridian[4],d[40];
-    strftime(digits,sizeof(digits),"%I:%M",&p);
-    strftime(meridian,sizeof(meridian),"%p",&p);
+    strftime(digits,sizeof(digits),clock24Hour?"%H:%M":"%I:%M",&p);
+    if(!clock24Hour) strftime(meridian,sizeof(meridian),"%p",&p);
     strftime(d,sizeof(d),"%A, %B %d",&p);
-    t=String(digits); if(t.startsWith("0")) t.remove(0,1);
-    ap=String(meridian); ds=String(d);
+    t=String(digits); if(!clock24Hour && t.startsWith("0")) t.remove(0,1);
+    if(!clock24Hour) ap=String(meridian);
+    ds=String(d);
   }
   String temp=cwx.valid?String(cwx.temp,0):"--";
-  String key=t+ap+ds+temp+String(cwx.code)+String(lv)+String(cwx.valid)+cwx.place+String(autoNight);
+  String key=t+ap+ds+temp+String(cwx.code)+String(lv)+String(cwx.valid)+cwx.place+String(autoNight)+String(clock24Hour);
   if(!force && key==lastClockPageKey) return;
   lastClockPageKey=key;
   setBacklight(BRIGHT_PWM[lv]);
@@ -1447,9 +1461,19 @@ void drawPowder() {
     gCentered(x,144,351,amount,WHITE,font);
   }
 
-  gText(24,405,"Ski-day totals: 6 PM to 6 PM (local)",MUTED,&TextRegular12);
+  gText(24,405,clock24Hour?"Ski-day totals: 18:00 to 18:00 (local)":"Ski-day totals: 6 PM to 6 PM (local)",MUTED,&TextRegular12);
   String modelTime=powderForecast.modelTime;
-  if(modelTime.length()) gText(24,437,"Model time: "+modelTime+" (local)",MUTED,&TextRegular9);
+  if(modelTime.length()>=16) {
+    String shownTime=modelTime.substring(11,16);
+    if(!clock24Hour) {
+      int hour=modelTime.substring(11,13).toInt();
+      String suffix=hour<12?" AM":" PM";
+      hour%=12; if(hour==0) hour=12;
+      shownTime=String(hour)+modelTime.substring(13,16)+suffix;
+    }
+    modelTime=modelTime.substring(0,10)+" "+shownTime;
+    gText(24,437,"Model time: "+modelTime+" (local)",MUTED,&TextRegular9);
+  }
   paintPowderStatus(powderStatus());
 }
 void powderPage() {
@@ -1610,7 +1634,7 @@ void handleMenuTap(int x,int y) {
   } else if(page==DISPLAY_PAGE) {
     if(y>=194) settings();
     else if(y>=40) {
-      int row=(y-40)/26;
+      int row=(y-40)/22;
       if(row==0) clockMode();
       else if(row==1) {brightLevel=(brightLevel+1)%4; saveSettings(); displayMenu();}
       else if(row==2) {autoNight=!autoNight; saveSettings(); displayMenu();}
@@ -1624,7 +1648,12 @@ void handleMenuTap(int x,int y) {
         else if(zipName.length()) {clockUseZip=true; cwx.valid=false; saveSettings(); displayMenu();}
         else beginKeyboard(ZIP_CODE,"Clock ZIP code",zipCode);
       }
-      else if(row==5) beginKeyboard(ZIP_CODE,"Clock ZIP code",zipCode);
+      else if(row==5) {
+        clock24Hour=!clock24Hour;
+        if(weatherUpdatedAt.length()) statusText="Weather updated "+formatClockTime(weatherUpdatedAt);
+        saveSettings(); lastClockPageKey=""; clockDirty=true; displayMenu();
+      }
+      else if(row==6) beginKeyboard(ZIP_CODE,"Clock ZIP code",zipCode);
     }
   } else if(page==PLACES || page==FAV_PAGE || page==SKI_PAGE || page==OTHER_PAGE) {
     if(y>=212) {
