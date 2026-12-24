@@ -100,6 +100,7 @@ struct Location {
   float lat = 35.6762f;
   float lon = 139.6503f;
   float elev = NAN;  // meters; NAN = let Open-Meteo use its own terrain model
+  bool snowStake = false;
 };
 Location location;
 struct SearchResult { String name, country, admin; float lat, lon, elev; };
@@ -129,9 +130,16 @@ const unsigned long WEATHER_INTERVAL_MS=900000UL;
 // Auto-cycle through the saved places (Settings -> Cycle places).
 const uint8_t CYCLE_CHOICES[] = {0, 1, 3, 5, 10};
 const int CYCLE_CHOICE_COUNT = sizeof(CYCLE_CHOICES)/sizeof(CYCLE_CHOICES[0]);
+enum PlaceGroup { PLACES_GROUP, SKI_GROUP, OTHER_GROUP, SNOW_STAKE_GROUP, NGROUP };
+const int MAXP = 24;
+// Snow Stakes uses the ski resort locations, with a different camera.
+const int PLACE_DATA_GROUPS = SNOW_STAKE_GROUP;
+int placeDataGroup(int group) { return group==SNOW_STAKE_GROUP?SKI_GROUP:group; }
+// Keep the original preference values so older saved ski/other choices still work.
+const uint8_t CYCLE_GROUP_PREFS[NGROUP] = {0, 2, 3, 4};
 int cycleChoice = 0;
-int cycleGroup = 0;   // 0 = Fam places, 1 = Fav places, 2 = Ski resorts, 3 = Other
-int menuGroup = 0, listPage = 0, browsePage = 0;
+int cycleGroup = PLACES_GROUP;
+int menuGroup = PLACES_GROUP, listPage = 0, browsePage = 0;
 unsigned long lastCycle = 0;
 bool autoCycle() { return CYCLE_CHOICES[cycleChoice] > 0; }
 unsigned long cycleMs() { return (unsigned long)CYCLE_CHOICES[cycleChoice] * 60000UL; }
@@ -253,13 +261,13 @@ void setCityTheme() {
 }
 
 // ---------------- Webcam backgrounds ----------------
-// One entry per place that gets a camera background. A place matches when it is
+// Regular and snow stake cameras are matched separately. A place matches when it is
 // within `radius` degrees (~111 km per degree) of the entry; if several match,
 // the nearest one wins. Every picture is scaled to cover the whole 800x480 screen
 // (the overflow is cropped), so there are never bars.
 // The table is filled from the place/camera config (applyConfig below).
 const int MAXCAM = 40;
-CamSite camSites[MAXCAM];
+CamSite camSites[MAXCAM+MAXP];  // reserve space for a stake camera at every ski resort
 int camSiteCount = 0;
 const size_t CAM_MAX_BYTES = 900000;            // Greeley's 1080p frame is ~620 KB
 const unsigned long CAM_INTERVAL_MS = 300000UL; // 5 minutes
@@ -268,7 +276,7 @@ uint8_t *camBuf = nullptr;                      // raw JPEG download buffer
 // is replaced) so a place shows its previous picture immediately while a fresh one downloads.
 const int NSLOT = 4;
 BgSlot slots[NSLOT];
-CamSite customCam = {"Custom", 0, 0, 0, "", nullptr};
+CamSite customCam = {"Custom", 0, 0, 0, "", nullptr, false};
 String camUrlOverride;   // camera address typed in for the current place (empty = use the table)
 unsigned long lastCamAttempt = 0;
 int camLocalFails = 0;
@@ -304,11 +312,14 @@ const CamSite *currentCam() {
   if(camUrlOverride.length()) {
     customCam.lat=location.lat; customCam.lon=location.lon; customCam.radius=1;
     customCam.url=camUrlOverride.c_str();
+    customCam.snowStake=location.snowStake;
     return &customCam;
   }
   const CamSite *best=nullptr;
   float bestD2=1e9f;
   for(int i=0;i<camSiteCount;i++) {
+    if(camSites[i].snowStake!=location.snowStake) continue;
+    if(location.snowStake && location.name!=camSites[i].name) continue;
     float dLat=location.lat-camSites[i].lat;
     float dLon=(location.lon-camSites[i].lon)*cosf(location.lat*0.0174533f);
     float d2=dLat*dLat+dLon*dLon;
@@ -362,14 +373,14 @@ bool decOut(int16_t x,int16_t y,uint16_t w,uint16_t h,uint16_t *bmp) {
   return true;
 }
 
-// Bilinear resample so the source covers the whole 800x480 destination.
-void resampleCover(const uint16_t *s,int sw,int sh,uint16_t *d) {
-  float sc=max((float)SCR_W/sw,(float)SCR_H/sh);
+// Scale to cover a region in a screen-width framebuffer.
+void resampleCover(const uint16_t *s,int sw,int sh,uint16_t *d,int dw,int dh) {
+  float sc=max((float)dw/sw,(float)dh/sh);
   float inv=1.0f/sc;
-  float cx=(sw-SCR_W*inv)*0.5f, cy=(sh-SCR_H*inv)*0.5f;
+  float cx=(sw-dw*inv)*0.5f, cy=(sh-dh*inv)*0.5f;
   static int16_t xi[SCR_W];
   static uint16_t xw[SCR_W];
-  for(int dx=0;dx<SCR_W;dx++) {
+  for(int dx=0;dx<dw;dx++) {
     float f=cx+(dx+0.5f)*inv-0.5f;
     if(f<0) f=0;
     if(f>sw-1) f=sw-1;
@@ -380,7 +391,7 @@ void resampleCover(const uint16_t *s,int sw,int sh,uint16_t *d) {
     int w=(int)((f-i)*256.0f);
     xw[dx]=(uint16_t)constrain(w,0,256);
   }
-  for(int dy=0;dy<SCR_H;dy++) {
+  for(int dy=0;dy<dh;dy++) {
     float f=cy+(dy+0.5f)*inv-0.5f;
     if(f<0) f=0;
     if(f>sh-1) f=sh-1;
@@ -392,7 +403,7 @@ void resampleCover(const uint16_t *s,int sw,int sh,uint16_t *d) {
     const uint16_t *r1=(sh>1)?r0+sw:r0;
     uint16_t *out=d+(size_t)dy*SCR_W;
     if((dy&7)==0) delay(1);   // brief pauses so the panel can refresh during the resample
-    for(int dx=0;dx<SCR_W;dx++) {
+    for(int dx=0;dx<dw;dx++) {
       int i=xi[dx], wx=xw[dx];
       uint16_t a=r0[i], b=r0[i+1<sw?i+1:i], c=r1[i], e=r1[i+1<sw?i+1:i];
       int r=0,g=0,bl=0;
@@ -581,6 +592,7 @@ void home() {
     panelFill(20,72,144,40,8);
     gCentered(20,144,99,"POWDER",WHITE,&TextBold12);
   }
+  if(location.snowStake) shadowText(24,141,"SNOW STAKE",&TextBold12);
 
   // Bottom: one translucent information panel across the screen.
   darkRect(0,PANEL_Y,SCR_W,SCR_H-PANEL_Y);
@@ -614,14 +626,15 @@ void home() {
 
 // ---------------- Menu pages ----------------
 // Place lists, filled from the config (built-in copy first, then the one on GitHub).
-// Groups: fam, fav, ski, other.
-const int NGROUP = 4, MAXP = 24;
-const int SKI_GROUP = 2;
-Preset dynList[NGROUP][MAXP];
-int GROUP_COUNTS[NGROUP] = {0, 0, 0, 0};
-const Preset *const GROUPS[NGROUP] = {dynList[0], dynList[1], dynList[2], dynList[3]};
-const char *const GROUP_NAMES[NGROUP] = {"Fam places", "Fav places", "Ski resorts", "Other"};
-const char *const GROUP_KEYS[NGROUP] = {"fam", "fav", "ski", "other"};
+// The existing config's fam and fav lists both feed the shared Places menu.
+Preset sharedPlaces[2*MAXP], skiPlaces[MAXP], otherPlaces[MAXP];
+int GROUP_COUNTS[PLACE_DATA_GROUPS] = {};
+Preset *const GROUPS[PLACE_DATA_GROUPS] = {sharedPlaces, skiPlaces, otherPlaces};
+const char *const GROUP_NAMES[NGROUP] = {"Places", "Ski resorts", "Other", "Snow Stakes"};
+struct ConfigGroup { const char *key; int group; };
+const ConfigGroup CONFIG_GROUPS[] = {
+  {"fam", PLACES_GROUP}, {"fav", PLACES_GROUP}, {"ski", SKI_GROUP}, {"other", OTHER_GROUP}
+};
 
 // Match saved places and search results as well as selections from the resort menu.
 bool isSkiResort() {
@@ -637,6 +650,34 @@ bool isSkiResort() {
 uint32_t cfgHash = 0;
 unsigned long lastConfigFetch = 0;
 bool camsRepoSet() { return strcmp(CAMS_REPO,"YOUR-GITHUB-USER/weather-cams")!=0; }   // false until CAMS_REPO is edited
+
+bool addCamera(JsonArray sources,const Preset &place,const char *id,float radius,bool mirror,bool snowStake) {
+  if(sources.size()==0) return false;
+  const char *direct=nullptr;
+  for(JsonObject source:sources) {
+    if(strcmp(source["type"] | "still","still")==0) {
+      direct=source["url"] | (const char*)nullptr;
+      if(direct && direct[0]) break;
+    }
+  }
+  if(!mirror && (!direct || !direct[0])) return false;
+  CamSite &camera=camSites[camSiteCount++];
+  camera.name=strdup(place.name);
+  camera.lat=place.lat; camera.lon=place.lon; camera.radius=radius;
+  camera.snowStake=snowStake;
+  if(mirror) {
+    String url=String("https://raw.githubusercontent.com/")+CAMS_REPO+"/"+CAMS_IMAGE_BRANCH+"/"+id;
+    if(snowStake) url+="-snow-stake";
+    url+=".jpg";
+    camera.url=strdup(url.c_str());
+    camera.alt=direct && direct[0]?strdup(direct):nullptr;
+  } else {
+    camera.url=strdup(direct);
+    camera.alt=nullptr;
+  }
+  return true;
+}
+
 // Replace the place lists and camera table with the contents of a config file.
 // Returns true when something changed. A broken or empty file is ignored.
 bool applyConfig(const char *json) {
@@ -648,56 +689,47 @@ bool applyConfig(const char *json) {
   JsonObject g=doc["groups"].as<JsonObject>();
   if(g.isNull()) {Serial.println("Config: no groups, ignored"); return false;}
   int found=0;
-  for(int gi=0;gi<NGROUP;gi++) found+=g[GROUP_KEYS[gi]].as<JsonArray>().size();
+  for(const ConfigGroup &source:CONFIG_GROUPS) found+=g[source.key].as<JsonArray>().size();
   if(found==0) {Serial.println("Config: no places, ignored"); return false;}
-  for(int gi=0;gi<NGROUP;gi++)
+  for(int gi=0;gi<PLACE_DATA_GROUPS;gi++) {
     for(int i=0;i<GROUP_COUNTS[gi];i++) {
-      free((void*)dynList[gi][i].name); free((void*)dynList[gi][i].country);
+      free((void*)GROUPS[gi][i].name); free((void*)GROUPS[gi][i].country);
     }
+    GROUP_COUNTS[gi]=0;
+  }
   for(int i=0;i<camSiteCount;i++) {
     free((void*)camSites[i].name); free((void*)camSites[i].url); free((void*)camSites[i].alt);
   }
   camSiteCount=0;
+  int regularCameras=0;
+  int stakeCameras=0;
   bool mirror=camsRepoSet();
-  for(int gi=0;gi<NGROUP;gi++) {
-    GROUP_COUNTS[gi]=0;
-    for(JsonObject p:g[GROUP_KEYS[gi]].as<JsonArray>()) {
-      if(GROUP_COUNTS[gi]>=MAXP) break;
+  for(const ConfigGroup &source:CONFIG_GROUPS) {
+    int gi=source.group;
+    int startCount=GROUP_COUNTS[gi];
+    for(JsonObject p:g[source.key].as<JsonArray>()) {
+      if(GROUP_COUNTS[gi]-startCount>=MAXP) break;
       const char *nm=p["name"] | "";
       if(!nm[0]) continue;
-      Preset &d=dynList[gi][GROUP_COUNTS[gi]++];
+      Preset &d=GROUPS[gi][GROUP_COUNTS[gi]++];
       d.name=strdup(nm);
       d.country=strdup(p["country"] | "");
       d.lat=p["lat"] | 0.0f;
       d.lon=p["lon"] | 0.0f;
       d.elev=p["elev"].isNull() ? NAN : p["elev"].as<float>();
-      // Camera: the mirrored picture (if a repo is set) with the camera's own still as backup.
-      const char *direct=nullptr;
-      JsonArray srcs=p["sources"].as<JsonArray>();
-      for(JsonObject sc:srcs) {
-        if(strcmp(sc["type"] | "still","still")==0) {direct=sc["url"] | (const char*)nullptr; break;}
-      }
-      bool any=srcs.size()>0;
-      if(camSiteCount<MAXCAM && ((mirror && any) || direct)) {
-        CamSite &c=camSites[camSiteCount++];
-        c.name=strdup(nm);
-        c.lat=d.lat; c.lon=d.lon;
-        c.radius=p["radius"] | 0.05f;
-        if(mirror && any) {
-          String u=String("https://raw.githubusercontent.com/")+CAMS_REPO+"/"+CAMS_IMAGE_BRANCH+"/"+String(p["id"] | nm)+".jpg";
-          c.url=strdup(u.c_str());
-          c.alt=direct?strdup(direct):nullptr;
-        } else {
-          c.url=strdup(direct);
-          c.alt=nullptr;
-        }
-      }
+      const char *id=p["id"] | nm;
+      float radius=p["radius"] | 0.05f;
+      if(regularCameras<MAXCAM && addCamera(p["sources"].as<JsonArray>(),d,id,radius,mirror,false))
+        regularCameras++;
+      if(gi==SKI_GROUP && addCamera(p["snow_stake_sources"].as<JsonArray>(),d,id,radius,mirror,true))
+        stakeCameras++;
     }
   }
   for(int i=0;i<NSLOT;i++) slots[i].site=-1;   // camera numbering changed: pictures get re-fetched
   lastCamAttempt=0;
   cfgHash=h;
-  Serial.printf("Config applied: %d/%d/%d/%d places, %d cameras\n",GROUP_COUNTS[0],GROUP_COUNTS[1],GROUP_COUNTS[2],GROUP_COUNTS[3],camSiteCount);
+  Serial.printf("Config applied: %d places, %d ski resorts, %d other, %d cameras (%d snow stakes)\n",
+                GROUP_COUNTS[PLACES_GROUP],GROUP_COUNTS[SKI_GROUP],GROUP_COUNTS[OTHER_GROUP],camSiteCount,stakeCameras);
   return true;
 }
 // Download config/cams.json from the repo. Returns true when it changed the lists.
@@ -725,9 +757,9 @@ void settings() {
   page=SETTINGS; heading("Settings");
   button(12,38,296,20,"Wi-Fi networks",true,2);
   button(12,60,296,20,"Choose city",true,2);
-  button(12,82,296,20,"Fam places",true,2);
-  button(12,104,296,20,"Fav places",true,2);
-  button(12,126,296,20,"Ski resorts",true,2);
+  button(12,82,296,20,"Places",true,2);
+  button(12,104,296,20,"Ski resorts",true,2);
+  button(12,126,296,20,"Snow Stakes",true,2);
   button(12,148,296,20,cycleChoice==0?String("Cycle: Off"):String("Cycle: every ")+String((int)CYCLE_CHOICES[cycleChoice])+" min",true,2);
   button(12,170,296,20,String("Cycle group: ")+GROUP_NAMES[cycleGroup],true,2);
   button(12,192,296,20,"Display & clock",true,2);
@@ -749,9 +781,10 @@ void displayMenu() {
 }
 // A category list, 5 per page.
 void groupMenu(int g) {
-  menuGroup=g; page=(g==0)?PLACES:(g==1)?FAV_PAGE:(g==2)?SKI_PAGE:OTHER_PAGE;
+  menuGroup=g; page=(g==PLACES_GROUP)?PLACES:(g==OTHER_GROUP)?OTHER_PAGE:SKI_PAGE;
   heading(GROUP_NAMES[g]);
-  int n=GROUP_COUNTS[g]; const Preset *arr=GROUPS[g];
+  int dataGroup=placeDataGroup(g);
+  int n=GROUP_COUNTS[dataGroup]; const Preset *arr=GROUPS[dataGroup];
   for(int i=0;i<5;i++) {
     int ix=listPage*5+i;
     if(ix<n) button(12,40+i*34,296,30,String(arr[ix].name)+", "+arr[ix].country,true,2);
@@ -760,9 +793,9 @@ void groupMenu(int g) {
   button(108,212,104,24,"BACK",true,1);
   button(216,212,92,24,"NEXT",(listPage+1)*5<n,1);
 }
-int totalPlaces() { int n=0; for(int g=0;g<NGROUP;g++) n+=GROUP_COUNTS[g]; return n; }
+int totalPlaces() { int n=0; for(int g=0;g<PLACE_DATA_GROUPS;g++) n+=GROUP_COUNTS[g]; return n; }
 const Preset &placeAt(int i) {
-  for(int g=0;g<NGROUP;g++) {
+  for(int g=0;g<PLACE_DATA_GROUPS;g++) {
     if(i<GROUP_COUNTS[g]) return GROUPS[g][i];
     i-=GROUP_COUNTS[g];
   }
@@ -887,8 +920,9 @@ void saveSettings() {
   prefs.putFloat("longitude",location.lon);
   prefs.putBool("fahrenheit",displayFahrenheit);
   prefs.putFloat("elev",location.elev);
+  prefs.putBool("snowstake",location.snowStake);
   prefs.putUChar("cyc",(uint8_t)cycleChoice);
-  prefs.putUChar("cygrp",(uint8_t)cycleGroup);
+  prefs.putUChar("cygrp",CYCLE_GROUP_PREFS[cycleGroup]);
   prefs.putString("camurl",camUrlOverride);
   prefs.putBool("flip",flipScreen);
   prefs.putUChar("bri",(uint8_t)brightLevel);
@@ -911,9 +945,14 @@ void loadSettings() {
   location.lon=prefs.getFloat("longitude",139.6503f);
   displayFahrenheit=prefs.getBool("fahrenheit",true);
   location.elev=prefs.getFloat("elev",NAN);
+  location.snowStake=prefs.getBool("snowstake",false);
   cycleChoice=prefs.getUChar("cyc",0);
-  cycleGroup=prefs.getUChar("cygrp",0);
-  if(cycleGroup>=NGROUP) cycleGroup=0;
+  switch(prefs.getUChar("cygrp",0)) {
+    case 2: cycleGroup=SKI_GROUP; break;
+    case 3: cycleGroup=OTHER_GROUP; break;
+    case 4: cycleGroup=SNOW_STAKE_GROUP; break;
+    default: cycleGroup=PLACES_GROUP; break;  // old Fam (0) and Fav (1) both select Places
+  }
   camUrlOverride=prefs.getString("camurl","");
   if(cycleChoice<0 || cycleChoice>=CYCLE_CHOICE_COUNT) cycleChoice=0;
   flipScreen=prefs.getBool("flip",false);
@@ -1094,7 +1133,7 @@ void searchCity(const String &q) {
   resultCount=0;
   // Our own places first (all three categories), so they work offline and keep their cameras.
   String ql=q; ql.toLowerCase();
-  for(int g=0;g<NGROUP;g++)
+  for(int g=0;g<PLACE_DATA_GROUPS;g++)
     for(int i=0;i<GROUP_COUNTS[g] && resultCount<4;i++) {
       String nm=GROUPS[g][i].name; nm.toLowerCase();
       if(nm.indexOf(ql)<0) continue;
@@ -1141,7 +1180,7 @@ void updateWeather() {
     String("&wind_speed_unit=")+(displayFahrenheit?"mph":"kmh")+
     "&timezone=auto"+
     (isnan(location.elev)?String(""):String("&elevation=")+String(location.elev,0));
-  if(ski) url+="&hourly=snowfall&past_days=1&forecast_days=5";
+  if(ski) url+="&hourly=snowfall&daily=snowfall_sum&past_days=1&forecast_days=6";
   JsonDocument doc;
   if(!getJson(url,doc)) {
     statusText="Weather: "+apiErrorDetail;
@@ -1391,7 +1430,17 @@ bool fetchCameraFrom(const CamSite *cam,const char *url) {
   TJpgDec.setJpgScale(scale);
   JRESULT rc=TJpgDec.drawJpg(0,0,camBuf,n);
   if(rc!=JDR_OK) {decBuf=nullptr; camDetail="decode failed (progressive?)"; return false;}
-  resampleCover(decBuf,decW,decH,sl->pix);
+  if(cam->snowStake) {
+    // Keep the entire stake, including its base, above the weather panel.
+    const int top=64, height=PANEL_Y-top;
+    float scale=min((float)SCR_W/decW,(float)height/decH);
+    int dw=max(1,(int)(decW*scale)), dh=max(1,(int)(decH*scale));
+    int x=(SCR_W-dw)/2, y=top+(height-dh)/2;
+    memset(sl->pix,0,(size_t)SCR_W*SCR_H*sizeof(uint16_t));
+    resampleCover(decBuf,decW,decH,sl->pix+(size_t)y*SCR_W+x,dw,dh);
+  } else {
+    resampleCover(decBuf,decW,decH,sl->pix,SCR_W,SCR_H);
+  }
   decBuf=nullptr;
   sl->site=idx; sl->used=millis();
   camDetail="ok";
@@ -1441,38 +1490,37 @@ void drawPowder() {
   gfx->fillRoundRect(702,16,82,46,8,PANEL);
   gCentered(702,82,48,"BACK",WHITE,&TextBold12);
 
-  gText(24,112,trunc(location.name,25),WHITE,&TextBold24);
-  gText(24,145,"Forecast by Open-Meteo",MUTED,&TextRegular12);
-  gfx->fillRoundRect(24,168,752,92,8,PANEL);
-  gfx->drawRoundRect(24,168,752,92,8,EDGE);
-  gText(40,196,"5 ski days",AQUA,&TextRegular12);
-  gText(40,242,powderAmount(powderForecast.totalCm()),YELLOW,&TextBold24);
+  String resort=trunc(location.name,25);
+  gText(24,115,resort,WHITE,gWidth(resort,&TextBold24)<=414?&TextBold24:&TextBold18);
+  gText(24,150,"Forecast by Open-Meteo",MUTED,&TextRegular12);
+  gfx->fillRoundRect(454,76,322,102,8,PANEL);
+  gfx->drawRoundRect(454,76,322,102,8,EDGE);
+  gCentered(454,322,106,"Last 24 hours",AQUA,&TextRegular12);
+  gCentered(454,322,159,powderAmount(powderForecast.last24Cm),YELLOW,&TextBold24);
 
+  gText(24,206,"Next 5 days",WHITE,&TextBold12);
+  float peak=0;
+  for(float cm:powderForecast.snowCm) peak=fmaxf(peak,cm);
+  const int baseline=382, maxHeight=122;
+  gfx->drawFastHLine(24,baseline,752,EDGE);
   for(int day=0;day<PowderForecast::N_DAYS;day++) {
     int x=24+day*152;
-    gfx->fillRoundRect(x,278,144,90,8,PANEL);
-    gfx->drawRoundRect(x,278,144,90,8,EDGE);
+    float cm=powderForecast.snowCm[day];
+    int height=cm>0?max(1,(int)lroundf(maxHeight*(cm/peak))):0;
+    if(height) gfx->fillRect(x+30,baseline-height,84,height,AQUA);
+    String amount=powderAmount(cm);
+    const SmoothFont *font=gWidth(amount,&TextBold18)<=136?&TextBold18:&TextBold12;
+    gCentered(x,144,baseline-height-10,amount,WHITE,font);
     String date=powderForecast.date[day];
     String label=date.length()==10?date.substring(5,7)+"/"+date.substring(8,10):"";
-    if(day==0) label="Today "+label;
-    gCentered(x,144,307,label,AQUA,&TextRegular9);
-    String amount=powderAmount(powderForecast.snowCm[day]);
-    const SmoothFont *font=gWidth(amount,&TextBold18)<=136?&TextBold18:&TextBold12;
-    gCentered(x,144,351,amount,WHITE,font);
+    gCentered(x,144,413,label,MUTED,&TextRegular12);
   }
 
-  gText(24,405,clock24Hour?"Ski-day totals: 18:00 to 18:00 (local)":"Ski-day totals: 6 PM to 6 PM (local)",MUTED,&TextRegular12);
   String modelTime=powderForecast.modelTime;
   if(modelTime.length()>=16) {
-    String shownTime=modelTime.substring(11,16);
-    if(!clock24Hour) {
-      int hour=modelTime.substring(11,13).toInt();
-      String suffix=hour<12?" AM":" PM";
-      hour%=12; if(hour==0) hour=12;
-      shownTime=String(hour)+modelTime.substring(13,16)+suffix;
-    }
+    String shownTime=formatClockTime(modelTime.substring(11,16));
     modelTime=modelTime.substring(0,10)+" "+shownTime;
-    gText(24,437,"Model time: "+modelTime+" (local)",MUTED,&TextRegular9);
+    gText(24,439,"Model time: "+modelTime+" (local)",MUTED,&TextRegular9);
   }
   paintPowderStatus(powderStatus());
 }
@@ -1602,12 +1650,13 @@ int indexIn(const Preset *arr,int n) {
     if(location.name==arr[i].name) return i;
   return -1;
 }
-void usePreset(const Preset &p) {
+void usePreset(const Preset &p,bool snowStake=false) {
   location.name=p.name;
   location.country=p.country;
   location.lat=p.lat;
   location.lon=p.lon;
   location.elev=p.elev;
+  location.snowStake=snowStake;
   powderForecast=PowderForecast(); powderError="";
   camUrlOverride=""; invalidateCustom();
   lastCycle=millis();
@@ -1624,9 +1673,17 @@ void handleMenuTap(int x,int y) {
       int row=(y-38)/22;
       if(row==0) scanWifi();
       else if(row==1) citySearch();
-      else if(row==2) {listPage=0; groupMenu(0);}
-      else if(row==3) {listPage=0; groupMenu(1);}
-      else if(row==4) {listPage=0; groupMenu(2);}
+      else if(row>=2 && row<=4) {
+        const int groups[]={PLACES_GROUP,SKI_GROUP,SNOW_STAKE_GROUP};
+        int group=groups[row-2];
+        if(cycleGroup!=group) {
+          cycleGroup=group;
+          saveSettings();
+        }
+        lastCycle=millis();
+        listPage=0;
+        groupMenu(group);
+      }
       else if(row==5) {cycleChoice=(cycleChoice+1)%CYCLE_CHOICE_COUNT; lastCycle=millis(); saveSettings(); settings();}
       else if(row==6) {cycleGroup=(cycleGroup+1)%NGROUP; lastCycle=millis(); saveSettings(); settings();}
       else if(row==7) displayMenu();
@@ -1655,14 +1712,15 @@ void handleMenuTap(int x,int y) {
       }
       else if(row==6) beginKeyboard(ZIP_CODE,"Clock ZIP code",zipCode);
     }
-  } else if(page==PLACES || page==FAV_PAGE || page==SKI_PAGE || page==OTHER_PAGE) {
+  } else if(page==PLACES || page==SKI_PAGE || page==OTHER_PAGE) {
+    int dataGroup=placeDataGroup(menuGroup);
     if(y>=212) {
       if(x<106) {if(listPage>0) {listPage--; groupMenu(menuGroup);}}
-      else if(x>=214) {if((listPage+1)*5<GROUP_COUNTS[menuGroup]) {listPage++; groupMenu(menuGroup);}}
+      else if(x>=214) {if((listPage+1)*5<GROUP_COUNTS[dataGroup]) {listPage++; groupMenu(menuGroup);}}
       else settings();
     } else if(y>=40 && y<210) {
       int ix=listPage*5+(y-40)/34;
-      if(ix<GROUP_COUNTS[menuGroup]) usePreset(GROUPS[menuGroup][ix]);
+      if(ix<GROUP_COUNTS[dataGroup]) usePreset(GROUPS[dataGroup][ix],menuGroup==SNOW_STAKE_GROUP);
     }
   } else if(page==BROWSE) {
     if(y>=42 && y<190) {
@@ -1689,7 +1747,7 @@ void handleMenuTap(int x,int y) {
   } else if(page==CITY_SEARCH) {
     if(y>=40&&y<70) beginKeyboard(CITY_QUERY,"Search city");
     else if(y>=72&&y<102) {browsePage=0; browseMenu();}
-    else if(y>=104&&y<134) {listPage=0; groupMenu(3);}
+    else if(y>=104&&y<134) {listPage=0; groupMenu(OTHER_GROUP);}
     else if(y>=136&&y<166) beginKeyboard(CAM_URL,"Camera URL",camUrlOverride.length()?camUrlOverride:String("https://"));
     else if(y>=168&&y<198) settings();
   } else if(page==CITY_RESULTS) {
@@ -1701,6 +1759,7 @@ void handleMenuTap(int x,int y) {
         location.lat=searchResults[i].lat;
         location.lon=searchResults[i].lon;
         location.elev=searchResults[i].elev;
+        location.snowStake=false;
         powderForecast=PowderForecast(); powderError="";
         camUrlOverride=""; invalidateCustom();
         weatherValid=false; timeConfigured=false;
@@ -1815,9 +1874,10 @@ void loop() {
   if(page!=HOME) lastCycle=now;
   else if(autoCycle() && WiFi.status()==WL_CONNECTED && now-lastCycle>=cycleMs()) {
     lastCycle=now;
-    const Preset *list=GROUPS[cycleGroup];
-    int n=GROUP_COUNTS[cycleGroup];
-    if(n>0) usePreset(list[(indexIn(list,n)+1)%n]);  // not in this group yet -> first entry
+    int dataGroup=placeDataGroup(cycleGroup);
+    const Preset *list=GROUPS[dataGroup];
+    int n=GROUP_COUNTS[dataGroup];
+    if(n>0) usePreset(list[(indexIn(list,n)+1)%n],cycleGroup==SNOW_STAKE_GROUP);
   }
   if(WiFi.status()==WL_CONNECTED && netGo &&
      (refreshRequested || now-lastWeatherAttempt>WEATHER_INTERVAL_MS)) {

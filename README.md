@@ -35,13 +35,13 @@ Use your own port name (on Windows something like `COM5`). If the upload will no
 
 ## First-time setup
 
-Tap **SET**, then **Wi-Fi networks**, pick your 2.4 GHz network and type the password. Then use **Fam places**, **Fav places**, **Ski resorts** or **Choose city**, **Units**, and **Cycle places** (steps through Off, 1, 3, 5, 10 minutes). Settings survive power loss.
+Tap **SET**, then **Wi-Fi networks**, pick your 2.4 GHz network and type the password. Choose a location in **Places**, **Ski resorts**, **Snow Stakes**, or **Choose city**. Use **Units** to change temperature and snowfall units, and **Cycle** to set the rotation interval. Settings survive power loss.
 
 ## Open-Meteo powder forecasts
 
-Select Monarch, Breckenridge, Keystone, Crested Butte, Telluride, or another configured ski resort under **SET → Ski resorts**, then tap **POWDER** on the home screen. The firmware fetches snowfall directly from [Open-Meteo](https://open-meteo.com/en/docs) using the resort's coordinates and configured elevation. The API is free for personal, non-commercial use and requires no account or API key.
+Select a resort under **SET → Ski resorts** or **Snow Stakes**, then tap **POWDER** on the home screen. The firmware fetches snowfall directly from [Open-Meteo](https://open-meteo.com/en/docs) using the resort's coordinates and configured elevation. The API is free for personal, non-commercial use and requires no account or API key.
 
-The screen shows five ski days starting today. Each day covers the previous evening at 6 PM through 6 PM on that day, in the resort's local time. It sums hourly snowfall (including overnight snow), displays the amount in inches or centimeters according to the station's units, and refreshes with the regular 15-minute weather update. A missing hour produces an unavailable daily total. These are Open-Meteo model estimates using the service's standard snowfall conversion. The screen shows the weather model time and keeps the last forecast visible if an update fails. Tap **REFRESH** to request another update.
+**Last 24 hours** sums the 24 completed hourly snowfall estimates through the latest whole hour in the resort's local time. The chart shows predicted snowfall for the next five local calendar days, starting tomorrow. The tallest bar represents the largest daily total. The station displays inches or centimeters according to your unit setting. A missing hour makes the 24-hour total unavailable, and missing daily predictions appear as `--`. The screen shows the model time and keeps the last forecast visible if an update fails. Data refreshes every 15 minutes or when you tap **REFRESH**.
 
 ### Browser preview
 
@@ -94,7 +94,7 @@ Backlight dimming uses PWM on GPIO 2. If your board revision has an I2C backligh
 
 ## Place categories, cycling and cameras
 
-Settings has three place lists (a fourth, **Other**, is under Choose city and holds anything you add to the `other` group): **Fam places** (Kiruna, Greeley, Pikes Peak, Colorado Springs), **Fav places** (Crested Butte Town, Telluride Town, Bar Harbor, Cloudcroft, Santa Fe, Point Reyes, Portland ME, Vancouver, Mount Washington) and **Ski resorts** (Monarch, Breckenridge, Keystone, Crested Butte, Telluride). The **Cycle group** button picks which list the automatic cycling steps through (Fam / Fav / Ski); the interval button works as before.
+**Places** combines family and favorite locations. **Ski resorts** shows the resort webcams, and **Snow Stakes** shows the same resorts with their snow stake webcams fitted above the home weather panel. Opening any of these lists selects it for automatic cycling when you return to the home screen. The **Cycle** setting controls the interval or turns cycling off. You can also select a list directly with **Cycle group**, including **Other**, which is available under Choose city. The combined Places list keeps the family locations first, followed by favorites, with up to 48 entries.
 
 **Choose city** has these buttons:
 - **Enter city name:** searches our own places first (all three lists, with their cameras), then the worldwide city search.
@@ -120,13 +120,15 @@ To find a still-image address in your browser: open the camera page, press F12, 
 
 ## Shared place and camera list
 
-Places and camera feeds live in a **separate small repo, `weather-cams`** (folder `weather-cams/` next to this one in the download), in one file, `config/cams.json`, with groups `fam`, `fav`, `ski` and `other`. Every device reads it from GitHub, so fixing a dead camera means editing one line, once; the same list can serve other boards too. A built-in copy (`src/defaults.h`) is used when a device is offline.
+Places and camera feeds live in a **separate small repo, `weather-cams`** (folder `weather-cams/` next to this one in the download), in one file, `config/cams.json`, with groups `fam`, `fav`, `ski` and `other`. The `fam` and `fav` groups are both shown in **Places**; retaining those config keys also lets earlier firmware read the same file. Every device reads it from GitHub, so fixing a dead camera means editing one line, once; the same list can serve other boards too. A built-in copy (`src/defaults.h`) is used when a device is offline.
 
 **One-time setup** (details and limits are in the weather-cams README)
 1. Create a **public** GitHub repo named `weather-cams` from that folder and run its **Mirror cameras** workflow.
 2. In `src/ESP32S3_5in_Weather_Station.ino` set `CAMS_REPO` to `your-user/weather-cams`, then flash each device (USB, once).
 
 A device downloads the mirrored picture for its place first and, if that fails, the place's own direct still address. Place and camera changes reach devices within 6 hours, or at once when you press REFRESH. To refresh the offline copy after editing the list: `python tools/gen_defaults.py path/to/weather-cams/config/cams.json`.
+
+Add a `snow_stake_sources` list to a ski resort in the same format as `sources`. The runner publishes that image as `<id>-snow-stake.jpg`, and the station uses it in **Snow Stakes**.
 
 **Build check.** `.github/workflows/build-5in.yml` compiles this project on every push, so build errors show up on GitHub. It is optional.
 

@@ -72,10 +72,11 @@
       <label for="resort">Ski resort
         <select id="resort">
           <option>Monarch</option>
+          <option>Loveland</option>
           <option>Breckenridge</option>
-          <option>Keystone</option>
           <option>Crested Butte</option>
-          <option>Telluride</option>
+          <option>Winter Park</option>
+          <option>Copper Mountain</option>
         </select>
       </label>
       <label for="units">Snowfall units
@@ -2159,16 +2160,15 @@
     const temperatureInput = document.getElementById("sample-temperature");
     const announcement = document.getElementById("announcement");
 
-    // All of these measurements are illustrative, in centimeters. The same
-    // unrounded data is used for the total and both display unit systems.
+    // Sample snowfall in centimeters, with the last 24 hours separate from tomorrow's forecast.
     const samples = {
-      "Monarch": [6.35, 12.7, 2.54, 0, 7.62],
-      "Breckenridge": [1.27, 10.16, 5.08, 3.81, 5.08],
-      "Keystone": [0, 7.62, 5.08, 1.27, 2.54],
-      "Crested Butte": [8.89, 17.78, 7.62, 1.27, 6.35],
-      "Telluride": [2.54, 5.08, 8.89, 0, 1.27]
+      "Monarch": { last24: 10.16, days: [6.35, 12.7, 2.54, 0, 7.62] },
+      "Loveland": { last24: 5.08, days: [0, 7.62, 5.08, 1.27, 2.54] },
+      "Breckenridge": { last24: 2.54, days: [1.27, 10.16, 5.08, 3.81, 5.08] },
+      "Crested Butte": { last24: 15.24, days: [8.89, 17.78, 7.62, 1.27, 6.35] },
+      "Winter Park": { last24: 0, days: [2.54, 5.08, 8.89, 0, 1.27] },
+      "Copper Mountain": { last24: 7.62, days: [5.08, 2.54, 0, 0, 3.81] }
     };
-    const dates = ["Today 12/23", "12/24", "12/25", "12/26", "12/27"];
     let activePage = "powder";
     let refreshStatus = "";
     let refreshTimer;
@@ -2282,7 +2282,7 @@
     }
 
     function forecastValues() {
-      const amounts = [...samples[resortInput.value]];
+      const amounts = [...samples[resortInput.value].days];
       if (scenarioInput.value === "unavailable") amounts.fill(null);
       if (scenarioInput.value === "partial") amounts[3] = null;
       return amounts;
@@ -2304,41 +2304,45 @@
 
     function drawPowder() {
       const amounts = forecastValues();
-      const total = amounts.includes(null) ? null : amounts.reduce((sum, amount) => sum + amount, 0);
       const status = forecastStatus();
       const available = scenarioInput.value !== "unavailable";
+      const last24 = available ? samples[resortInput.value].last24 : null;
+      const modelDay = scenarioInput.value === "stale" ? 22 : 23;
+      const dates = amounts.map((_, index) => `12/${modelDay + index + 1}`);
 
       fillRect(0, 0, 800, 480, colors.BG);
       drawText(24, 48, "Powder forecast", colors.AQUA, "bold18");
       deviceButton(574, 16, 120, 46, "REFRESH");
       deviceButton(702, 16, 82, 46, "BACK");
-      drawText(24, 112, resortInput.value, colors.WHITE, "bold24");
-      drawText(24, 145, "Forecast by Open-Meteo", colors.MUTED, "regular12");
+      const resortFont = textWidth(resortInput.value, "bold24") <= 414 ? "bold24" : "bold18";
+      drawText(24, 115, resortInput.value, colors.WHITE, resortFont);
+      drawText(24, 150, "Forecast by Open-Meteo", colors.MUTED, "regular12");
 
-      panel(24, 168, 752, 92);
-      drawText(40, 196, "5 ski days", colors.AQUA, "regular12");
-      drawText(40, 242, formatAmount(total), colors.YELLOW, "bold24");
+      panel(454, 76, 322, 102);
+      centerText(454, 322, 106, "Last 24 hours", colors.AQUA, "regular12");
+      centerText(454, 322, 159, formatAmount(last24), colors.YELLOW, "bold24");
+      drawText(24, 206, "Next 5 days", colors.WHITE, "bold12");
+      const peak = Math.max(0, ...amounts);
+      const baseline = 382;
+      fillRect(24, baseline, 752, 1, colors.EDGE);
       amounts.forEach((amount, index) => {
         const x = 24 + index * 152;
-        panel(x, 278, 144, 90);
-        const date = available ? dates[index] : index === 0 ? "Today " : "";
-        centerText(x, 144, 307, date, colors.AQUA, "regular9");
+        const height = amount > 0 ? Math.max(1, Math.round(122 * amount / peak)) : 0;
+        if (height) fillRect(x + 30, baseline - height, 84, height, colors.AQUA);
         const formatted = formatAmount(amount);
         const fontName = textWidth(formatted, "bold18") <= 136 ? "bold18" : "bold12";
-        centerText(x, 144, 351, formatted, colors.WHITE, fontName);
+        centerText(x, 144, baseline - height - 10, formatted, colors.WHITE, fontName);
+        if (available) centerText(x, 144, 413, dates[index], colors.MUTED, "regular12");
       });
 
-      drawText(24, 405, clockFormatInput.value === "24"
-        ? "Ski-day totals: 18:00 to 18:00 (local)"
-        : "Ski-day totals: 6 PM to 6 PM (local)", colors.MUTED, "regular12");
       if (available) {
-        const day = scenarioInput.value === "stale" ? "2026-12-22" : "2026-12-23";
+        const day = `2026-12-${modelDay}`;
         const time = clockFormatInput.value === "24" ? "09:00" : "9:00 AM";
         const date = `${day} ${time}`;
-        drawText(24, 437, `Model time: ${date} (local)`, colors.MUTED, "regular9");
+        drawText(24, 439, `Model time: ${date} (local)`, colors.MUTED, "regular9");
       }
       if (status) drawText(24, 466, status, colors.MUTED, "regular9");
-      announcement.textContent = `Sample ${resortInput.value} forecast. Five ski days: ${formatAmount(total)}. `
+      announcement.textContent = `Sample ${resortInput.value} forecast. Last 24 hours: ${formatAmount(last24)}. `
         + amounts.map((amount, index) => `${dates[index]}: ${formatAmount(amount)}`).join(". ")
         + (status ? `. ${status}.` : "");
     }
