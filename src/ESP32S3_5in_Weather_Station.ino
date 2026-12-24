@@ -37,7 +37,7 @@
 // GitHub repo (and the pictures its "Mirror cameras" workflow puts on that repo's cams branch).
 // Set this to  your-user/weather-cams  . While it still says YOUR-GITHUB-USER the device just
 // uses the built-in list and each camera's own address.
-#define CAMS_REPO "cskramer/weather-cams"
+#define CAMS_REPO "bcourville/weather-cams"
 #define CAMS_CONFIG_BRANCH "main"
 #define CAMS_IMAGE_BRANCH "cams"
 // RGB panel: pin order is DE, VSYNC, HSYNC, PCLK, R0-R4, G0-G5, B0-B4, then timings.
