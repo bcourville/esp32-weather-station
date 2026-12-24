@@ -2288,6 +2288,10 @@
       return amounts;
     }
 
+    function last24Snowfall() {
+      return scenarioInput.value === "unavailable" ? null : samples[resortInput.value].last24;
+    }
+
     function formatAmount(amount) {
       if (amount === null) return "--";
       const metric = unitsInput.value === "metric";
@@ -2310,7 +2314,7 @@
       const amounts = forecastValues();
       const status = forecastStatus();
       const available = scenarioInput.value !== "unavailable";
-      const last24 = available ? samples[resortInput.value].last24 : null;
+      const last24 = last24Snowfall();
       const modelDay = scenarioInput.value === "stale" ? 22 : 23;
       const dates = amounts.map((_, index) => `12/${modelDay + index + 1}`);
 
@@ -2370,6 +2374,9 @@
         drawText(24 + textWidth(clockTime, "bold18") + 10, 402, meridian, colors.AQUA, "bold12");
       }
       drawText(24, 436, "Wed Dec 23", colors.MUTED, "regular12");
+      const snowfall = formatAmount(last24Snowfall());
+      centerText(192, 128, 391, "24H SNOW", colors.MUTED, "regular9");
+      centerText(192, 128, 425, snowfall, colors.WHITE, "bold12");
       const imperial = unitsInput.value === "imperial";
       const entered = temperatureInput.valueAsNumber;
       const temp = Number.isFinite(entered) ? String(Math.round(Math.max(-999, Math.min(999, entered)))) : "--";
@@ -2383,7 +2390,7 @@
       deviceButton(496, 442, 134, 34, "CLOCK", true, colors.DAY_PANEL, 466);
       deviceButton(646, 442, 134, 34, "REFRESH", true, colors.DAY_PANEL, 466);
       drawText(24, 474, `Weather updated ${sampleTime()}`, colors.MUTED, "regular9");
-      announcement.textContent = `Home screen for ${resortInput.value}. Select Powder to open the sample forecast.`;
+      announcement.textContent = `Home screen for ${resortInput.value}. Last 24 hours of snowfall: ${snowfall}. Select Powder to open the sample forecast.`;
     }
 
     function render() {

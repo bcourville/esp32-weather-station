@@ -39,7 +39,7 @@ Tap **SET**, then **Wi-Fi networks**, pick your 2.4 GHz network and type the pas
 
 ## Open-Meteo powder forecasts
 
-Select a resort under **SET → Ski resorts** or **Snow Stakes**, then tap **POWDER** on the home screen. The firmware fetches snowfall directly from [Open-Meteo](https://open-meteo.com/en/docs) using the resort's coordinates and configured elevation. The API is free for personal, non-commercial use and requires no account or API key.
+Select a resort under **SET → Ski resorts** or **Snow Stakes**. The home screen shows **24H SNOW** beside the weather readings. Tap **POWDER** for the five-day forecast. The firmware fetches snowfall directly from [Open-Meteo](https://open-meteo.com/en/docs) using the resort's coordinates and configured elevation. The API is free for personal, non-commercial use and requires no account or API key.
 
 **Last 24 hours** sums the 24 completed hourly snowfall estimates through the latest whole hour in the resort's local time. The chart shows predicted snowfall for the next five local calendar days, starting tomorrow. The tallest bar represents the largest daily total. The station displays inches or centimeters according to your unit setting. A missing hour makes the 24-hour total unavailable, and missing daily predictions appear as `--`. The screen shows the model time and keeps the last forecast visible if an update fails. Data refreshes every 15 minutes or when you tap **REFRESH**.
 

@@ -459,6 +459,7 @@ void initBackground() {
 
 // ---------------- Home screen (native 800x480) ----------------
 const int PANEL_Y = 360;   // top of the translucent bottom panel
+const int HOME_CLOCK_WIDTH = 192;
 
 // Index into the framebuffer for a logical (x,y); the whole picture is turned 180 degrees when flipped.
 static inline size_t fbIdx(int x,int y) {
@@ -584,13 +585,14 @@ void drawClockOnly() {
   String key=t+ap+dateStr;
   if(!clockDirty && key==lastClockKey) return;
   clockDirty=false; lastClockKey=key;
-  darkRect(0,PANEL_Y+2,300,92);  // clock area
+  darkRect(0,PANEL_Y+2,HOME_CLOCK_WIDTH,92);
   gText(24,402,t,WHITE,&TextBold18);
   if(ap.length()) gText(24+gWidth(t,&TextBold18)+10,402,ap,AQUA,&TextBold12);
   gText(24,436,dateStr,MUTED,&TextRegular12);
 }
 
 bool isSkiResort();
+String powderAmount(float cm);
 void drawPowder();
 void paintPowderStatus(const String &message);
 void home() {
@@ -605,7 +607,8 @@ void home() {
   wifiIndicator();
   panelFill(690,16,92,46,8);
   gCentered(690,92,48,"SET",WHITE,&TextBold12);
-  if(isSkiResort()) {
+  const bool ski=isSkiResort();
+  if(ski) {
     panelFill(20,72,144,40,8);
     gCentered(20,144,99,"POWDER",WHITE,&TextBold12);
   }
@@ -626,7 +629,14 @@ void home() {
   // Conditions under the temperature.
   gRight(784,436,trunc(description(weatherCode),22),WHITE,&TextRegular12);
 
-  // Feels / humidity / wind on one line.
+  // Keep snowfall outside the clock's repaint area.
+  if(ski) {
+    const int width=320-HOME_CLOCK_WIDTH;
+    gCentered(HOME_CLOCK_WIDTH,width,391,"24H SNOW",MUTED,&TextRegular9);
+    gCentered(HOME_CLOCK_WIDTH,width,425,powderAmount(powderForecast.last24Cm),WHITE,&TextBold12);
+  }
+
+  // Feels / humidity / wind.
   String f=weatherValid?String(displayTemperature(feelsC),0)+(displayFahrenheit?"F":"C"):"--";
   String h=weatherValid?String(humidity)+"%":"--";
   String w=weatherValid?String(displayWind(windKmh),0)+(displayFahrenheit?"mph":"kmh"):"--";
