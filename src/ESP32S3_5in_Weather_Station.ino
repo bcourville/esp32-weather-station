@@ -279,6 +279,9 @@ CamSite camSites[MAXCAM+MAXP];  // reserve space for a stake camera at every ski
 int camSiteCount = 0;
 const size_t CAM_MAX_BYTES = 900000;            // Greeley's 1080p frame is ~620 KB
 const unsigned long CAM_INTERVAL_MS = 300000UL; // 5 minutes
+const time_t CAM_STALE_SECONDS = 15 * 60;
+JsonDocument mirrorStatus;
+unsigned long lastStatusFetch = 0;
 uint8_t *camBuf = nullptr;                      // raw JPEG download buffer
 // Last good pictures, kept in PSRAM (800x480 RGB565 each, NSLOT of them, least recently used
 // is replaced) so a place shows its previous picture immediately while a fresh one downloads.
@@ -346,13 +349,19 @@ const CamSite *currentCam() {
 }
 bool camEnabled() { return currentCam()!=nullptr; }
 int camSiteIndex(const CamSite *c) { return c==&customCam ? camSiteCount : (int)(c-camSites); }
-const uint16_t *bgPix() {
+BgSlot *currentSlot() {
   const CamSite *c=currentCam();
   if(!c) return nullptr;
   int idx=camSiteIndex(c);
   for(int i=0;i<NSLOT;i++)
-    if(slots[i].site==idx && slots[i].pix) {slots[i].used=millis(); return slots[i].pix;}
+    if(slots[i].site==idx && slots[i].pix) return &slots[i];
   return nullptr;
+}
+const uint16_t *bgPix() {
+  BgSlot *slot=currentSlot();
+  if(!slot) return nullptr;
+  slot->used=millis();
+  return slot->pix;
 }
 void invalidateCustom() {
   for(int i=0;i<NSLOT;i++) if(slots[i].site==camSiteCount) slots[i].site=-1;
@@ -556,9 +565,32 @@ void wifiIndicator() {
   }
 }
 
+String shownCameraAge;
+String cameraAge() {
+  const BgSlot *slot=currentSlot();
+  time_t now=time(nullptr);
+  if(!slot || !slot->mirrorTime || now<1700000000 || now<slot->mirrorTime) return "";
+  time_t age=now-slot->mirrorTime;
+  if(age<CAM_STALE_SECONDS) return "";
+  return String("Cam stale: ")+String((unsigned long)(age/60))+" min";
+}
+
 void homeFooter(const String &s) {
   darkRect(0,458,490,22);
-  gText(24,474,s.substring(0,50),MUTED,&TextRegular9);
+  shownCameraAge=cameraAge();
+  int right=478;
+  if(shownCameraAge.length()) {
+    gRight(right,474,shownCameraAge,YELLOW,&TextRegular9);
+    right-=gWidth(shownCameraAge,&TextRegular9)+12;
+  }
+  String message=s.substring(0,50);
+  while(message.length() && gWidth(message,&TextRegular9)>right-24) message.remove(message.length()-1);
+  gText(24,474,message,MUTED,&TextRegular9);
+}
+
+void refreshHomeFooter() {
+  if(statusText.length()) footer(statusText);
+  else footer("Weather updated "+formatClockTime(weatherUpdatedAt));
 }
 
 bool clockDirty=true;
@@ -648,8 +680,7 @@ void home() {
   gCentered(646,134,466,"REFRESH",WHITE,&TextBold12);
   panelFill(496,442,134,34,8);
   gCentered(496,134,466,"CLOCK",WHITE,&TextBold12);
-  if(statusText.length()) footer(statusText);
-  else footer("Weather updated "+formatClockTime(weatherUpdatedAt));
+  refreshHomeFooter();
 }
 
 // ---------------- Menu pages ----------------
@@ -677,6 +708,9 @@ bool isSkiResort() {
 
 uint32_t cfgHash = 0;
 unsigned long lastConfigFetch = 0;
+const unsigned long CONFIG_INTERVAL_MS=6UL*3600UL*1000UL;
+const unsigned long CONFIG_RETRY_MS=60000UL;
+unsigned long configInterval=CONFIG_INTERVAL_MS;
 bool camsRepoSet() { return strcmp(CAMS_REPO,"YOUR-GITHUB-USER/weather-cams")!=0; }   // false until CAMS_REPO is edited
 
 bool addCamera(JsonArray sources,const Preset &place,const char *id,float radius,bool mirror,bool snowStake) {
@@ -707,18 +741,20 @@ bool addCamera(JsonArray sources,const Preset &place,const char *id,float radius
 }
 
 // Replace the place lists and camera table with the contents of a config file.
-// Returns true when something changed. A broken or empty file is ignored.
-bool applyConfig(const char *json) {
+// Keep the existing lists when the download is invalid.
+ConfigResult applyConfig(const char *json) {
   uint32_t h=2166136261u;
   for(const char *c=json;*c;c++) {h^=(uint8_t)*c; h*=16777619u;}
-  if(h==cfgHash) return false;
+  if(h==cfgHash) return ConfigResult::Unchanged;
   JsonDocument doc;
-  if(deserializeJson(doc,json)) {Serial.println("Config: JSON error, ignored"); return false;}
+  if(deserializeJson(doc,json)) {Serial.println("Config: JSON error, ignored"); return ConfigResult::Failed;}
   JsonObject g=doc["groups"].as<JsonObject>();
-  if(g.isNull()) {Serial.println("Config: no groups, ignored"); return false;}
+  if(g.isNull()) {Serial.println("Config: no groups, ignored"); return ConfigResult::Failed;}
   int found=0;
-  for(const ConfigGroup &source:CONFIG_GROUPS) found+=g[source.key].as<JsonArray>().size();
-  if(found==0) {Serial.println("Config: no places, ignored"); return false;}
+  for(const ConfigGroup &source:CONFIG_GROUPS)
+    for(JsonObject p:g[source.key].as<JsonArray>())
+      if((p["name"] | "")[0]) found++;
+  if(found==0) {Serial.println("Config: no places, ignored"); return ConfigResult::Failed;}
   for(int gi=0;gi<PLACE_DATA_GROUPS;gi++) {
     for(int i=0;i<GROUP_COUNTS[gi];i++) {
       free((void*)GROUPS[gi][i].name); free((void*)GROUPS[gi][i].country);
@@ -755,30 +791,31 @@ bool applyConfig(const char *json) {
   }
   for(int i=0;i<NSLOT;i++) slots[i].site=-1;   // camera numbering changed: pictures get re-fetched
   lastCamAttempt=0;
+  lastStatusFetch=0;
+  mirrorStatus.clear();
   cfgHash=h;
   Serial.printf("Config applied: %d places, %d ski resorts, %d other, %d cameras (%d snow stakes)\n",
                 GROUP_COUNTS[PLACES_GROUP],GROUP_COUNTS[SKI_GROUP],GROUP_COUNTS[OTHER_GROUP],camSiteCount,stakeCameras);
-  return true;
+  return ConfigResult::Changed;
 }
-// Download config/cams.json from the repo. Returns true when it changed the lists.
-bool fetchConfig() {
-  if(!camsRepoSet() || WiFi.status()!=WL_CONNECTED) return false;
+ConfigResult fetchConfig() {
   String url=String("https://raw.githubusercontent.com/")+CAMS_REPO+"/"+CAMS_CONFIG_BRANCH+"/config/cams.json";
   WiFiClientSecure client;
   client.setInsecure();   // public data only, same as the weather calls
   HTTPClient http;
   http.setConnectTimeout(5000);
   http.setTimeout(8000);
-  if(!http.begin(client,url)) return false;
+  if(!http.begin(client,url)) return ConfigResult::Failed;
   int code=http.GET();
   lastHttpCode=code;
-  if(code!=HTTP_CODE_OK) {Serial.printf("Config HTTP %d\n",code); http.end(); return false;}
+  if(code!=HTTP_CODE_OK) {Serial.printf("Config HTTP %d\n",code); http.end(); return ConfigResult::Failed;}
   String body=http.getString();
   http.end();
-  if(body.length()<50 || body.length()>40000) {Serial.println("Config: unexpected size"); return false;}
-  bool changed=applyConfig(body.c_str());
-  Serial.printf("Config downloaded (%u bytes): %s\n",(unsigned)body.length(),changed?"changed":"unchanged");
-  return changed;
+  if(body.length()<50 || body.length()>40000) {Serial.println("Config: unexpected size"); return ConfigResult::Failed;}
+  ConfigResult result=applyConfig(body.c_str());
+  if(result!=ConfigResult::Failed)
+    Serial.printf("Config downloaded (%u bytes): %s\n",(unsigned)body.length(),result==ConfigResult::Changed?"changed":"unchanged");
+  return result;
 }
 
 void settings() {
@@ -1402,6 +1439,28 @@ void clockMode() {
 }
 
 // Download the camera JPEG, decode it, and store a cover-fitted copy for this place.
+// The mirror publishes one timestamp per JPEG, including separate snow stakes.
+// Share the status download across the rotation and keep the image's timestamp
+// with its cached pixels, even when the next download fails.
+time_t mirrorTimeFor(const char *url,size_t bytes) {
+  unsigned long now=millis();
+  if(!lastStatusFetch || now-lastStatusFetch>=CAM_INTERVAL_MS) {
+    String statusUrl=String("https://raw.githubusercontent.com/")+CAMS_REPO+"/"+CAMS_IMAGE_BRANCH+"/status.json";
+    JsonDocument next;
+    // A metadata outage must not trigger network backoff for a successful image.
+    int imageHttpCode=lastHttpCode;
+    if(getJson(statusUrl,next)) mirrorStatus=std::move(next);
+    lastHttpCode=imageHttpCode;
+    lastStatusFetch=millis();
+    if(!lastStatusFetch) lastStatusFetch=1;
+  }
+  String id=url;
+  id=id.substring(id.lastIndexOf('/')+1,id.length()-4);
+  JsonObjectConst entry=mirrorStatus[id].as<JsonObjectConst>();
+  if(entry["ok"] && entry["bytes"].as<size_t>()!=bytes) return 0;
+  return entry["last_ok"].as<time_t>();
+}
+
 bool fetchCameraFrom(const CamSite *cam,const char *url) {
   if(!camBuf) {camDetail="no PSRAM"; return false;}
   int idx=camSiteIndex(cam);
@@ -1469,6 +1528,7 @@ bool fetchCameraFrom(const CamSite *cam,const char *url) {
   }
   decBuf=nullptr;
   sl->site=idx; sl->used=millis();
+  sl->mirrorTime=(cam!=&customCam && camsRepoSet() && url==cam->url)?mirrorTimeFor(url,n):0;
   camDetail="ok";
   Serial.printf("Camera %s %ux%u, shrink 1/%u, %u bytes\n",cam->name,w,h,scale,(unsigned)n);
   return true;
@@ -1821,7 +1881,12 @@ void handleTap(int x,int y) {
     if(x>=676 && y<=76) settings();
     else if(x>=20 && x<164 && y>=72 && y<112 && isSkiResort()) powderPage();
     else if(x>=490 && x<636 && y>=438) clockMode();
-    else if(x>=640 && y>=438) {lastWeatherAttempt=millis(); lastConfigFetch=0; updateWeather();}
+    else if(x>=640 && y>=438) {
+      refreshRequested=true;
+      lastConfigFetch=0;
+      lastCamAttempt=0;
+      lastStatusFetch=0;
+    }
     return;
   }
   if(page==POWDER_PAGE) {
@@ -1878,6 +1943,7 @@ void loop() {
     setCityTheme();
     if(wasDark!=darkCity) home();
     else drawClockOnly();
+    if(cameraAge()!=shownCameraAge) refreshHomeFooter();
     static bool ntpLogged=false;
     if(!ntpLogged && time(nullptr)>1700000000) {
       ntpLogged=true;
@@ -1889,9 +1955,13 @@ void loop() {
     if(page==HOME) {connectWifi();home();}
     else if(page==CLOCK_PAGE || page==POWDER_PAGE) connectWifi();
   }
-  if(page==HOME && WiFi.status()==WL_CONNECTED && (lastConfigFetch==0 || now-lastConfigFetch>6UL*3600UL*1000UL) && canDownload()) {
-    lastConfigFetch=now?now:1;
-    if(fetchConfig()) home();
+  if(page==HOME && camsRepoSet() && WiFi.status()==WL_CONNECTED &&
+     (lastConfigFetch==0 || now-lastConfigFetch>=configInterval) && canDownload()) {
+    ConfigResult result=fetchConfig();
+    lastConfigFetch=millis();
+    if(!lastConfigFetch) lastConfigFetch=1;
+    configInterval=result==ConfigResult::Failed?CONFIG_RETRY_MS:CONFIG_INTERVAL_MS;
+    if(result==ConfigResult::Changed) home();
     noteNet();
   }
   if(page==CLOCK_PAGE) {
@@ -1920,7 +1990,11 @@ void loop() {
     lastCamAttempt=millis(); if(!lastCamAttempt) lastCamAttempt=1;
     bool camOk=fetchCamera();
     noteNet();
-    if(camOk) {camLocalFails=0; home();}
+    if(camOk) {
+      camLocalFails=0;
+      if(statusText.startsWith("Cam: ")) statusText="";
+      home();
+    }
     else {
       statusText="Cam: "+camDetail; footer(statusText);
       // Failures on this side (memory, TLS, no connection) rather than the camera's own (404 etc.):

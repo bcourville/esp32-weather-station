@@ -126,7 +126,9 @@ Places and camera feeds live in a **separate small repo, `weather-cams`** (folde
 1. Create a **public** GitHub repo named `weather-cams` from that folder and run its **Mirror cameras** workflow.
 2. In `src/ESP32S3_5in_Weather_Station.ino` set `CAMS_REPO` to `your-user/weather-cams`, then flash each device (USB, once).
 
-A device downloads the mirrored picture for its place first and, if that fails, the place's own direct still address. Place and camera changes reach devices within 6 hours, or at once when you press REFRESH. To refresh the offline copy after editing the list: `python tools/gen_defaults.py path/to/weather-cams/config/cams.json`.
+The home screen checks for place and camera configuration changes every 6 hours. After a failed download or invalid response, it retries after 1 minute when the network is available. Tap **REFRESH** to request weather, configuration and the current camera image as soon as the screen is idle. To refresh the offline copy after editing the list, run `python tools/gen_defaults.py path/to/weather-cams/config/cams.json`.
+
+The station requests the mirrored picture every 5 minutes on the home screen and tries the direct still address if the mirror fails. GitHub Actions can publish images less frequently. When the station has a synchronized clock and a matching timestamp from `cams/status.json`, the footer shows **Cam stale** and the age in minutes once the last successful mirror fetch is at least 15 minutes old. A camera that repeatedly serves the same image can still report a recent fetch. Direct and custom cameras have no mirror timestamp.
 
 Add a `snow_stake_sources` list to a ski resort in the same format as `sources`. The runner publishes that image as `<id>-snow-stake.jpg`, and the station uses it in **Snow Stakes**.
 
